@@ -13,6 +13,7 @@ pages/race_explorer.py.
 """
 import pandas as pd
 import streamlit as st
+from visualizations.market_comparison import render_market_comparison
 
 import ui
 from data import dashboard_data as dd
@@ -23,50 +24,41 @@ st.title("Championship :red[Predictions]")
 tables = ui.tables()
 
 # ── Selectors (team code) ────────────────────────────────────────────────────
-# offer only seasons with saved championship predictions
-forecast_seasons = sorted(
-    {path.parent.parent.name for path in dd.CHAMPIONSHIP_DIR.glob("*/after_*/driver_predictions.csv")},
-    key=int,
-    reverse=True,
-)
-
-# default to the current season when forecasts are available
-current_year = str(pd.Timestamp.now(tz="Europe/Zurich").year)
-default_index = forecast_seasons.index(current_year) if current_year in forecast_seasons else 0
-
-filters = st.container(border=True)
-season_col, race_col = filters.columns([1, 3])
-
-with season_col:
-    season = int(st.selectbox("Season", forecast_seasons, index=default_index, key="championship_season_picker"))
+# show the latest forecast for the current standings season
+season = int(dd.seasons(tables)[0])
+latest_round = dd.last_round(tables, season)
 
 timeline = pd.DataFrame(dd.championship_timeline(tables, season))
 
+# exclude forecasts beyond the latest recorded results
+if not timeline.empty:
+    timeline = timeline.loc[timeline["round"].le(latest_round)]
+
 if timeline.empty:
-    st.info("No championship predictions saved for this season.")
+    st.info(f"No championship forecast saved for the current season ({season}) yet.")
     st.stop()
 
-# put the latest saved starting point first
-available_rounds = sorted(timeline["round"].unique(), reverse=True)
-race_labels = {}
-for _, race in tables["races"].loc[tables["races"]["year"].eq(season)].iterrows():
-    round_number = int(race["round"])
-    race_name = tables["grands_prix"].get(race["grandPrixId"], race["officialName"])
-    race_labels[round_number] = f"R{round_number:02d} · {race_name}"
+selected_round = int(timeline["round"].max())
 
-with race_col:
-    selected_round = st.selectbox(
-        "Forecast after",
-        options=available_rounds,
-        index=0,
-        format_func=lambda value: race_labels[value],
-        key=f"championship_race_picker_{season}",
-    )
+race = tables["races"].loc[
+    tables["races"]["year"].eq(season)
+    & tables["races"]["round"].eq(selected_round)
+].iloc[0]
+
+race_name = tables["grands_prix"].get(
+    race["grandPrixId"], race["officialName"]
+)
+
+st.caption(
+    f"{season} · Latest forecast · After round {selected_round} · {race_name}"
+)
 
 # ── Body ─────────────────────────────────────────────────────────────────────
 probs_col, _ = st.columns([1, 1])
 with probs_col:
     ui.title_probability_card(tables, season, selected_round)
+
+render_market_comparison(timeline, season, selected_round)
 
 with st.container(border=True):
     st.subheader("Evolution of Drivers' :red[Title Probability]")
@@ -75,3 +67,28 @@ with st.container(border=True):
 with st.container(border=True):
     st.subheader("Evolution of Constructors' :red[Title Probability]")
     cc.render_constructor_title_probability(tables, season, selected_round)
+
+
+# hide point forecasts once the season is complete
+final_round = int(
+    tables["races"].loc[
+        tables["races"]["year"].eq(season), "round"
+    ].max()
+)
+
+if latest_round < final_round:
+    with st.container(border=True):
+        st.subheader("Predicted Final Points")
+
+        drivers_tab, constructors_tab = st.tabs([
+            "Drivers · Top 5",
+            "Constructors",
+        ])
+
+        with drivers_tab:
+            cc.render_simulated_points(tables, season, selected_round)
+
+        with constructors_tab:
+            cc.render_constructor_final_points(
+                tables, season, selected_round
+            )

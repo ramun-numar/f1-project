@@ -6,6 +6,7 @@ column or container and it draws there.
 """
 import pandas as pd
 import streamlit as st
+from data import dashboard_data as dd
 
 from data import site_data as sd
 
@@ -16,8 +17,19 @@ GREEN, RED, MUTED = "#19B99B", "#E5484D", "#8A8A95"
 # Data loading (cached once per server, shared by all pages)
 # ─────────────────────────────────────────────────────────────────────────────
 @st.cache_data(show_spinner="Loading F1 data…")
-def tables():
+def _cached_tables(file_versions):
     return sd.load_site_tables()
+
+
+def tables():
+    # check when each local csv file was last modified
+    file_versions = tuple(
+        (path.name, path.stat().st_mtime_ns)
+        for path in sorted(dd.RAW_DIR.glob("*.csv"))
+    )
+
+    # reuse cached tables unless a source file has changed
+    return _cached_tables(file_versions)
 
 
 @st.cache_data(show_spinner=False)
@@ -127,17 +139,31 @@ def show_table(df, name_label="Driver", height=None, key=None):
         height=height or 35 * (len(df) + 1) + 3,
         key=key,
         column_config={
-            "Pos": st.column_config.TextColumn("Pos.", width="small"),
-            "Points": st.column_config.NumberColumn("Points", format="%d" if integer_points else "%.1f"),
-            "Evo": st.column_config.TextColumn("Evo", width="small",
-                                               help="Places gained (▲) or lost (▼)"),
-            "Title %": st.column_config.ProgressColumn("Title %", format="%.0f%%", min_value=0, max_value=100),
+            "Logo": st.column_config.ImageColumn("", width=40),
+            "Pos": st.column_config.TextColumn("Pos.", width=42),
+            "Points": st.column_config.NumberColumn(
+                "Points",
+                format="%d" if integer_points else "%.1f",
+                width=70,
+            ),
+            "Evo": st.column_config.TextColumn(
+                "Evo",
+                width=52,
+                help="Places gained (▲) or lost (▼)",
+            ),
+            "Title %": st.column_config.ProgressColumn(
+                "Title %",
+                format="%.0f%%",
+                min_value=0,
+                max_value=100,
+                width=105,
+            ),
         },
     )
 
 
 def standings_card(tbl, season, rnd, kind="driver", key="", title=True, link_page=None, top_n=None,
-                   forecast=None):
+                   forecast=None, show_evo=True):
     """The 'Driver/Constructor Standings' box with its Forecast toggle.
 
     Toggle off: official standings, Evo = places gained in the last round.
@@ -166,6 +192,9 @@ def standings_card(tbl, season, rnd, kind="driver", key="", title=True, link_pag
                 st.info("No standings for this season.")
                 return
             st.caption(f"After round {rnd}")
+        
+        if not show_evo:
+            df = df.drop(columns=["Evo"], errors="ignore")
 
         show_table(df.head(top_n) if top_n else df, name_label=label, key=f"{key}{kind}_table_{forecast}")
         if link_page:
@@ -192,16 +221,41 @@ def title_probability_card(tbl, season, rnd):
 
 
 def model_error_card(tbl, race):
-    """'MAE of pre & post quali model vs. baseline'."""
     errors = sd.model_errors(tbl, race)
+
     with st.container(border=True):
-        st.markdown("**Model error** · average places off (MAE) vs. baseline")
+        st.markdown("**Model error** · mean absolute position error")
+
         if not errors:
-            st.caption("No saved predictions for this race, so there is nothing to compare.")
+            st.caption("No historical evaluation saved for this race yet.")
             return
-        baseline = errors.get("Baseline (finish = grid)")
-        for col, (label, value) in zip(st.columns(len(errors)), errors.items()):
-            # delta_color="inverse": a *lower* error than the baseline shows green
-            delta = None if baseline is None or label.startswith("Baseline") else f"{value - baseline:+.2f} vs baseline"
-            col.metric(label, f"{value:.2f}", delta=delta, delta_color="inverse")
-        st.caption("Baseline: predict that everyone finishes where they qualified.")
+
+        for model_name, baseline_name in [
+            ("Pre-qualifying model", "Recent-form baseline"),
+            ("Post-qualifying model", "Qualifying baseline"),
+        ]:
+            if model_name not in errors:
+                continue
+
+            model_column, baseline_column = st.columns(2)
+
+            model_mae = errors[model_name]
+            baseline_mae = errors[baseline_name]
+
+            model_column.metric(
+                model_name,
+                f"{model_mae:.2f}",
+                delta=f"{model_mae - baseline_mae:+.2f} vs baseline",
+                delta_color="inverse",
+            )
+
+            baseline_column.metric(
+                baseline_name,
+                f"{baseline_mae:.2f}",
+            )
+
+        st.caption(
+            "Lower MAE is better. Pre uses recent form as its baseline; "
+            "post uses qualifying order. Historical reconstructions assume "
+            "the participant list was known; non-starters are excluded from scoring."
+        )

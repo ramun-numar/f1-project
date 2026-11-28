@@ -48,20 +48,39 @@ with quali_col, st.container(border=True):
         st.info(f"Qualifying hasn't happened yet. It starts {race['qualifying']:%A %d %b, %H:%M} UTC.")
         st.caption("This table fills in automatically once the data is updated after qualifying.")
     else:
-        st.dataframe(quali, hide_index=True, width="stretch", height=35 * (len(quali) + 1) + 3)
+        ui.show_table(quali, key="qualifying_results")
 
 with pred_col, st.container(border=True):
     st.subheader("Predicted :red[Outcome]")
-    after_quali = st.toggle("After qualifying", value=not quali.empty, key="after_quali",
-                            help="Before: model without qualifying data. After: model including the grid. "
-                                 "Evo shows how much qualifying moved each driver.")
+
+    # check which saved predictions are available for this race
+    pre_available = not sd.race_prediction(tbl, race, "pre").empty
+    post_available = not sd.race_prediction(tbl, race, "post").empty
+
+    # default to post when available and allow switching only with both models
+    after_quali = st.toggle(
+        "After qualifying",
+        value=post_available,
+        disabled=not (pre_available and post_available),
+        key=f"after_quali_{race['id']}_{pre_available}_{post_available}",
+        help=(
+            "Before: historical features only. "
+            "After: historical features plus current qualifying results. "
+            "Evo compares the post-qualifying prediction with the pre-qualifying prediction."
+        ),
+    )
+
     outcome = sd.predicted_outcome(tbl, race, after_quali)
+
     if outcome.empty:
-        stage = "post-qualifying" if after_quali else "pre-qualifying"
-        st.info(f"No {stage} prediction saved for the {race['name']} yet.")
-        st.caption("Predictions are created by `python src/data/run_update.py`.")
+        st.info(f"No prediction available for the {race['name']} yet.")
     else:
         ui.show_table(outcome, "Driver", key="prediction")
+
+        if after_quali and not pre_available:
+            st.caption(
+                "No pre-qualifying prediction is available for comparison."
+            )
 
 with side_col:
     with st.container(border=True):

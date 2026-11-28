@@ -22,7 +22,7 @@ def _position_plot(year, event_name):
 def _top_two(year, event_name):
     import tif1
     results = tif1.get_session(year, event_name, "Race").results.sort_values("Position")
-    return results["Abbreviation"].head(2).tolist(), results["FullName"].head(2).tolist()
+    return results["Abbreviation"].head(2).tolist(), results["LastName"].head(2).tolist()
 
 
 def _telemetry(year, event_name, key):

@@ -47,7 +47,7 @@ def render_points_evolution(tables, season, selected_round, kind="driver", title
         )
         ids = driver_teams.index
         colors = {
-            names.get(driver_id, driver_id): season_colors.get(team, "#999999")
+            driver_id: season_colors.get(team, "#999999")
             for driver_id, team in driver_teams.items()
         }
         timeline_fn = dd.championship_timeline
@@ -57,7 +57,7 @@ def render_points_evolution(tables, season, selected_round, kind="driver", title
         id_col, names = "constructorId", tables["teams"]
         ids = results["constructorId"].unique()
         colors = {
-            names.get(team_id, team_id): season_colors.get(team_id, "#999999")
+            team_id: season_colors.get(team_id, "#999999")
             for team_id in ids
         }
         timeline_fn = dd.constructor_timeline
@@ -73,7 +73,6 @@ def render_points_evolution(tables, season, selected_round, kind="driver", title
         .sort_index()
         .ffill()
         .fillna(0)
-        .rename(columns=names.to_dict())
     )
 
     # start every line at zero points before the first race
@@ -102,6 +101,15 @@ def render_points_evolution(tables, season, selected_round, kind="driver", title
         labels={"round": "Round", "value": "Championship points", id_col: label},
     )
 
+    # keep ids as trace keys even when two drivers share a surname
+    for trace in fig.data:
+        participant_id = trace.name
+        trace.name = names.get(participant_id, participant_id)
+        trace.legendgroup = participant_id
+        trace.hovertemplate = (
+            f"{trace.name}<br>Round: %{{x}}<br>Points: %{{y}}<extra></extra>"
+        )
+
     if show_forecast:
         # read the saved expected season-end points for the selected starting point
         timeline = pd.DataFrame(timeline_fn(tables, season))
@@ -111,17 +119,21 @@ def render_points_evolution(tables, season, selected_round, kind="driver", title
             st.info("No forecast saved for this starting point.")
         else:
             for _, row in current.iterrows():
+                participant_id = row[id_col]
                 name = row["name"]
-                if name not in points.columns:
+                if participant_id not in points.columns:
                     continue
                 fig.add_scatter(
                     x=[selected_round, season_end],
-                    y=[points.loc[selected_round, name], row["average_final_points"]],
+                    y=[points.loc[selected_round, participant_id], row["average_final_points"]],
                     mode="lines+markers",
                     name=f"{name} forecast",
-                    legendgroup=name,
+                    legendgroup=participant_id,
                     showlegend=False,
-                    line=dict(color=colors.get(name, "#999999"), dash="dash"),
+                    line=dict(color=colors.get(participant_id, "#999999"), dash="dash"),
+                    hovertemplate=(
+                        f"{name}<br>Round: %{{x}}<br>Projected points: %{{y:.1f}}<extra></extra>"
+                    ),
                 )
             st.caption(
                 "Dashed lines connect current points to predicted season-end totals. "

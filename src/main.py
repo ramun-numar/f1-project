@@ -25,15 +25,26 @@ previous_race = st.Page("pages/previous_race.py", title="Previous Race", icon=":
 next_race = st.Page("pages/next_race.py", title="Next Race", icon=":material/timer:")
 drivers = st.Page("pages/drivers.py", title="Driver", icon=":material/person:")
 teams = st.Page("pages/teams.py", title="Constructor", icon=":material/groups:")
-predictions = st.Page("pages/predictions.py", title="Predictions", icon=":material/query_stats:")
+predictions = st.Page("pages/predictions.py",title="Championship Predictions",icon=":material/query_stats:")
+methodology = st.Page("pages/methodology.py",title="How Our Predictions Work",icon=":material/menu_book:")
 archive = st.Page("pages/archive.py", title="Archive", icon=":material/inventory_2:")
 race_explorer = st.Page("pages/race_explorer.py", title="Race Explorer", icon=":material/science:")
 
 # position="hidden" registers the pages but doesn't draw Streamlit's own menu,
 # because we draw our own below (Streamlit's can't do the Standings sub-menu).
 nav = st.navigation(
-    [home, previous_race, next_race, drivers, teams, predictions, archive, race_explorer],
-    position="hidden",
+    [
+        home,
+        previous_race,
+        next_race,
+        drivers,
+        teams,
+        predictions,
+        methodology,
+        archive,
+        race_explorer
+    ],
+    position="hidden"
 )
 
 with st.sidebar:
@@ -45,7 +56,14 @@ with st.sidebar:
     with st.expander("Standings", icon=":material/leaderboard:", expanded=nav in (drivers, teams)):
         st.page_link(drivers)
         st.page_link(teams)
-    st.page_link(predictions)
+        # expand the predictions menu when either prediction page is open
+    with st.expander(
+        "Predictions",
+        icon=":material/query_stats:",
+        expanded=nav in (predictions, methodology),
+    ):
+        st.page_link(predictions)
+        st.page_link(methodology)
     st.page_link(archive)
     st.divider()
     st.page_link(race_explorer)

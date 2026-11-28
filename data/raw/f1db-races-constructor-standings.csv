@@ -10708,3 +10708,14 @@
 1169,2026,20,9,9,"9","williams","mercedes",12,0,false
 1169,2026,20,10,10,"10","aston-martin","honda",7,0,false
 1169,2026,20,11,11,"11","cadillac","ferrari",0,0,false
+1170,2026,21,1,1,"1","mercedes","mercedes",666,0,true
+1170,2026,21,2,2,"2","ferrari","ferrari",517,0,false
+1170,2026,21,3,3,"3","red-bull","red-bull-ford",440,0,false
+1170,2026,21,4,4,"4","mclaren","mercedes",431,0,false
+1170,2026,21,5,5,"5","racing-bulls","red-bull-ford",114,0,false
+1170,2026,21,6,6,"6","alpine","mercedes",87,0,false
+1170,2026,21,7,7,"7","haas","ferrari",31,0,false
+1170,2026,21,8,8,"8","audi","audi",28,0,false
+1170,2026,21,9,9,"9","williams","mercedes",16,0,false
+1170,2026,21,10,10,"10","aston-martin","honda",7,0,false
+1170,2026,21,11,11,"11","cadillac","ferrari",0,0,false

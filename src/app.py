@@ -5,6 +5,7 @@ import pandas as pd
 from visualizations.visualizations import plot_race_results, plot_prediction_breakdown, plot_position_development
 from visualizations.telemetry_animation  import telemetry_viz_2drivers_2modes, get_overtake_highlights
 import tif1
+from data import dashboard_data as dd
 
 # LOADING PREDICTION MODEL
 # caching resource means that the function is only executed in the first run, on subsequent runs the cached result is used
@@ -24,7 +25,11 @@ race_id = st.selectbox("Select race", sorted(prediction_data["raceId"].unique())
 race_data = prediction_data[prediction_data["raceId"] == race_id]
 st.plotly_chart(plot_race_results(race_data), width="stretch")
 
-driver_id = st.selectbox("Select driver", race_data["driverId"].unique())
+driver_names = dd.driver_names()
+driver_id = st.selectbox(
+    "Select driver", race_data["driverId"].unique(),
+    format_func=lambda driver_id: driver_names.get(driver_id, driver_id),
+)
 driver = race_data[race_data["driverId"] == driver_id].iloc[[0]]
 st.plotly_chart(plot_prediction_breakdown(driver, race_model), width="stretch")
 
@@ -41,8 +46,7 @@ circuit_tel = st.selectbox("Grand Prix", races_tel)
 def get_drivers(year_tel, circuit_tel):
     session = tif1.get_session(year_tel, circuit_tel, "Race")
     drivers_tel = session.drivers_df.copy()
-    drivers_tel["FullName"] = drivers_tel["FirstName"] + " " + drivers_tel["LastName"]
-    return dict(zip(drivers_tel["FullName"], drivers_tel["Driver"]))
+    return dict(zip(drivers_tel["LastName"], drivers_tel["Driver"]))
 
 
 if mode == "Fastest Lap":

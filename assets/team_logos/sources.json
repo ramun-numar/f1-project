@@ -1,0 +1,499 @@
+[
+  {
+    "year": 2020,
+    "constructorId": "alfa-romeo",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2020/alfa-romeo-racing-logo.png",
+    "file": "2020/alfa-romeo.png",
+    "bytes": 4996
+  },
+  {
+    "year": 2020,
+    "constructorId": "alphatauri",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2020/alphatauri-logo.png",
+    "file": "2020/alphatauri.png",
+    "bytes": 1198
+  },
+  {
+    "year": 2020,
+    "constructorId": "ferrari",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2020/ferrari-logo.png",
+    "file": "2020/ferrari.png",
+    "bytes": 2716
+  },
+  {
+    "year": 2020,
+    "constructorId": "haas",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2020/haas-f1-team-logo.png",
+    "file": "2020/haas.png",
+    "bytes": 1360
+  },
+  {
+    "year": 2020,
+    "constructorId": "mclaren",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2020/mclaren-logo.png",
+    "file": "2020/mclaren.png",
+    "bytes": 785
+  },
+  {
+    "year": 2020,
+    "constructorId": "mercedes",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2020/mercedes-logo.png",
+    "file": "2020/mercedes.png",
+    "bytes": 3099
+  },
+  {
+    "year": 2020,
+    "constructorId": "racing-point",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2020/racing-point-logo.png",
+    "file": "2020/racing-point.png",
+    "bytes": 1074
+  },
+  {
+    "year": 2020,
+    "constructorId": "red-bull",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2020/red-bull-racing-logo.png",
+    "file": "2020/red-bull.png",
+    "bytes": 1379
+  },
+  {
+    "year": 2020,
+    "constructorId": "renault",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2020/renault-logo.png",
+    "file": "2020/renault.png",
+    "bytes": 1126
+  },
+  {
+    "year": 2020,
+    "constructorId": "williams",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2020/williams-logo.png",
+    "file": "2020/williams.png",
+    "bytes": 1163
+  },
+  {
+    "year": 2021,
+    "constructorId": "alfa-romeo",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2021/alfa-romeo-racing-logo.png",
+    "file": "2021/alfa-romeo.png",
+    "bytes": 4996
+  },
+  {
+    "year": 2021,
+    "constructorId": "alphatauri",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2021/alphatauri-logo.png",
+    "file": "2021/alphatauri.png",
+    "bytes": 1198
+  },
+  {
+    "year": 2021,
+    "constructorId": "alpine",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2021/alpine-logo.png",
+    "file": "2021/alpine.png",
+    "bytes": 617
+  },
+  {
+    "year": 2021,
+    "constructorId": "aston-martin",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2021/aston-martin-logo.png",
+    "file": "2021/aston-martin.png",
+    "bytes": 750
+  },
+  {
+    "year": 2021,
+    "constructorId": "ferrari",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2021/ferrari-logo.png",
+    "file": "2021/ferrari.png",
+    "bytes": 2716
+  },
+  {
+    "year": 2021,
+    "constructorId": "haas",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2021/haas-f1-team-logo.png",
+    "file": "2021/haas.png",
+    "bytes": 1360
+  },
+  {
+    "year": 2021,
+    "constructorId": "mclaren",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2021/mclaren-logo.png",
+    "file": "2021/mclaren.png",
+    "bytes": 785
+  },
+  {
+    "year": 2021,
+    "constructorId": "mercedes",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2021/mercedes-logo.png",
+    "file": "2021/mercedes.png",
+    "bytes": 3099
+  },
+  {
+    "year": 2021,
+    "constructorId": "red-bull",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2021/red-bull-racing-logo.png",
+    "file": "2021/red-bull.png",
+    "bytes": 1379
+  },
+  {
+    "year": 2021,
+    "constructorId": "williams",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2021/williams-logo.png",
+    "file": "2021/williams.png",
+    "bytes": 1163
+  },
+  {
+    "year": 2022,
+    "constructorId": "alfa-romeo",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2022/alfa-romeo-logo.png",
+    "file": "2022/alfa-romeo.png",
+    "bytes": 4996
+  },
+  {
+    "year": 2022,
+    "constructorId": "alphatauri",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2022/alphatauri-logo.png",
+    "file": "2022/alphatauri.png",
+    "bytes": 1198
+  },
+  {
+    "year": 2022,
+    "constructorId": "alpine",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2022/alpine-logo.png",
+    "file": "2022/alpine.png",
+    "bytes": 617
+  },
+  {
+    "year": 2022,
+    "constructorId": "aston-martin",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2022/aston-martin-logo.png",
+    "file": "2022/aston-martin.png",
+    "bytes": 750
+  },
+  {
+    "year": 2022,
+    "constructorId": "ferrari",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2022/ferrari-logo.png",
+    "file": "2022/ferrari.png",
+    "bytes": 2716
+  },
+  {
+    "year": 2022,
+    "constructorId": "haas",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2022/haas-f1-team-logo.png",
+    "file": "2022/haas.png",
+    "bytes": 1360
+  },
+  {
+    "year": 2022,
+    "constructorId": "mclaren",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2022/mclaren-logo.png",
+    "file": "2022/mclaren.png",
+    "bytes": 785
+  },
+  {
+    "year": 2022,
+    "constructorId": "mercedes",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2022/mercedes-logo.png",
+    "file": "2022/mercedes.png",
+    "bytes": 3099
+  },
+  {
+    "year": 2022,
+    "constructorId": "red-bull",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2022/red-bull-racing-logo.png",
+    "file": "2022/red-bull.png",
+    "bytes": 1379
+  },
+  {
+    "year": 2022,
+    "constructorId": "williams",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2022/williams-logo.png",
+    "file": "2022/williams.png",
+    "bytes": 1163
+  },
+  {
+    "year": 2023,
+    "constructorId": "alfa-romeo",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2023/alfa-romeo-logo.png",
+    "file": "2023/alfa-romeo.png",
+    "bytes": 4996
+  },
+  {
+    "year": 2023,
+    "constructorId": "alphatauri",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2023/alphatauri-logo.png",
+    "file": "2023/alphatauri.png",
+    "bytes": 1198
+  },
+  {
+    "year": 2023,
+    "constructorId": "alpine",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2023/alpine-logo.png",
+    "file": "2023/alpine.png",
+    "bytes": 617
+  },
+  {
+    "year": 2023,
+    "constructorId": "aston-martin",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2023/aston-martin-logo.png",
+    "file": "2023/aston-martin.png",
+    "bytes": 750
+  },
+  {
+    "year": 2023,
+    "constructorId": "ferrari",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2023/ferrari-logo.png",
+    "file": "2023/ferrari.png",
+    "bytes": 2716
+  },
+  {
+    "year": 2023,
+    "constructorId": "haas",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2023/haas-f1-team-logo.png",
+    "file": "2023/haas.png",
+    "bytes": 1080
+  },
+  {
+    "year": 2023,
+    "constructorId": "mclaren",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2023/mclaren-logo.png",
+    "file": "2023/mclaren.png",
+    "bytes": 785
+  },
+  {
+    "year": 2023,
+    "constructorId": "mercedes",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2023/mercedes-logo.png",
+    "file": "2023/mercedes.png",
+    "bytes": 3099
+  },
+  {
+    "year": 2023,
+    "constructorId": "red-bull",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2023/red-bull-racing-logo.png",
+    "file": "2023/red-bull.png",
+    "bytes": 1379
+  },
+  {
+    "year": 2023,
+    "constructorId": "williams",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2023/williams-logo.png",
+    "file": "2023/williams.png",
+    "bytes": 1163
+  },
+  {
+    "year": 2024,
+    "constructorId": "alpine",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2024/alpine-logo.png",
+    "file": "2024/alpine.png",
+    "bytes": 617
+  },
+  {
+    "year": 2024,
+    "constructorId": "aston-martin",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2024/aston-martin-logo.png",
+    "file": "2024/aston-martin.png",
+    "bytes": 750
+  },
+  {
+    "year": 2024,
+    "constructorId": "ferrari",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2024/ferrari-logo.png",
+    "file": "2024/ferrari.png",
+    "bytes": 2716
+  },
+  {
+    "year": 2024,
+    "constructorId": "haas",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2024/haas-f1-team-logo.png",
+    "file": "2024/haas.png",
+    "bytes": 1053
+  },
+  {
+    "year": 2024,
+    "constructorId": "kick-sauber",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2024/kick-sauber-logo.png",
+    "file": "2024/kick-sauber.png",
+    "bytes": 1082
+  },
+  {
+    "year": 2024,
+    "constructorId": "mclaren",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2024/mclaren-logo.png",
+    "file": "2024/mclaren.png",
+    "bytes": 785
+  },
+  {
+    "year": 2024,
+    "constructorId": "mercedes",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2024/mercedes-logo.png",
+    "file": "2024/mercedes.png",
+    "bytes": 3099
+  },
+  {
+    "year": 2024,
+    "constructorId": "rb",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2024/rb-logo.png",
+    "file": "2024/rb.png",
+    "bytes": 1379
+  },
+  {
+    "year": 2024,
+    "constructorId": "red-bull",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2024/red-bull-racing-logo.png",
+    "file": "2024/red-bull.png",
+    "bytes": 1379
+  },
+  {
+    "year": 2024,
+    "constructorId": "williams",
+    "url": "https://media.formula1.com/content/dam/fom-website/teams/2024/williams-logo.png",
+    "file": "2024/williams.png",
+    "bytes": 1163
+  },
+  {
+    "year": 2025,
+    "constructorId": "alpine",
+    "url": "https://media.formula1.com/image/upload/common/f1/2025/alpine/2025alpinelogo.svg",
+    "file": "2025/alpine.svg",
+    "bytes": 536
+  },
+  {
+    "year": 2025,
+    "constructorId": "aston-martin",
+    "url": "https://media.formula1.com/image/upload/common/f1/2025/astonmartin/2025astonmartinlogo.svg",
+    "file": "2025/aston-martin.svg",
+    "bytes": 10012
+  },
+  {
+    "year": 2025,
+    "constructorId": "ferrari",
+    "url": "https://media.formula1.com/image/upload/common/f1/2025/ferrari/2025ferrarilogo.svg",
+    "file": "2025/ferrari.svg",
+    "bytes": 45727
+  },
+  {
+    "year": 2025,
+    "constructorId": "haas",
+    "url": "https://media.formula1.com/image/upload/common/f1/2025/haas/2025haaslogo.svg",
+    "file": "2025/haas.svg",
+    "bytes": 1513
+  },
+  {
+    "year": 2025,
+    "constructorId": "kick-sauber",
+    "url": "https://media.formula1.com/image/upload/common/f1/2025/kicksauber/2025kicksauberlogo.svg",
+    "file": "2025/kick-sauber.svg",
+    "bytes": 4594
+  },
+  {
+    "year": 2025,
+    "constructorId": "mclaren",
+    "url": "https://media.formula1.com/image/upload/common/f1/2025/mclaren/2025mclarenlogo.svg",
+    "file": "2025/mclaren.svg",
+    "bytes": 379
+  },
+  {
+    "year": 2025,
+    "constructorId": "mercedes",
+    "url": "https://media.formula1.com/image/upload/common/f1/2025/mercedes/2025mercedeslogo.svg",
+    "file": "2025/mercedes.svg",
+    "bytes": 4031
+  },
+  {
+    "year": 2025,
+    "constructorId": "racing-bulls",
+    "url": "https://media.formula1.com/image/upload/common/f1/2025/racingbulls/2025racingbullslogo.svg",
+    "file": "2025/racing-bulls.svg",
+    "bytes": 15027
+  },
+  {
+    "year": 2025,
+    "constructorId": "red-bull",
+    "url": "https://media.formula1.com/image/upload/common/f1/2025/redbullracing/2025redbullracinglogo.svg",
+    "file": "2025/red-bull.svg",
+    "bytes": 39684
+  },
+  {
+    "year": 2025,
+    "constructorId": "williams",
+    "url": "https://media.formula1.com/image/upload/common/f1/2025/williams/2025williamslogo.svg",
+    "file": "2025/williams.svg",
+    "bytes": 379
+  },
+  {
+    "year": 2026,
+    "constructorId": "alpine",
+    "url": "https://media.formula1.com/image/upload/common/f1/2026/alpine/2026alpinelogo.svg",
+    "file": "2026/alpine.svg",
+    "bytes": 536
+  },
+  {
+    "year": 2026,
+    "constructorId": "aston-martin",
+    "url": "https://media.formula1.com/image/upload/common/f1/2026/astonmartin/2026astonmartinlogo.svg",
+    "file": "2026/aston-martin.svg",
+    "bytes": 10012
+  },
+  {
+    "year": 2026,
+    "constructorId": "audi",
+    "url": "https://media.formula1.com/image/upload/common/f1/2026/audi/2026audilogo.svg",
+    "file": "2026/audi.svg",
+    "bytes": 4537
+  },
+  {
+    "year": 2026,
+    "constructorId": "cadillac",
+    "url": "https://media.formula1.com/image/upload/common/f1/2026/cadillac/2026cadillaclogo.svg",
+    "file": "2026/cadillac.svg",
+    "bytes": 3147
+  },
+  {
+    "year": 2026,
+    "constructorId": "ferrari",
+    "url": "https://media.formula1.com/image/upload/common/f1/2026/ferrari/2026ferrarilogo.svg",
+    "file": "2026/ferrari.svg",
+    "bytes": 45727
+  },
+  {
+    "year": 2026,
+    "constructorId": "haas",
+    "url": "https://media.formula1.com/image/upload/common/f1/2026/haas/2026haaslogo.svg",
+    "file": "2026/haas.svg",
+    "bytes": 1513
+  },
+  {
+    "year": 2026,
+    "constructorId": "mclaren",
+    "url": "https://media.formula1.com/image/upload/common/f1/2026/mclaren/2026mclarenlogo.svg",
+    "file": "2026/mclaren.svg",
+    "bytes": 379
+  },
+  {
+    "year": 2026,
+    "constructorId": "mercedes",
+    "url": "https://media.formula1.com/image/upload/common/f1/2026/mercedes/2026mercedeslogo.svg",
+    "file": "2026/mercedes.svg",
+    "bytes": 4031
+  },
+  {
+    "year": 2026,
+    "constructorId": "racing-bulls",
+    "url": "https://media.formula1.com/image/upload/common/f1/2026/racingbulls/2026racingbullslogo.svg",
+    "file": "2026/racing-bulls.svg",
+    "bytes": 15027
+  },
+  {
+    "year": 2026,
+    "constructorId": "red-bull",
+    "url": "https://media.formula1.com/image/upload/common/f1/2026/redbullracing/2026redbullracinglogo.svg",
+    "file": "2026/red-bull.svg",
+    "bytes": 39684
+  },
+  {
+    "year": 2026,
+    "constructorId": "williams",
+    "url": "https://media.formula1.com/image/upload/common/f1/2026/williams/2026williamslogo.svg",
+    "file": "2026/williams.svg",
+    "bytes": 362
+  }
+]

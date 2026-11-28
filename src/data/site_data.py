@@ -13,6 +13,7 @@ from urllib.request import urlopen
 import pandas as pd
 
 from data import dashboard_data as dd
+from visualizations.theme import team_logo
 
 PREDICTIONS_DIR = dd.PROJECT_DIR / "data" / "predictions"
 
@@ -114,6 +115,7 @@ def qualifying(tables, race_id):
     q = tables["qualifying"].loc[tables["qualifying"]["raceId"].eq(race_id)].sort_values("positionDisplayOrder")
     return pd.DataFrame({
         "Pos": q["positionText"],
+        "Logo": [team_logo(team, year) for team, year in zip(q["constructorId"], q["year"])],
         "Driver": q["driverId"].map(lambda d: tables["drivers"].get(d, d)),
         "Team": q["constructorId"].map(lambda t: tables["teams"].get(t, t)),
         "Q1": q["q1"].fillna(""),
@@ -130,18 +132,43 @@ def _names(tables, kind):
         else (tables["teams"], "constructorId", "team_standings")
 
 
+def _with_team_logos(frame, tables, season, rnd, kind):
+    frame = frame.copy()
+    if kind == "driver":
+        # use only team assignments known by the selected round
+        driver_teams = (
+            tables["results"].loc[
+                tables["results"]["year"].eq(season)
+                & tables["results"]["round"].le(rnd)
+            ]
+            .sort_values(["round", "raceId"])
+            .drop_duplicates("driverId", keep="last")
+            .set_index("driverId")["constructorId"]
+        )
+        team_ids = frame["id"].map(driver_teams)
+    else:
+        team_ids = frame["id"]
+
+    frame.insert(frame.columns.get_loc("Name"), "Logo", [
+        team_logo(team_id, season) if pd.notna(team_id) else None
+        for team_id in team_ids
+    ])
+    return frame
+
+
 def standings_table(tables, season, rnd, kind="driver"):
     """Official standings after `rnd`. Evo = places gained since the previous round."""
     names, id_col, key = _names(tables, kind)
     s = tables[key]
     s = s.loc[s["year"].eq(season) & s["round"].eq(rnd)].sort_values("positionDisplayOrder")
-    return pd.DataFrame({
+    frame = pd.DataFrame({
         "id": s[id_col].values,
         "Pos": s["positionText"].values,
         "Name": s[id_col].map(lambda i: names.get(i, i)).values,
         "Points": s["points"].values,
         "Evo": s["positionsGained"].fillna(0).astype(int).values,
     })
+    return _with_team_logos(frame, tables, season, rnd, kind)
 
 
 def _championship_runs(season):
@@ -171,16 +198,19 @@ def forecast_table(tables, season, rnd, kind="driver"):
     file = "driver_predictions.csv" if kind == "driver" else "constructor_predictions.csv"
     f = pd.read_csv(_championship_runs(season)[start] / file)
     f = f.sort_values(["average_final_points", "title_probability_pct"], ascending=False).reset_index(drop=True)
-    current = standings_table(tables, season, start, kind)
+    
+    # compare the forecast with the selected standings round
+    current = standings_table(tables, season, rnd, kind)
     current_pos = dict(zip(current["id"], range(1, len(current) + 1)))
-    return pd.DataFrame({
+    frame = pd.DataFrame({
         "id": f[id_col],
         "Pos": [str(i) for i in range(1, len(f) + 1)],
         "Name": f[id_col].map(lambda i: names.get(i, i)),
         "Points": f["average_final_points"].round(1),
         "Evo": [current_pos.get(i, len(f)) - (n + 1) for n, i in enumerate(f[id_col])],
         "Title %": f["title_probability_pct"],
-    }), start
+    })
+    return _with_team_logos(frame, tables, season, rnd, kind), start
 
 
 def title_probabilities(tables, season, rnd, kind="driver", top_n=3):
@@ -197,32 +227,93 @@ def title_probabilities(tables, season, rnd, kind="driver", top_n=3):
     }
 
 
+def _favorite_banner(tables, season, rnd, kind):
+    standings = standings_table(tables, season, rnd, kind)
+    if standings.empty:
+        return None
+
+    leader = standings.iloc[0]
+    rivals = standings.iloc[1:]
+
+    remaining = tables["races"].loc[
+        tables["races"]["year"].eq(season)
+        & tables["races"]["round"].gt(rnd)
+    ]
+
+    # calculate the maximum points still available to one rival
+    race_max, sprint_max = (25, 8) if kind == "driver" else (43, 15)
+
+    remaining_points = (
+        len(remaining) * race_max
+        + remaining["sprintRaceDate"].notna().sum() * sprint_max
+    )
+
+    rival_max = rivals["Points"] + remaining_points
+    champion = remaining.empty or rival_max.lt(leader["Points"]).all()
+
+    # check race countback when a rival can only tie on points
+    if not champion and rival_max.le(leader["Points"]).all():
+        results = tables["results"].loc[
+            tables["results"]["year"].eq(season)
+            & tables["results"]["round"].le(rnd)
+        ]
+
+        id_column = "driverId" if kind == "driver" else "constructorId"
+        positions = sorted(
+            set(results["positionNumber"].dropna()) | {1, 2}
+        )
+
+        counts = pd.crosstab(
+            results[id_column],
+            results["positionNumber"],
+        ).reindex(
+            index=standings["id"],
+            columns=positions,
+            fill_value=0,
+        )
+
+        champion = True
+        tied_rivals = rivals.loc[rival_max.eq(leader["Points"])]
+
+        for rival_id in tied_rivals["id"]:
+            best_record = counts.loc[rival_id].copy()
+
+            # maximum race points require wins and team one-two finishes
+            best_record.loc[1] += len(remaining)
+
+            if kind == "team":
+                best_record.loc[2] += len(remaining)
+
+            if tuple(counts.loc[leader["id"]]) <= tuple(best_record):
+                champion = False
+                break
+
+    if champion:
+        return "Champion", leader["Name"], (
+            f"{leader['Points']:g} points · title mathematically secured"
+        )
+
+    probabilities = title_probabilities(
+        tables, season, rnd, kind=kind, top_n=1
+    )
+
+    if probabilities:
+        name, percentage = probabilities["top"][0]
+
+        return "Favorite", name, (
+            f"{percentage:.0f}% title chance "
+            f"(simulated after round {probabilities['after_round']})"
+        )
+
+    return "Leader", leader["Name"], f"{leader['Points']:g} points"
+
+
 def favorite(tables, season, rnd):
-    """('Champion'|'Favorite', name, detail) for the Standings banner."""
-    final_round = int(tables["races"].loc[tables["races"]["year"].eq(season), "round"].max())
-    if rnd >= final_round:
-        top = standings_table(tables, season, rnd).iloc[0]
-        return "Champion", top["Name"], f"{top['Points']:g} points"
-    probs = title_probabilities(tables, season, rnd, top_n=1)
-    if probs:
-        name, pct = probs["top"][0]
-        return "Favorite", name, f"{pct:.0f}% title chance (simulated after round {probs['after_round']})"
-    top = standings_table(tables, season, rnd).iloc[0]
-    return "Leader", top["Name"], f"{top['Points']:g} points"
+    return _favorite_banner(tables, season, rnd, "driver")
 
 
 def favorite_team(tables, season, rnd):
-    final_round = int(tables["races"].loc[tables["races"]["year"].eq(season), "round"].max())
-    table = standings_table(tables, season, rnd, "team")
-    if table.empty:
-        return None
-    if rnd >= final_round:
-        return "Champion", table.iloc[0]["Name"], f"{table.iloc[0]['Points']:g} points"
-    probs = title_probabilities(tables, season, rnd, kind="team", top_n=1)
-    if probs:
-        name, pct = probs["top"][0]
-        return "Favorite", name, f"{pct:.0f}% title chance (simulated after round {probs['after_round']})"
-    return "Leader", table.iloc[0]["Name"], f"{table.iloc[0]['Points']:g} points"
+    return _favorite_banner(tables, season, rnd, "team")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -249,6 +340,7 @@ def race_prediction(tables, race, mode):
     return pd.DataFrame({
         "id": p["driverId"].values,
         "Pos": pos.values,
+        "Logo": [team_logo(team, race["year"]) for team in p["constructorId"]],
         "Driver": p["driverId"].map(lambda d: tables["drivers"].get(d, d)).values,
         "Const.": p["constructorId"].map(lambda t: tables["teams"].get(t, t)).values,
         "Points": [RACE_POINTS[i - 1] if i <= 10 else 0 for i in pos],
@@ -275,27 +367,24 @@ def predicted_outcome(tables, race, after_quali):
 
 
 def model_errors(tables, race):
-    """Mean absolute position error of the saved predictions vs. the result.
-
-    Baseline = "finish where you qualified" (grid position as the prediction).
-    Returns {} when the race has no results or no saved predictions.
-    """
-    res = tables["results"]
-    actual = res.loc[res["raceId"].eq(race["id"])].set_index("driverId")["positionDisplayOrder"]
-    if actual.empty:
+    path = dd.PROJECT_DIR / "data" / "evaluation" / "race_mae.csv"
+    if not path.exists():
         return {}
-    out = {}
-    for label, mode in [("Pre-qualifying model", "pre"), ("Post-qualifying model", "post")]:
-        pred = race_prediction(tables, race, mode)
-        if not pred.empty:
-            pred = pred.set_index("id")
-            common = pred.index.intersection(actual.index)
-            out[label] = float((pred.loc[common, "Pos"] - actual[common]).abs().mean())
-    grid = tables["qualifying"].loc[tables["qualifying"]["raceId"].eq(race["id"])].set_index("driverId")["positionDisplayOrder"]
-    common = grid.index.intersection(actual.index)
-    if len(common) and out:
-        out["Baseline (finish = grid)"] = float((grid[common] - actual[common]).abs().mean())
-    return out
+
+    evaluation = pd.read_csv(path)
+    selected = evaluation.loc[evaluation["raceId"].eq(race["id"])]
+    errors = {}
+
+    for _, row in selected.iterrows():
+        label = {
+            "pre": "Pre-qualifying model",
+            "post": "Post-qualifying model",
+        }[row["mode"]]
+
+        errors[label] = float(row["model_mae"])
+        errors[row["baseline_name"]] = float(row["baseline_mae"])
+
+    return errors
 
 
 # ─────────────────────────────────────────────────────────────────────────────

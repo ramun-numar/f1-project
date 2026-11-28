@@ -20,6 +20,12 @@ def _read(name):
     return pd.read_csv(RAW_DIR / f"f1db-{name}.csv", low_memory=False)
 
 
+def driver_names():
+    # use the recorded surname rather than splitting a full name
+    drivers = _read("drivers").set_index("id")
+    return drivers["lastName"].fillna(drivers["name"])
+
+
 def load_tables():
     """Read every CSV the dashboard needs once. The page caches the result."""
     return {
@@ -27,7 +33,7 @@ def load_tables():
         "results": _read("races-race-results"),
         "driver_standings": _read("races-driver-standings"),
         "team_standings": _read("races-constructor-standings"),
-        "drivers": _read("drivers").set_index("id")["name"],          # id -> "Max Verstappen"
+        "drivers": driver_names(),                                # driver id -> surname
         "teams": _read("constructors").set_index("id")["name"],       # id -> "Red Bull"
         "grands_prix": _read("grands-prix").set_index("id")["fullName"],
         "circuits": _read("circuits").set_index("id")["name"],

@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import tif1
+from data import dashboard_data as dd
 
 # Designed by AI
 # Coded by Human :)
@@ -86,16 +87,18 @@ def feature_group(name):
 def plot_race_results(prediction_data):
 
     data = prediction_data.sort_values("predicted_position").copy()
-    driver_order = data["driverId"].tolist()
+    names = dd.driver_names()
+    data["Driver"] = data["driverId"].map(names).fillna(data["driverId"])
+    driver_order = data["Driver"].tolist()
 
     fig = px.bar(
         data,
         x="predicted_position",
-        y="driverId",
+        y="Driver",
         color="constructorId",
         orientation="h",
         hover_data=["predicted_score"],
-        category_orders={"driverId": driver_order[::-1]}
+        category_orders={"Driver": driver_order[::-1]}
     )
 
     fig = f1_style(
@@ -169,6 +172,7 @@ def plot_prediction_breakdown(driver, race_model):
     intercept = float(np.asarray(ridge.intercept_).item())
     predicted_score = intercept + grouped.sum()
     driver_id = str(driver["driverId"].iloc[0])
+    driver_name = dd.driver_names().get(driver_id, driver_id)
 
     # Create waterfall chart
     fig = go.Figure(go.Waterfall(
@@ -199,7 +203,7 @@ def plot_prediction_breakdown(driver, race_model):
     fig = f1_style(
         fig,
         title="PREDICTION BREAKDOWN",
-        subtitle=f"Driver: {driver_id} | Ridge Regression Feature Contributions",
+        subtitle=f"Driver: {driver_name} | Ridge Regression Feature Contributions",
         height=600
     )
 
@@ -218,6 +222,8 @@ def plot_prediction_breakdown(driver, race_model):
 def plot_position_development(year, circuit, selected_driver=None):
 
     session = tif1.get_session(year, circuit, "Race")
+
+    driver_names = session.drivers_df.set_index("Driver")["LastName"].to_dict()
 
     # prepare lap positions
     positions = session.laps[["Driver", "LapNumber", "Position"]].copy()
@@ -247,10 +253,10 @@ def plot_position_development(year, circuit, selected_driver=None):
             x=d["LapNumber"],
             y=d["Position"],
             mode="lines",
-            name=driver,
+            name=driver_names.get(driver, driver),
             opacity=0.85 if selected_driver is None else (1 if highlighted else 0.4),
             line=dict(width=4 if selected_driver == driver else 2),
-            hovertemplate=f"<b>{driver}</b><br>Lap %{{x}}<br>Position P%{{y}}<extra></extra>"
+            hovertemplate=f"<b>{driver_names.get(driver, driver)}</b><br>Lap %{{x}}<br>Position P%{{y}}<extra></extra>"
         ))
 
     # apply F1 styling

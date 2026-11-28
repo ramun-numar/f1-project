@@ -10,6 +10,7 @@ import tif1
 def get_overtake_highlights(year, circuit):
 
     session = tif1.get_session(year, circuit, "Race")
+    driver_names = session.drivers_df.set_index("Driver")["LastName"].to_dict()
     laps = session.laps.copy()
 
     # Prepare position data
@@ -98,8 +99,8 @@ def get_overtake_highlights(year, circuit):
 
     highlights["Headline"] = (
         highlights["Category"] + "! " +
-        highlights["GainedAhead"] + " moves ahead of " +
-        highlights["FellBehind"]
+        highlights["GainedAhead"].map(driver_names).fillna(highlights["GainedAhead"]) + " moves ahead of " +
+        highlights["FellBehind"].map(driver_names).fillna(highlights["FellBehind"])
     )
 
     return highlights.reset_index(drop=True)
@@ -118,6 +119,7 @@ def telemetry_viz_2drivers_2modes(year, circuit, driver1, driver2, fps=20, lap_n
     session = tif1.get_session(year, circuit, "Race")
     track = session.get_circuit_info().track
     drivers = [driver1, driver2]
+    driver_names = session.drivers_df.set_index("Driver")["LastName"].to_dict()
     colors = [RED, BLUE]
     telemetry_data = {}
 
@@ -215,7 +217,7 @@ def telemetry_viz_2drivers_2modes(year, circuit, driver1, driver2, fps=20, lap_n
 
         sections["Delta"] = np.diff(time1) - np.diff(time2)
         sections["Winner"] = np.where(sections["Delta"] > 0, driver2, driver1)
-        sections["Message"] = (sections["Winner"] + " gained " + sections["Delta"].abs().round(3).astype(str) + "s in " + sections["Section"])
+        sections["Message"] = (sections["Winner"].map(driver_names).fillna(sections["Winner"]) + " gained " + sections["Delta"].abs().round(3).astype(str) + "s in " + sections["Section"])
         message_times = np.maximum(time1[1:], time2[1:])
         section_x = np.concatenate((corners["X"].to_numpy(), [track["X"].iloc[0]]))
         section_y = np.concatenate((corners["Y"].to_numpy(), [track["Y"].iloc[0]]))
@@ -231,14 +233,14 @@ def telemetry_viz_2drivers_2modes(year, circuit, driver1, driver2, fps=20, lap_n
                                         dict(symbol="circle", color=BLUE, size=11)]):
         fig.add_trace(go.Scatter(
             x=[telemetry_data[driver]["x"][0]], y=[telemetry_data[driver]["y"][0]],
-            mode="markers", name=driver, marker=marker, hoverinfo="skip"
+            mode="markers", name=driver_names.get(driver, driver), marker=marker, hoverinfo="skip"
         ))
 
     # figure title depends on "mode"
     mode = "Fastest Lap" if lap_number is None else f"Lap {lap_number} / Race Replay"
     fig.update_layout(
         title=dict(
-            text=f"<b>F1 / LAP TELEMETRY</b><br><span style='font-size:14px;color:{MUTED}'>{year} {circuit} | <span style='color:{RED}'>{driver1}</span> vs <span style='color:{BLUE}'>{driver2}</span> | {mode}</span>",
+            text=f"<b>F1 / LAP TELEMETRY</b><br><span style='font-size:14px;color:{MUTED}'>{year} {circuit} | <span style='color:{RED}'>{driver_names.get(driver1, driver1)}</span> vs <span style='color:{BLUE}'>{driver_names.get(driver2, driver2)}</span> | {mode}</span>",
             font=dict(size=23, color=WHITE), x=0.04, y=0.97, xanchor="left", yanchor="top"
         ),
         template="plotly_dark", paper_bgcolor=BACKGROUND, plot_bgcolor=BACKGROUND,

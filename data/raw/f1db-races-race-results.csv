@@ -7735,7 +7735,7 @@
 320,1979,7,22,,"DNQ","8","patrick-tambay","mclaren","ford","goodyear",false,,,,,,,,,,,,,false,22,"22",,,,,false,,false
 320,1979,7,23,,"DNQ","17","jan-lammers","shadow","ford","goodyear",false,,,,,,,,,,,,,false,23,"23",,,,,false,,false
 320,1979,7,24,,"DNQ","22","derek-daly","ensign","ford","goodyear",false,,,,,,,,,,,,,false,24,"24",,,,,false,,false
-320,1979,7,25,,"DNPQ","24","gianfranco-brancatelli","merzario","ford","goodyear",false,,,,,,,,,,,,,false,25,"25",,,,,false,,false
+320,1979,7,25,,"DNPQ","24","gianfranco-brancatelli","merzario","ford","goodyear",false,,,,,,,,,,,,,false,,,,,,,false,,false
 321,1979,8,1,1,"1","15","jean-pierre-jabouille","renault","renault","michelin",false,80,"1:35:20.420",5720420,,,,,,,,,9,true,1,"1",1,"1",0,,false,,false
 321,1979,8,2,2,"2","12","gilles-villeneuve","ferrari","ferrari","michelin",false,80,"1:35:35.010",5735010,,,"+14.590",14590,,"+14.590",14590,,6,false,3,"3",3,"3",1,,false,,false
 321,1979,8,3,3,"3","16","rene-arnoux","renault","renault","michelin",false,80,"1:35:35.250",5735250,,,"+14.830",14830,,"+0.240",240,,4,false,2,"2",2,"2",-1,,true,,false
@@ -13351,7 +13351,7 @@
 510,1991,10,29,,"DNQ","35","eric-van-de-poele","modena","lamborghini","goodyear",false,,,,,,,,,,,,,false,29,"29",,,,,false,,false
 510,1991,10,30,,"DNQ","12","michael-bartels","lotus","judd","goodyear",false,,,,,,,,,,,,,false,30,"30",,,,,false,,false
 510,1991,10,31,,"DNPQ","17","gabriele-tarquini","ags","ford","goodyear",false,,,,,,,,,,,,,false,,,,,,,false,,false
-510,1991,10,32,,"DNQ","10","alex-caffi","footwork","ford","goodyear",false,,,,,,,,,,,,,false,,,,,,,false,,false
+510,1991,10,32,,"DNPQ","10","alex-caffi","footwork","ford","goodyear",false,,,,,,,,,,,,,false,,,,,,,false,,false
 510,1991,10,33,,"DNPQ","18","fabrizio-barbazza","ags","ford","goodyear",false,,,,,,,,,,,,,false,,,,,,,false,,false
 510,1991,10,34,,"DNPQ","31","pedro-chaves","coloni","ford","goodyear",false,,,,,,,,,,,,,false,,,,,,,false,,false
 511,1991,11,1,1,"1","1","ayrton-senna","mclaren","honda","goodyear",false,44,"1:27:17.669",5237669,,,,,,,,,10,true,1,"1",1,"1",0,,false,,false
@@ -27555,26 +27555,26 @@
 1161,2026,12,21,,"DNF","87","oliver-bearman","haas","ferrari","pirelli",false,2,,,,,,,,,,"Engine",,false,20,"20",20,"20",,0,false,false,false
 1161,2026,12,22,,"DNF","3","max-verstappen","red-bull","red-bull-ford","pirelli",false,0,,,,,,,,,,"Accident",,false,7,"7",7,"7",,0,false,false,false
 1162,2026,13,1,1,"1","12","kimi-antonelli","mercedes","mercedes","pirelli",false,53,"1:51:15.281",6675281,,,,,,,,,25,false,7,"7",19,"19",18,2,true,true,false
-1162,2026,13,2,2,"2","63","george-russell","mercedes","mercedes","pirelli",false,53,"1:51:19.138",6679138,,,"+3.857",3857,,"+3.857",3857,,18,false,2,"2",2,"2",0,0,false,false,false
+1162,2026,13,2,2,"2","63","george-russell","mercedes","mercedes","pirelli",false,53,"1:51:19.138",6679138,,,"+3.857",3857,,"+3.857",3857,,18,false,2,"2",2,"2",0,1,false,false,false
 1162,2026,13,3,3,"3","3","max-verstappen","red-bull","red-bull-ford","pirelli",false,53,"1:51:29.999",6689999,,,"+14.718",14718,,"+10.861",10861,,15,false,6,"6",5,"5",2,2,false,false,false
-1162,2026,13,4,4,"4","1","lando-norris","mclaren","mercedes","pirelli",false,53,"1:51:34.337",6694337,,,"+19.056",19056,,"+4.338",4338,,12,false,9,"9",8,"8",4,0,false,false,false
-1162,2026,13,5,5,"5","81","oscar-piastri","mclaren","mercedes","pirelli",false,53,"1:51:34.534",6694534,,,"+19.253",19253,,"+0.197",197,,10,false,3,"3",6,"6",1,0,false,false,false
-1162,2026,13,6,6,"6","44","lewis-hamilton","ferrari","ferrari","pirelli",false,53,"1:51:39.936",6699936,,,"+24.655",24655,,"+5.402",5402,,8,false,5,"5",4,"4",-2,0,false,false,false
-1162,2026,13,7,7,"7","10","pierre-gasly","alpine","mercedes","pirelli",false,53,"1:51:42.632",6702632,,,"+27.351",27351,,"+2.696",2696,,6,true,1,"1",1,"1",-6,0,false,false,false
-1162,2026,13,8,8,"8","41","arvid-lindblad","racing-bulls","red-bull-ford","pirelli",false,53,"1:52:00.417",6720417,,,"+45.136",45136,,"+17.785",17785,,4,false,10,"10",9,"9",1,0,false,false,false
-1162,2026,13,9,9,"9","43","franco-colapinto","alpine","mercedes","pirelli",false,53,"1:52:02.634",6722634,,,"+47.353",47353,,"+2.217",2217,,2,false,8,"8",7,"7",-2,0,false,false,false
-1162,2026,13,10,10,"10","22","yuki-tsunoda","racing-bulls","red-bull-ford","pirelli",false,53,"1:52:13.468",6733468,,,"+58.187",58187,,"+10.834",10834,,1,false,17,"17",15,"15",5,0,false,false,false
-1162,2026,13,11,11,"11","5","gabriel-bortoleto","audi","audi","pirelli",false,53,"1:52:20.468",6740468,,,"+1:05.187",65187,,"+7.000",7000,,,false,11,"11",10,"10",-1,0,false,false,false
+1162,2026,13,4,4,"4","1","lando-norris","mclaren","mercedes","pirelli",false,53,"1:51:34.337",6694337,,,"+19.056",19056,,"+4.338",4338,,12,false,9,"9",8,"8",4,1,false,false,false
+1162,2026,13,5,5,"5","81","oscar-piastri","mclaren","mercedes","pirelli",false,53,"1:51:34.534",6694534,,,"+19.253",19253,,"+0.197",197,,10,false,3,"3",6,"6",1,1,false,false,false
+1162,2026,13,6,6,"6","44","lewis-hamilton","ferrari","ferrari","pirelli",false,53,"1:51:39.936",6699936,,,"+24.655",24655,,"+5.402",5402,,8,false,5,"5",4,"4",-2,1,false,false,false
+1162,2026,13,7,7,"7","10","pierre-gasly","alpine","mercedes","pirelli",false,53,"1:51:42.632",6702632,,,"+27.351",27351,,"+2.696",2696,,6,true,1,"1",1,"1",-6,1,false,false,false
+1162,2026,13,8,8,"8","41","arvid-lindblad","racing-bulls","red-bull-ford","pirelli",false,53,"1:52:00.417",6720417,,,"+45.136",45136,,"+17.785",17785,,4,false,10,"10",9,"9",1,1,false,false,false
+1162,2026,13,9,9,"9","43","franco-colapinto","alpine","mercedes","pirelli",false,53,"1:52:02.634",6722634,,,"+47.353",47353,,"+2.217",2217,,2,false,8,"8",7,"7",-2,1,false,false,false
+1162,2026,13,10,10,"10","22","yuki-tsunoda","racing-bulls","red-bull-ford","pirelli",false,53,"1:52:13.468",6733468,,,"+58.187",58187,,"+10.834",10834,,1,false,17,"17",15,"15",5,1,false,false,false
+1162,2026,13,11,11,"11","5","gabriel-bortoleto","audi","audi","pirelli",false,53,"1:52:20.468",6740468,,,"+1:05.187",65187,,"+7.000",7000,,,false,11,"11",10,"10",-1,1,false,false,false
 1162,2026,13,12,12,"12","27","nico-hulkenberg","audi","audi","pirelli",false,53,"1:52:21.468",6741468,,,"+1:06.187",66187,,"+1.000",1000,,,false,13,"13",12,"12",0,2,false,false,false
 1162,2026,13,13,13,"13","55","carlos-sainz-jr","williams","mercedes","pirelli",false,53,"1:52:29.398",6749398,,,"+1:14.117",74117,,"+7.930",7930,,,false,15,"15",13,"13",0,2,false,false,false
 1162,2026,13,14,14,"14","30","liam-lawson","red-bull","red-bull-ford","pirelli",false,53,"1:52:30.890",6750890,,,"+1:15.609",75609,,"+1.492",1492,,,false,14,"14",,"PL",8,2,false,false,false
-1162,2026,13,15,15,"15","87","oliver-bearman","haas","ferrari","pirelli",false,53,"1:52:34.239",6754239,,,"+1:18.958",78958,,"+3.349",3349,,,false,12,"12",11,"11",-4,0,false,false,false
+1162,2026,13,15,15,"15","87","oliver-bearman","haas","ferrari","pirelli",false,53,"1:52:34.239",6754239,,,"+1:18.958",78958,,"+3.349",3349,,,false,12,"12",11,"11",-4,1,false,false,false
 1162,2026,13,16,16,"16","31","esteban-ocon","haas","ferrari","pirelli",false,52,,,,,"+1 lap",,1,,,,,false,16,"16",14,"14",-2,2,false,false,false
 1162,2026,13,17,17,"17","23","alexander-albon","williams","mercedes","pirelli",false,52,,,,,"+1 lap",,1,,,,,false,18,"18",20,"20",3,2,false,false,false
 1162,2026,13,18,18,"18","11","sergio-perez","cadillac","ferrari","pirelli",false,52,,,"5.000",5000,"+1 lap",,1,,,,,false,20,"20",17,"17",-1,2,false,false,false
 1162,2026,13,19,19,"19","77","valtteri-bottas","cadillac","ferrari","pirelli",false,51,,,,,"+2 laps",,2,,,,,false,19,"19",16,"16",-3,2,false,false,false
-1162,2026,13,20,,"DNF","18","lance-stroll","aston-martin","honda","pirelli",false,26,,,,,,,,,,"Hydraulics",,false,22,"22",18,"18",,0,false,false,false
-1162,2026,13,21,,"DNF","14","fernando-alonso","aston-martin","honda","pirelli",false,23,,,,,,,,,,"Mechanical",,false,21,"21",,"PL",,0,false,false,false
+1162,2026,13,20,,"DNF","18","lance-stroll","aston-martin","honda","pirelli",false,26,,,,,,,,,,"Hydraulics",,false,22,"22",18,"18",,1,false,false,false
+1162,2026,13,21,,"DNF","14","fernando-alonso","aston-martin","honda","pirelli",false,23,,,,,,,,,,"Mechanical",,false,21,"21",,"PL",,1,false,false,false
 1162,2026,13,22,,"DNF","16","charles-leclerc","ferrari","ferrari","pirelli",false,1,,,,,,,,,,"Accident",,false,4,"4",3,"3",,0,false,false,false
 1163,2026,14,1,1,"1","12","kimi-antonelli","mercedes","mercedes","pirelli",false,57,"1:34:23.754",5663754,,,,,,,,,25,false,2,"2",2,"2",1,1,false,false,false
 1163,2026,14,2,2,"2","3","max-verstappen","red-bull","red-bull-ford","pirelli",false,57,"1:34:28.105",5668105,,,"+4.351",4351,,"+4.351",4351,,18,false,3,"3",3,"3",1,1,false,true,false
@@ -27730,3 +27730,25 @@
 1169,2026,20,20,20,"20","51","rafael-camara","haas","ferrari","pirelli",false,69,,,,,"+2 laps",,2,,,,,false,13,"13",11,"11",-9,3,false,false,false
 1169,2026,20,21,,"DNF","18","lance-stroll","aston-martin","honda","pirelli",false,30,,,,,,,,,,"Battery",,false,19,"19",16,"16",,1,false,false,false
 1169,2026,20,22,,"DNS","77","valtteri-bottas","cadillac","ferrari","pirelli",false,0,,,,,,,,,,"Wheel nut",,false,20,"20",17,"17",,0,false,false,false
+1170,2026,21,1,1,"1","3","max-verstappen","red-bull","red-bull-ford","pirelli",false,50,"1:27:39.624",5259624,,,,,,,,,25,true,2,"2",1,"1",0,1,false,true,false
+1170,2026,21,2,2,"2","1","lando-norris","mclaren","mercedes","pirelli",false,50,"1:27:40.263",5260263,,,"+0.639",639,,"+0.639",639,,18,false,4,"4",3,"3",1,1,false,false,false
+1170,2026,21,3,3,"3","81","oscar-piastri","mclaren","mercedes","pirelli",false,50,"1:27:41.153",5261153,,,"+1.529",1529,,"+0.890",890,,15,false,7,"7",17,"17",14,1,false,false,false
+1170,2026,21,4,4,"4","12","kimi-antonelli","mercedes","mercedes","pirelli",false,50,"1:27:42.198",5262198,,,"+2.574",2574,,"+1.045",1045,,12,false,1,"1",6,"6",2,1,false,false,false
+1170,2026,21,5,5,"5","10","pierre-gasly","alpine","mercedes","pirelli",false,50,"1:27:42.551",5262551,,,"+2.927",2927,,"+0.353",353,,10,false,9,"9",8,"8",3,1,false,false,false
+1170,2026,21,6,6,"6","43","franco-colapinto","alpine","mercedes","pirelli",false,50,"1:27:47.579",5267579,,,"+7.955",7955,,"+5.028",5028,,8,false,10,"10",9,"9",3,1,false,false,false
+1170,2026,21,7,7,"7","44","lewis-hamilton","ferrari","ferrari","pirelli",false,50,"1:27:52.419",5272419,,,"+12.795",12795,,"+4.840",4840,,6,false,12,"12",11,"11",4,1,false,false,false
+1170,2026,21,8,8,"8","55","carlos-sainz-jr","williams","mercedes","pirelli",false,50,"1:27:52.562",5272562,,,"+12.938",12938,,"+0.143",143,,4,false,14,"14",20,"20",12,1,false,false,false
+1170,2026,21,9,9,"9","63","george-russell","mercedes","mercedes","pirelli",false,50,"1:27:52.816",5272816,,,"+13.192",13192,,"+0.254",254,,2,false,3,"3",2,"2",-7,1,false,false,false
+1170,2026,21,10,10,"10","16","charles-leclerc","ferrari","ferrari","pirelli",false,50,"1:27:57.178",5277178,"10.000",10000,"+17.554",17554,,"+4.362",4362,,1,false,11,"11",10,"10",0,1,false,false,false
+1170,2026,21,11,11,"11","27","nico-hulkenberg","audi","audi","pirelli",false,50,"1:28:02.344",5282344,,,"+22.720",22720,,"+5.166",5166,,,false,13,"13",12,"12",1,1,false,false,false
+1170,2026,21,12,12,"12","5","gabriel-bortoleto","audi","audi","pirelli",false,50,"1:28:08.226",5288226,,,"+28.602",28602,,"+5.882",5882,,,false,15,"15",13,"13",1,1,false,false,false
+1170,2026,21,13,13,"13","87","oliver-bearman","haas","ferrari","pirelli",false,50,"1:28:08.467",5288467,,,"+28.843",28843,,"+0.241",241,,,false,,"NC",22,"22",9,1,false,false,false
+1170,2026,21,14,14,"14","30","liam-lawson","racing-bulls","red-bull-ford","pirelli",false,50,"1:28:16.212",5296212,,,"+36.588",36588,,"+7.745",7745,,,false,8,"8",,"PL",-7,1,true,false,false
+1170,2026,21,15,15,"15","6","isack-hadjar","red-bull","red-bull-ford","pirelli",false,50,"1:28:26.112",5306112,"10.000",10000,"+46.488",46488,,"+9.900",9900,,,false,5,"5",4,"4",-11,2,false,false,false
+1170,2026,21,16,16,"16","51","rafael-camara","haas","ferrari","pirelli",false,50,"1:28:27.438",5307438,,,"+47.814",47814,,"+1.326",1326,,,false,17,"17",15,"15",-1,2,false,false,false
+1170,2026,21,17,17,"17","18","lance-stroll","aston-martin","honda","pirelli",false,50,"1:28:47.977",5327977,,,"+1:08.353",68353,,"+20.539",20539,,,false,20,"20",21,"21",4,1,false,false,false
+1170,2026,21,18,18,"18","77","valtteri-bottas","cadillac","ferrari","pirelli",false,50,"1:28:51.297",5331297,,,"+1:11.673",71673,,"+3.320",3320,,,false,21,"21",19,"19",1,2,false,false,false
+1170,2026,21,19,19,"19","14","fernando-alonso","aston-martin","honda","pirelli",false,49,,,,,,,,,,"Engine",,false,19,"19",18,"18",-1,1,false,false,false
+1170,2026,21,20,,"DNF","41","arvid-lindblad","racing-bulls","red-bull-ford","pirelli",false,19,,,,,,,,,,"Spun off",,false,6,"6",5,"5",,1,false,false,false
+1170,2026,21,21,,"DNF","11","sergio-perez","cadillac","ferrari","pirelli",false,17,,,,,,,,,,"Collision",,false,18,"18",16,"16",,0,false,false,false
+1170,2026,21,22,,"DNS","23","alexander-albon","williams","mercedes","pirelli",false,0,,,,,,,,,,"Brakes",,false,16,"16",14,"14",,0,false,false,false

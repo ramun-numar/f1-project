@@ -49,11 +49,33 @@ with prev_col, st.container(border=True, height="stretch"):
 st.space("small")
 
 # ── Row 2: standings ─────────────────────────────────────────────────────────
+# use one forecast switch for both championship tables
+forecast = st.toggle("Forecast", key="home_forecast")
+
+if forecast:
+    st.caption(
+        "Evo shows projected places gained or lost from the current standings."
+    )
+
 drivers_col, teams_col = st.columns(2, gap="medium")
+
 with drivers_col:
-    ui.standings_card(tbl, season, rnd, "driver", key="home_", link_page="pages/drivers.py")
+    ui.standings_card(
+        tbl, season, rnd, "driver",
+        key="home_",
+        link_page="pages/drivers.py",
+        forecast=forecast,
+        show_evo=forecast,
+    )
+
 with teams_col:
-    ui.standings_card(tbl, season, rnd, "team", key="home_", link_page="pages/teams.py")
+    ui.standings_card(
+        tbl, season, rnd, "team",
+        key="home_",
+        link_page="pages/teams.py",
+        forecast=forecast,
+        show_evo=forecast,
+    )
 
 # ── Slow part last (see ui.draw_track_map) ───────────────────────────────────
 if map_slot is not None:

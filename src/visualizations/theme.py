@@ -1,3 +1,8 @@
+import base64
+from functools import lru_cache
+from pathlib import Path
+
+
 # shared team colors by season for the dashboard charts
 TEAM_COLORS = {
     2020: {
@@ -86,3 +91,53 @@ TEAM_COLORS = {
         "williams": "#64C4FF"
     }
 }
+
+
+@lru_cache(maxsize=256)
+def team_logo(constructor_id, season):
+    # keep the logo tied to the constructor and season shown on the page
+    folder = (
+        Path(__file__).resolve().parents[2]
+        / "assets" / "team_logos" / str(int(season))
+    )
+
+    for extension, mime in [("svg", "image/svg+xml"), ("png", "image/png")]:
+        path = folder / f"{constructor_id}.{extension}"
+
+        if path.is_file():
+            content = path.read_bytes()
+
+            # make dark logos readable on the dark table background
+            color = {
+                "mercedes": "#FFFFFF",
+                "cadillac": "#FFFFFF",
+                "audi": "#FF2D00",
+                "aston-martin": TEAM_COLORS.get(int(season), {}).get(
+                    "aston-martin", "#229971"
+                ),
+            }.get(constructor_id)
+
+            if extension == "svg" and color:
+                svg = content.decode("utf-8")
+
+                for dark in ["black", "#1D1D1B", "#000000", "#000"]:
+                    svg = svg.replace(f'fill="{dark}"', f'fill="{color}"')
+
+                content = svg.encode("utf-8")
+
+            encoded = base64.b64encode(content).decode("ascii")
+            image = f"data:{mime};base64,{encoded}"
+
+            # let the table background show through
+            badge = (
+                '<svg xmlns="http://www.w3.org/2000/svg" width="44" height="30" '
+                'viewBox="0 0 44 30">'
+                f'<image href="{image}" x="3" y="3" width="38" height="24" '
+                'preserveAspectRatio="xMidYMid meet"/></svg>'
+            )
+
+            return "data:image/svg+xml;base64," + base64.b64encode(
+                badge.encode("utf-8")
+            ).decode("ascii")
+
+    return None

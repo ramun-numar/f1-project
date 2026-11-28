@@ -1,0 +1,278 @@
+[
+  {
+    "year": 2020,
+    "constructorId": "alphatauri",
+    "source": "https://media.formula1.com/content/dam/fom-website/teams/2020/alphatauri-logo.png",
+    "note": "svg display filter removes white badge pixels; alpha is retained; monochrome marks adapted for the dark theme"
+  },
+  {
+    "year": 2020,
+    "constructorId": "ferrari",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/ferrari/2025ferrarilogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2020,
+    "constructorId": "haas",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/haas/2025haaslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2020,
+    "constructorId": "mclaren",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/mclaren/2025mclarenlogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2020,
+    "constructorId": "mercedes",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/mercedes/2025mercedeslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2020,
+    "constructorId": "racing-point",
+    "source": "https://media.formula1.com/content/dam/fom-website/teams/2020/racing-point-logo.png",
+    "note": "svg display filter removes white badge pixels; alpha is retained; monochrome marks adapted for the dark theme"
+  },
+  {
+    "year": 2020,
+    "constructorId": "red-bull",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/redbullracing/2025redbullracinglogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2020,
+    "constructorId": "renault",
+    "source": "https://media.formula1.com/content/dam/fom-website/teams/2020/renault-logo.png",
+    "note": "svg display filter removes white badge pixels; alpha is retained; monochrome marks adapted for the dark theme"
+  },
+  {
+    "year": 2020,
+    "constructorId": "williams",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/williams/2025williamslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2021,
+    "constructorId": "alphatauri",
+    "source": "https://media.formula1.com/content/dam/fom-website/teams/2021/alphatauri-logo.png",
+    "note": "svg display filter removes white badge pixels; alpha is retained; monochrome marks adapted for the dark theme"
+  },
+  {
+    "year": 2021,
+    "constructorId": "alpine",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/alpine/2025alpinelogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2021,
+    "constructorId": "aston-martin",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/astonmartin/2025astonmartinlogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2021,
+    "constructorId": "ferrari",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/ferrari/2025ferrarilogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2021,
+    "constructorId": "haas",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/haas/2025haaslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2021,
+    "constructorId": "mclaren",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/mclaren/2025mclarenlogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2021,
+    "constructorId": "mercedes",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/mercedes/2025mercedeslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2021,
+    "constructorId": "red-bull",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/redbullracing/2025redbullracinglogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2021,
+    "constructorId": "williams",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/williams/2025williamslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2022,
+    "constructorId": "alphatauri",
+    "source": "https://media.formula1.com/content/dam/fom-website/teams/2022/alphatauri-logo.png",
+    "note": "svg display filter removes white badge pixels; alpha is retained; monochrome marks adapted for the dark theme"
+  },
+  {
+    "year": 2022,
+    "constructorId": "alpine",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/alpine/2025alpinelogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2022,
+    "constructorId": "aston-martin",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/astonmartin/2025astonmartinlogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2022,
+    "constructorId": "ferrari",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/ferrari/2025ferrarilogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2022,
+    "constructorId": "haas",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/haas/2025haaslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2022,
+    "constructorId": "mclaren",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/mclaren/2025mclarenlogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2022,
+    "constructorId": "mercedes",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/mercedes/2025mercedeslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2022,
+    "constructorId": "red-bull",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/redbullracing/2025redbullracinglogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2022,
+    "constructorId": "williams",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/williams/2025williamslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2023,
+    "constructorId": "alphatauri",
+    "source": "https://media.formula1.com/content/dam/fom-website/teams/2023/alphatauri-logo.png",
+    "note": "svg display filter removes white badge pixels; alpha is retained; monochrome marks adapted for the dark theme"
+  },
+  {
+    "year": 2023,
+    "constructorId": "alpine",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/alpine/2025alpinelogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2023,
+    "constructorId": "aston-martin",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/astonmartin/2025astonmartinlogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2023,
+    "constructorId": "ferrari",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/ferrari/2025ferrarilogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2023,
+    "constructorId": "haas",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/haas/2025haaslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2023,
+    "constructorId": "mclaren",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/mclaren/2025mclarenlogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2023,
+    "constructorId": "mercedes",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/mercedes/2025mercedeslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2023,
+    "constructorId": "red-bull",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/redbullracing/2025redbullracinglogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2023,
+    "constructorId": "williams",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/williams/2025williamslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2024,
+    "constructorId": "alpine",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/alpine/2025alpinelogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2024,
+    "constructorId": "aston-martin",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/astonmartin/2025astonmartinlogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2024,
+    "constructorId": "ferrari",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/ferrari/2025ferrarilogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2024,
+    "constructorId": "haas",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/haas/2025haaslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2024,
+    "constructorId": "kick-sauber",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/kicksauber/2025kicksauberlogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2024,
+    "constructorId": "mclaren",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/mclaren/2025mclarenlogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2024,
+    "constructorId": "mercedes",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/mercedes/2025mercedeslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2024,
+    "constructorId": "rb",
+    "source": "https://media.formula1.com/image/upload/common/f1/2024/rb/2024rblogo.svg",
+    "note": "removed background rectangle and used the team color for the mark"
+  },
+  {
+    "year": 2024,
+    "constructorId": "red-bull",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/redbullracing/2025redbullracinglogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  },
+  {
+    "year": 2024,
+    "constructorId": "williams",
+    "source": "https://media.formula1.com/image/upload/common/f1/2025/williams/2025williamslogo.svg",
+    "note": "shared constructor logo mark without the older png badge"
+  }
+]
