@@ -5,7 +5,7 @@ This file is only a router. It registers every page and draws the sidebar
 menu from the sketch:
 
     Home · Previous Race · Next Race · ▾ Standings (Driver, Constructor)
-    · Predictions · Archive · (Race Explorer = the team's src/app.py)
+    · Predictions · Archive
 
 How Streamlit works: every time the user clicks or changes a widget, Streamlit
 re-runs the script top to bottom. With st.navigation, it runs this file first,
@@ -30,7 +30,6 @@ teams = st.Page("pages/teams.py", title="Constructor", icon=":material/groups:")
 predictions = st.Page("pages/predictions.py",title="Championship Predictions",icon=":material/query_stats:")
 methodology = st.Page("pages/methodology.py",title="How Our Predictions Work",icon=":material/menu_book:")
 archive = st.Page("pages/archive.py", title="Archive", icon=":material/inventory_2:")
-race_explorer = st.Page("pages/race_explorer.py", title="Race Explorer", icon=":material/science:")
 
 # position="hidden" registers the pages but doesn't draw Streamlit's own menu,
 # because we draw our own below (Streamlit's can't do the Standings sub-menu).
@@ -44,7 +43,6 @@ nav = st.navigation(
         predictions,
         methodology,
         archive,
-        race_explorer
     ],
     position="hidden"
 )
@@ -95,6 +93,5 @@ with st.sidebar:
     st.page_link(archive)
     st.divider()
     ui.data_status(ui.tables())
-    st.page_link(race_explorer)
 
 nav.run()

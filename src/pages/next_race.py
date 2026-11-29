@@ -10,6 +10,7 @@ import streamlit as st
 
 import ui
 from data import site_data as sd
+from race_report import predictions_for, render_breakdown
 
 tbl = ui.tables()
 race = sd.current_event(tbl)
@@ -17,15 +18,15 @@ race = sd.current_event(tbl)
 if race is None:
     st.title("Next Race")
     st.info("The season is over: there are no upcoming races in the calendar.")
-    st.stop()  # st.stop() ends the script here; nothing below runs
+    st.stop()
 
 
-@st.cache_data(ttl="1h", show_spinner=False)  # ttl: re-download the forecast at most once an hour
+@st.cache_data(ttl="1h", show_spinner=False)
 def weather(lat, lon, first, last):
     return sd.weather_forecast(lat, lon, first, last)
 
 
-# ── Header: name + countdown | track map ─────────────────────────────────────
+# Header: name + countdown | track map
 title_col, map_col = st.columns([1.5, 1])
 with title_col:
     st.caption(f"ROUND {race['round']} · {race['circuit'].upper()}, {race['place'].upper()}")
@@ -38,11 +39,11 @@ with title_col:
         )
     sessions = [("Practice 1", race["fp1"]), ("Sprint", race["sprint"]),
                 ("Qualifying", race["qualifying"]), ("Race", race["start"])]
-    st.caption("  ·  ".join(f"**{name}** {when:%a %H:%M}" for name, when in sessions if when is not None) + " (UTC)")
+    st.caption("  ·  ".join(f"**{name}** {when:%a %d %b, %H:%M}" for name, when in sessions if when is not None) + " (UTC)")
 with map_col:
     map_slot = st.empty()
 
-# ── Body: three columns ──────────────────────────────────────────────────────
+# Body: three columns
 quali_col, pred_col, side_col = st.columns([1.25, 1.1, 1], gap="medium")
 
 with quali_col, st.container(border=True):
@@ -56,12 +57,8 @@ with quali_col, st.container(border=True):
 
 with pred_col, st.container(border=True):
     st.subheader("Predicted :red[Outcome]")
-
-    # check which saved predictions are available for this race
     pre_available = not sd.race_prediction(tbl, race, "pre").empty
     post_available = not sd.race_prediction(tbl, race, "post").empty
-
-    # default to post when available and allow switching only with both models
     after_quali = st.toggle(
         "After qualifying",
         value=post_available,
@@ -73,9 +70,7 @@ with pred_col, st.container(border=True):
             "Evo compares the post-qualifying prediction with the pre-qualifying prediction."
         ),
     )
-
     outcome = sd.predicted_outcome(tbl, race, after_quali)
-
     if outcome.empty:
         st.info(f"No prediction available for the {race['name']} yet.")
     else:
@@ -84,11 +79,8 @@ with pred_col, st.container(border=True):
             if after_quali else "Pre-qualifying forecast · current qualifying results are not used."
         )
         ui.show_table(outcome, "Driver", key="prediction")
-
         if after_quali and not pre_available:
-            st.caption(
-                "No pre-qualifying prediction is available for comparison."
-            )
+            st.caption("No pre-qualifying prediction is available for comparison.")
 
 with side_col:
     with st.container(border=True):
@@ -105,5 +97,17 @@ with side_col:
             b.markdown(f"{day['max']:.0f}° / {day['min']:.0f}°C  \n💧 {day['rain']}% · 💨 {day['wind']:.0f} km/h")
         st.caption(f"Open-Meteo · {race['place']}")
 
+
+# Use exactly the saved forecast shown by the existing prediction table.
+# Feature breakdown belongs here, rather than in the removed standalone app.
+if not outcome.empty:
+    mode = 'post' if after_quali else 'pre'
+    path = sd._prediction_file(race, mode)
+    if path is not None:
+        entry = dict(path=path, raceId=race['id'], mode=mode, source='Published forecast')
+        try:
+            render_breakdown(entry, predictions_for(entry), key=f"next_{race['id']}_{mode}")
+        except Exception as error:
+            st.caption(f'Prediction breakdown unavailable: {error}')
 
 ui.draw_track_map(map_slot, tbl, race, height=300)
