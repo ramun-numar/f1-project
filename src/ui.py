@@ -11,6 +11,10 @@ from data import dashboard_data as dd
 from data import site_data as sd
 
 GREEN, RED, MUTED = "#19B99B", "#E5484D", "#8A8A95"
+SIMULATION_NOTE = (
+    "Title percentages are the share of simulated seasons won. "
+    "0% and 100% are model estimates, not proof of impossibility or certainty."
+)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -30,6 +34,30 @@ def tables():
 
     # reuse cached tables unless a source file has changed
     return _cached_tables(file_versions)
+
+
+def data_status(tbl):
+    """Keep the latest recorded result visible beside the source download details."""
+    status = sd.data_status(tbl)
+    result = status["results"]
+    st.caption(
+        f"Results: {result[0]} · Round {result[1]}"
+        if result else "No race results recorded"
+    )
+    with st.expander("Data status"):
+        st.markdown("**Source:** [F1DB](https://github.com/f1db/f1db)")
+        downloaded = status["downloaded_at"]
+        st.caption(
+            f"Last successful download: {downloaded:%d %b %Y, %H:%M} UTC"
+            if downloaded is not None else "Last successful download: not recorded yet"
+        )
+        for field, label in [
+            ("results", "Race results"), ("qualifying", "Qualifying"),
+            ("drivers", "Driver standings"), ("constructors", "Constructor standings"),
+        ]:
+            value = status[field]
+            st.caption(f"{label}: {value[0]} · Round {value[1]}" if value else f"{label}: unavailable")
+        st.caption("A successful download can still contain older results if F1DB has not published new data.")
 
 
 @st.cache_data(show_spinner=False)
@@ -82,9 +110,19 @@ def countdown(target, label="until lights out"):
     run_every="1s" re-runs *only this function* every second, so the clock
     ticks without reloading the rest of the page.
     """
+    target = pd.to_datetime(target, utc=True)
+    phase = sd.race_phase({"start": target})
+    state_key = f"_race_clock_{target.isoformat()}"
+    previous_phase = st.session_state.get(state_key)
+    st.session_state[state_key] = phase
+    if previous_phase is not None and previous_phase != phase:
+        st.rerun()
+
     left = target - pd.Timestamp.now(tz="UTC")
     if left.total_seconds() <= 0:
-        st.markdown("### :red[● Live / finished]")
+        status = "Race underway / awaiting results" if phase == "race_window" else "Awaiting race results"
+        st.markdown(f"### :red[● {status}]")
+        st.caption("Based on the scheduled start; live race timing is not available.")
         return
     days, rest = divmod(int(left.total_seconds()), 86400)
     hours, rest = divmod(rest, 3600)
@@ -120,46 +158,135 @@ def _evo_color(text):
     return f"color: {MUTED}"
 
 
-def show_table(df, name_label="Driver", height=None, key=None):
-    """Draw a standings-style table.
+def _line_table_html(df, name_label="Driver", number_formats=None):
+    from html import escape
 
-    st.dataframe accepts a pandas *Styler*, which lets us color cells
-    (green/red Evo arrows) — column_config then sets labels and formats.
-    """
-    df = df.drop(columns=["id"], errors="ignore").rename(columns={"Name": name_label})
-    if "Evo" in df:
-        df["Evo"] = df["Evo"].map(_evo_text)
-    styled = df.style.map(_evo_color, subset=["Evo"]) if "Evo" in df else df.style
-    integer_points = "Points" in df and (df["Points"] % 1 == 0).all()
-    st.dataframe(
-        styled,
-        hide_index=True,
-        width="stretch",
-        # fit all rows without an inner scrollbar (35 px per row + header)
-        height=height or 35 * (len(df) + 1) + 3,
-        key=key,
-        column_config={
-            "Logo": st.column_config.ImageColumn("", width=40),
-            "Pos": st.column_config.TextColumn("Pos.", width=42),
-            "Points": st.column_config.NumberColumn(
-                "Points",
-                format="%d" if integer_points else "%.1f",
-                width=70,
-            ),
-            "Evo": st.column_config.TextColumn(
-                "Evo",
-                width=52,
-                help="Places gained (▲) or lost (▼)",
-            ),
-            "Title %": st.column_config.ProgressColumn(
-                "Title %",
-                format="%.0f%%",
-                min_value=0,
-                max_value=100,
-                width=105,
-            ),
-        },
+    frame = pd.DataFrame(df).drop(columns=["id"], errors="ignore").rename(
+        columns={"Name": name_label}
     )
+    number_formats = number_formats or {}
+    columns = [column for column in frame.columns if column != "Logo"]
+    logo_column = next(
+        (column for column in ["Team", "Const.", "Constructor", name_label, "Driver"] if column in columns),
+        None,
+    )
+    integer_points = "Points" in frame and frame["Points"].dropna().mod(1).eq(0).all()
+
+    def cell_text(column, value):
+        if pd.isna(value):
+            return "—"
+        if column in number_formats:
+            return escape(format(value, number_formats[column]))
+        if pd.api.types.is_number(value):
+            if column == "Points":
+                return f"{value:.0f}" if integer_points else f"{value:.1f}"
+            return escape(f"{value:g}")
+        return escape(str(value))
+
+    headers = []
+    for column in columns:
+        numeric = pd.api.types.is_numeric_dtype(frame[column])
+        classes = "f1-number" if numeric or column in {"Points", "Laps", "Evo"} else ""
+        if column == "Pos":
+            classes = "f1-position"
+        label = {"Pos": "Pos.", "Points": "Points"}.get(column, column)
+        headers.append(f'<th scope="col" class="{classes}">{escape(str(label))}</th>')
+
+    rows = []
+    for _, row in frame.iterrows():
+        cells = []
+        for column in columns:
+            value = row[column]
+            content = cell_text(column, value)
+            classes = []
+            if pd.api.types.is_numeric_dtype(frame[column]) or column in {"Points", "Laps"}:
+                classes.append("f1-number")
+            if column == "Pos":
+                classes.append("f1-position")
+            if column in {name_label, "Driver", "Constructor", "Points"}:
+                classes.append("f1-emphasis")
+
+            if column == "Evo":
+                classes = ["f1-number", "f1-evo"]
+                if pd.notna(value):
+                    content = escape(_evo_text(int(value)))
+                    classes.append("f1-up" if value > 0 else "f1-down" if value < 0 else "f1-muted")
+            elif column == "Title %" and pd.notna(value):
+                percentage = min(100.0, max(0.0, float(value)))
+                content = (
+                    '<div class="f1-chance">'
+                    f'<span class="f1-track" role="progressbar" title="Share of simulated seasons won; not a guaranteed outcome" aria-label="Share of simulated seasons won" '
+                    f'aria-valuenow="{percentage:g}" aria-valuemin="0" aria-valuemax="100">'
+                    f'<span style="width:{percentage:g}%"></span></span>'
+                    f'<span class="f1-percentage">{percentage:.0f}%</span></div>'
+                )
+
+            # place each constructor logo beside the appropriate name
+            if column == logo_column and "Logo" in frame and pd.notna(row["Logo"]):
+                image = escape(str(row["Logo"]), quote=True)
+                content = f'<div class="f1-identity"><img src="{image}" alt=""><span>{content}</span></div>'
+
+            cells.append(f'<td class="{" ".join(classes)}">{content}</td>')
+        rows.append("<tr>" + "".join(cells) + "</tr>")
+
+    # share the same horizontal separators with explanatory markdown tables
+    styles = """
+    <style>
+    .f1-table-wrap { width:100%; container-type:inline-size; }
+    .f1-line-table,
+    [data-testid="stMarkdownContainer"] table {
+        width:100%; border-collapse:collapse; border:none;
+        color:#F5F5F7; background:#0B0B10; font-size:15px;
+    }
+    .f1-line-table th,
+    [data-testid="stMarkdownContainer"] table th {
+        padding:12px 10px; text-align:left; color:#8A8A95;
+        font-size:12px; font-weight:600; text-transform:uppercase;
+        border:none; border-bottom:1px solid #2A2A35;
+    }
+    .f1-line-table td,
+    [data-testid="stMarkdownContainer"] table td {
+        padding:10px; border:none; border-bottom:1px solid #2A2A35;
+        vertical-align:middle;
+    }
+    .f1-line-table tbody tr:last-child td,
+    [data-testid="stMarkdownContainer"] table tbody tr:last-child td { border-bottom:none; }
+    .f1-line-table tbody tr:hover { background:#15151E; }
+    .f1-line-table .f1-number { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .f1-line-table .f1-position { width:36px; white-space:nowrap; }
+    .f1-line-table .f1-emphasis { font-weight:700; }
+    .f1-line-table .f1-evo { width:42px; }
+    .f1-line-table .f1-up { color:#19B99B; }
+    .f1-line-table .f1-down { color:#E5484D; }
+    .f1-line-table .f1-muted { color:#8A8A95; }
+    .f1-line-table .f1-identity { display:flex; align-items:center; gap:10px; min-height:28px; }
+    .f1-line-table .f1-identity img { width:36px; height:26px; object-fit:contain; flex-shrink:0; }
+    .f1-line-table .f1-chance { display:flex; align-items:center; justify-content:flex-end; gap:8px; }
+    .f1-line-table .f1-track { display:block; width:56px; height:6px; border-radius:8px; background:#28191D; }
+    .f1-line-table .f1-track > span { display:block; height:100%; border-radius:8px; background:#E10600; }
+    .f1-line-table .f1-percentage { min-width:32px; text-align:right; font-variant-numeric:tabular-nums; }
+    @container (max-width:520px) {
+        .f1-line-table { font-size:13px; }
+        .f1-line-table th { font-size:11px; padding:10px 5px; }
+        .f1-line-table td { padding:9px 5px; }
+        .f1-line-table .f1-position { width:26px; }
+        .f1-line-table .f1-identity { gap:6px; }
+        .f1-line-table .f1-identity img { width:28px; height:23px; }
+        .f1-line-table .f1-track { width:30px; }
+        .f1-line-table .f1-chance { gap:5px; }
+    }
+    </style>
+    """
+    return (
+        styles + '<div class="f1-table-wrap"><table class="f1-line-table">'
+        + "<thead><tr>" + "".join(headers) + "</tr></thead>"
+        + "<tbody>" + "".join(rows) + "</tbody></table></div>"
+    )
+
+
+def show_table(df, name_label="Driver", height=None, key=None, number_formats=None):
+    """Show all rows with horizontal separators and inline constructor logos."""
+    st.html(_line_table_html(df, name_label, number_formats))
 
 
 def standings_card(tbl, season, rnd, kind="driver", key="", title=True, link_page=None, top_n=None,
@@ -186,6 +313,9 @@ def standings_card(tbl, season, rnd, kind="driver", key="", title=True, link_pag
                 st.info("No championship forecast saved for this season yet.")
                 return
             st.caption(f"Projected final standings · simulated after round {start}")
+            st.caption("Points are simulation averages; Title % is the share of simulated seasons won.")
+            if start < rnd:
+                st.warning(f"This forecast starts after round {start}; current standings are after round {rnd}.")
         else:
             df = sd.standings_table(tbl, season, rnd, kind)
             if df.empty:
@@ -197,6 +327,8 @@ def standings_card(tbl, season, rnd, kind="driver", key="", title=True, link_pag
             df = df.drop(columns=["Evo"], errors="ignore")
 
         show_table(df.head(top_n) if top_n else df, name_label=label, key=f"{key}{kind}_table_{forecast}")
+        if forecast:
+            st.caption("Simulation estimates, not guaranteed outcomes.")
         if link_page:
             st.page_link(link_page, label="Full standings & charts", icon=":material/arrow_forward:")
 
@@ -204,7 +336,7 @@ def standings_card(tbl, season, rnd, kind="driver", key="", title=True, link_pag
 def title_probability_card(tbl, season, rnd):
     """'Title Probabilities' box: top 3 drivers | top 3 constructors + the rest."""
     with st.container(border=True):
-        st.markdown("**Title Probabilities**")
+        st.markdown("**Simulated Title Chances**")
         cols = st.columns(2)
         for col, kind, label in [(cols[0], "driver", "Driver"), (cols[1], "team", "Const.")]:
             probs = sd.title_probabilities(tbl, season, rnd, kind)
@@ -218,6 +350,7 @@ def title_probability_card(tbl, season, rnd):
                 st.markdown(f":gray[Rest — {probs['rest']:.0f}%]")
         if probs:
             st.caption(f"Simulated after round {probs['after_round']}")
+        st.caption(SIMULATION_NOTE)
 
 
 def model_error_card(tbl, race):
@@ -259,3 +392,8 @@ def model_error_card(tbl, race):
             "post uses qualifying order. Historical reconstructions assume "
             "the participant list was known; non-starters are excluded from scoring."
         )
+
+
+def show_race_results(df):
+    """Use the shared row style for the full race classification."""
+    show_table(df, "Driver")

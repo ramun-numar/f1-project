@@ -13,9 +13,9 @@ from visualizations import championship_charts as cc
 
 
 @st.cache_data(show_spinner=False)
-def _position_plot(year, event_name):
+def _position_plot(year, event_name, race_id=None):
     from visualizations.visualizations import plot_position_development
-    return plot_position_development(year, event_name)
+    return plot_position_development(year, event_name, race_id=race_id)
 
 
 @st.cache_data(show_spinner=False)
@@ -44,61 +44,91 @@ def render_race_report(tbl, season, rnd, archive=False, key=""):
     from visualizations.track_map import tif1_event_name, TIF1_FIRST_YEAR
 
     race = sd.race_info(tbl, sd.race_id_for(tbl, season, rnd))
-    podium = " · ".join(f"P{p['pos']} {p['name']}" for p in sd.podium(tbl, race["id"]))
-    st.caption(f"Round {race['round']} · {race['date']:%d %b %Y} · {race['circuit']}, {race['place']}  \n🏆 {podium}")
+
+    with st.container(border=True):
+        st.subheader("Race :red[Result]")
+        ui.show_race_results(sd.race_result_table(tbl, race["id"]))
 
     has_tif1 = season >= TIF1_FIRST_YEAR
-    left, right = st.columns([2, 1.1], gap="large")
-
-    with left:
-        st.markdown("##### Standings after the race")
-        drivers_col, teams_col = st.columns(2)
-        with drivers_col:
-            ui.show_table(sd.standings_table(tbl, season, rnd, "driver"), "Driver", key=f"{key}d")
-        with teams_col:
-            teams = sd.standings_table(tbl, season, rnd, "team")
-            if teams.empty:
-                st.info("No constructors' championship this season.")
-            else:
-                ui.show_table(teams, "Constructor", key=f"{key}t")
-
-    with right:
-        st.markdown("##### Telemetry")
-        map_slot = st.empty()  # filled at the end (slow download)
-        if has_tif1:
-            _telemetry(season, tif1_event_name(season, rnd), key)
-        st.markdown("##### Overtake Plot")
-        overtake_slot = st.empty()
-
+    final_round = int(tbl["races"].loc[tbl["races"]["year"].eq(season), "round"].max())
+    labels = ["Standings", "Position Changes", "Telemetry"]
     if archive:
-        st.markdown("##### Point Evolution")
-        cc.render_points_evolution(tbl, season, rnd, "driver", title="Driver points", key=f"{key}arch_")
+        labels.append("Points Evolution")
+        if rnd < final_round:
+            labels.append("Simulations")
+    labels.append("Model Discussion")
 
-        st.markdown("##### Simulations")
-        probs_col, sims_col = st.columns([1, 2])
-        with probs_col:
+    # execute only the selected section so hidden charts do not download data
+    tabs = dict(zip(labels, st.tabs(
+        labels, key=f"{key}report_{season}_{rnd}", on_change="rerun"
+    )))
+
+    if tabs["Standings"].open:
+        with tabs["Standings"]:
+            drivers_col, teams_col = st.columns(2, gap="medium")
+            with drivers_col:
+                st.subheader("Driver :red[Standings]")
+                ui.show_table(sd.standings_table(tbl, season, rnd, "driver"), "Driver", key=f"{key}d")
+            with teams_col:
+                st.subheader("Constructor :red[Standings]")
+                teams = sd.standings_table(tbl, season, rnd, "team")
+                if teams.empty:
+                    st.info("No constructors' championship this season.")
+                else:
+                    ui.show_table(teams, "Constructor", key=f"{key}t")
+
+    if tabs["Position Changes"].open:
+        with tabs["Position Changes"]:
+            st.subheader("Race :red[Position Changes]")
+            st.caption(
+                "Lap-by-lap positions. Changes can include pit stops and retirements, "
+                "so they do not all represent on-track overtakes. "
+                "Team colors match the selected season. Each team's higher-classified driver "
+                "has a solid line; teammates have dashed lines."
+            )
+            if not has_tif1:
+                st.info("Lap-by-lap positions are only available from 2018.")
+            else:
+                try:
+                    with st.spinner("Loading lap positions…"):
+                        event_name = tif1_event_name(season, rnd)
+                        if event_name is None:
+                            st.info("Position data are unavailable for this event.")
+                        else:
+                            st.plotly_chart(
+                                _position_plot(season, event_name, race["id"]), width="stretch",
+                                config={"displayModeBar": False}, key=f"{key}pos",
+                            )
+                except Exception as error:
+                    st.caption(f"Position data unavailable ({error.__class__.__name__}).")
+
+    if tabs["Telemetry"].open:
+        with tabs["Telemetry"]:
+            st.subheader("Race :red[Telemetry]")
+            if not has_tif1:
+                st.info("Telemetry data are only available from 2018.")
+            else:
+                try:
+                    event_name = tif1_event_name(season, rnd)
+                    if event_name is None:
+                        st.info("Telemetry is unavailable for this event.")
+                    else:
+                        _telemetry(season, event_name, f"{key}{season}_{rnd}")
+                except Exception as error:
+                    st.caption(f"Telemetry unavailable ({error.__class__.__name__}).")
+
+    if archive and tabs["Points Evolution"].open:
+        with tabs["Points Evolution"]:
+            cc.render_points_evolution(
+                tbl, season, rnd, "driver", title="Driver Points Evolution", key=f"{key}arch_"
+            )
+
+    if "Simulations" in tabs and tabs["Simulations"].open:
+        with tabs["Simulations"]:
             ui.title_probability_card(tbl, season, rnd)
-        with sims_col:
-            with st.container(border=True):
-                st.markdown("**Simulated top 5 final points**")
-                cc.render_simulated_points(tbl, season, rnd)
+            st.subheader("Simulated Final Points · Top 5")
+            cc.render_simulated_points(tbl, season, rnd)
 
-        st.markdown("##### Model Discussion")
-
-    error_col, _ = st.columns([2, 1.1])
-    with error_col:
-        ui.model_error_card(tbl, race)
-
-    # ── slow parts last: everything above is already on screen ──
-    if not has_tif1:
-        map_slot.caption("Track and lap data are only available from 2018.")
-        overtake_slot.caption("Lap-by-lap positions are only available from 2018.")
-        return
-    ui.draw_track_map(map_slot, tbl, race, height=240, before_race_id=race["id"])
-    with overtake_slot.container():
-        try:
-            with st.spinner("Loading lap positions…"):
-                st.plotly_chart(_position_plot(season, tif1_event_name(season, rnd)), width="stretch",
-                                key=f"{key}pos")
-        except Exception as error:
-            st.caption(f"Position data unavailable ({error.__class__.__name__}).")
+    if tabs["Model Discussion"].open:
+        with tabs["Model Discussion"]:
+            ui.model_error_card(tbl, race)

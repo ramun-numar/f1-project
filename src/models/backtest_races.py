@@ -30,9 +30,10 @@ def main(start_year=2020, end_year=2026):
     data["date"] = pd.to_datetime(data["date"])
     data = data.sort_values(["date", "raceId", "driverId"])
 
-    evaluation = data.loc[data["year"].between(start_year, end_year)]
+    # include 2019 to calibrate uncertainty for forecasts starting in 2020
+    evaluation = data.loc[data["year"].between(min(start_year, 2019), end_year)]
     total = evaluation["raceId"].nunique()
-    if total == 0:
+    if not data["year"].between(start_year, end_year).any():
         raise ValueError("No recorded races found for the selected years")
 
     feature_sets = {
@@ -106,6 +107,8 @@ def main(start_year=2020, end_year=2026):
             ]].copy()
             detail["mode"] = mode
             detail["alpha"] = alpha
+            detail["date"] = race_date.strftime("%Y-%m-%d")
+            detail["finish_fraction"] = race["finish_fraction"]
             detail["predicted_score"] = scores
             detail["predicted_position"] = positions.astype(int)
             detail["baseline_position"] = baseline_positions.astype(int)
@@ -121,17 +124,41 @@ def main(start_year=2020, end_year=2026):
 
     # save the evaluation separately from published race forecasts
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    summary = pd.DataFrame(metrics).sort_values(["year", "round", "mode"])
-    details = pd.concat(predictions, ignore_index=True).sort_values(
+    summary = pd.DataFrame(metrics)
+    summary = summary.loc[summary["year"].between(start_year, end_year)].sort_values(
+        ["year", "round", "mode"]
+    )
+    all_predictions = pd.concat(predictions, ignore_index=True)
+    details = all_predictions.loc[
+        all_predictions["year"].between(start_year, end_year)
+    ].sort_values(
         ["year", "round", "mode", "predicted_position"]
     )
     summary.to_csv(OUTPUT_DIR / "race_mae.csv", index=False)
     details.to_csv(OUTPUT_DIR / "race_backtest_predictions.csv", index=False)
 
+    # calibrate simulation noise from pre-qualifying errors in 2019-2024
+    calibration = all_predictions.loc[
+        all_predictions["mode"].eq("pre")
+        & all_predictions["year"].between(2019, 2024)
+        & all_predictions["scored"]
+    ].copy()
+    calibration["score_error"] = (
+        calibration["finish_fraction"] - calibration["predicted_score"]
+    )
+    calibration["ranking_error"] = (
+        calibration["score_error"]
+        - calibration.groupby("raceId")["score_error"].transform("mean")
+    )
+    calibration.rename(columns={"predicted_score": "ridge_score"})[[
+        "raceId", "year", "date", "driverId", "constructorId", "alpha",
+        "finish_fraction", "ridge_score", "score_error", "ranking_error",
+    ]].to_csv(OUTPUT_DIR / "pre_race_errors.csv", index=False)
+
     metadata = {
         "start_year": start_year,
         "end_year": end_year,
-        "races_evaluated": int(total),
+        "races_evaluated": int(summary["raceId"].nunique()),
         "alphas": alphas,
         "training_window_years": 10,
         "participant_assumption": "historical participant list assumed known",
@@ -140,6 +167,7 @@ def main(start_year=2020, end_year=2026):
         "historical_reconstruction": True,
         "alpha_selection_years": "2019-2024",
         "evaluation_note": "2020-2024 overlaps the alpha selection period",
+        "uncertainty_calibration_years": "2019-2024",
     }
     with (OUTPUT_DIR / "race_backtest_metadata.json").open("w") as file:
         json.dump(metadata, file, indent=2)

@@ -1,6 +1,8 @@
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
+
+import ui
 from sklearn.linear_model import LinearRegression, Ridge
 
 
@@ -185,7 +187,7 @@ def render_ridge_demo():
                 "accept more training error if the smaller coefficient saves "
                 "enough penalty."
             )
-            st.table({
+            ui.show_table({
                 "": ["Training squared error", "Penalty · αβ₁²", "Total objective"],
                 "Ordinary regression line": [
                     f"{data['ordinary_fit_cost']:.4f}",

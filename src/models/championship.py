@@ -168,7 +168,14 @@ training_data = history.loc[
 
 model_columns = pre_race_numeric_features + categorical_features
 
-season_model = create_model(pre_race_numeric_features, categorical_features)
+with (PROJECT_DIR / "data" / "evaluation" / "ridge_alpha_best.json").open() as file:
+    alpha = float(json.load(file)["pre"])
+
+season_model = create_model(
+    pre_race_numeric_features,
+    categorical_features,
+    alpha=alpha,
+)
 
 season_model.fit(
     training_data[model_columns],
@@ -262,8 +269,13 @@ validation_errors = pd.read_csv(
     PROJECT_DIR
     / "data"
     / "evaluation"
-    / "pre_race_errors_2022_2024.csv"
+    / "pre_race_errors.csv"
 )
+
+# require calibration errors from the same pre-qualifying model
+if not np.isclose(validation_errors["alpha"], alpha).all():
+    raise ValueError("Calibration alpha does not match the model; rerun backtest_races.py")
+
 
 # estimate uncertainty only from errors observed by the selected cutoff
 validation_errors = validation_errors.loc[

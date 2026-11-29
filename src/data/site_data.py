@@ -84,6 +84,84 @@ def next_race(tables, now=None):
     return race_info(tables, upcoming.sort_values("start").iloc[0]["id"])
 
 
+def race_phase(race, now=None):
+    """Estimate the event phase from scheduled times, without claiming live timing."""
+    now = pd.Timestamp.now(tz="UTC") if now is None else pd.to_datetime(now, utc=True)
+    start = pd.to_datetime(race["start"], utc=True)
+    if pd.isna(start):
+        return "unscheduled"
+    if now < start:
+        return "upcoming"
+    if now < start + pd.Timedelta(hours=3):
+        return "race_window"
+    return "awaiting_results"
+
+
+def current_event(tables, now=None):
+    """Keep the first unrecorded event after the latest result in focus."""
+    now = pd.Timestamp.now(tz="UTC") if now is None else pd.to_datetime(now, utc=True)
+    calendar = tables["races"].loc[tables["races"]["year"].eq(now.year)]
+    results = tables["results"].loc[tables["results"]["year"].eq(now.year)]
+    last_recorded = int(results["round"].max()) if not results.empty else 0
+
+    # ignore old calendar gaps rather than mistaking cancelled events for pending races
+    pending = calendar.loc[
+        calendar["round"].gt(last_recorded)
+        & ~calendar["id"].isin(results["raceId"])
+        & calendar["start"].notna()
+    ].sort_values("start")
+
+    race = (
+        race_info(tables, pending.iloc[0]["id"])
+        if not pending.empty else next_race(tables, now)
+    )
+    if race is not None:
+        race["phase"] = race_phase(race, now)
+    return race
+
+
+def qualifying_message(race, now=None):
+    """Describe missing results using the schedule instead of assuming no session occurred."""
+    now = pd.Timestamp.now(tz="UTC") if now is None else pd.to_datetime(now, utc=True)
+    qualifying = race.get("qualifying")
+    if qualifying is None or pd.isna(qualifying):
+        return "Qualifying results are not available in the current dataset."
+    qualifying = pd.to_datetime(qualifying, utc=True)
+    if now < qualifying:
+        return f"Qualifying is scheduled for {qualifying:%A %d %b, %H:%M} UTC."
+    return (
+        "The scheduled qualifying time has passed. "
+        "Results are not yet available in our downloaded dataset."
+    )
+
+
+def data_status(tables):
+    """Report source download time and recorded rounds as separate facts."""
+    path = dd.RAW_DIR / "data_status.json"
+    try:
+        metadata = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        metadata = {}
+    if not isinstance(metadata, dict):
+        metadata = {}
+
+    downloaded = pd.to_datetime(metadata.get("last_successful_download"), utc=True, errors="coerce")
+
+    def latest(table):
+        if table.empty:
+            return None
+        row = table.sort_values(["year", "round"]).iloc[-1]
+        return int(row["year"]), int(row["round"])
+
+    return {
+        "downloaded_at": downloaded if pd.notna(downloaded) else None,
+        "results": latest(tables["results"]),
+        "qualifying": latest(tables["qualifying"]),
+        "drivers": latest(tables["driver_standings"]),
+        "constructors": latest(tables["team_standings"]),
+    }
+
+
 def races_with_results(tables, season):
     """{round: "R05 · Monaco Grand Prix"} for every finished race of a season."""
     done = tables["races"].loc[
@@ -301,7 +379,7 @@ def _favorite_banner(tables, season, rnd, kind):
         name, percentage = probabilities["top"][0]
 
         return "Favorite", name, (
-            f"{percentage:.0f}% title chance "
+            f"Wins {percentage:.0f}% of simulated seasons "
             f"(simulated after round {probabilities['after_round']})"
         )
 
@@ -418,3 +496,51 @@ def weekend_days(race):
     """First practice day .. race day."""
     first = (race["fp1"] or race["start"] - timedelta(days=2)).normalize()
     return first, race["start"].normalize()
+
+
+
+def race_result_table(tables, race_id):
+    # use the recorded race classification and awarded points
+    results = tables["results"].loc[
+        tables["results"]["raceId"].eq(race_id)
+    ].sort_values("positionDisplayOrder", kind="stable").copy()
+
+    columns = ["Pos", "Name", "Logo", "Team", "Laps", "Time / Retired", "Points"]
+    if results.empty:
+        return pd.DataFrame(columns=columns)
+
+    winner = results.loc[results["positionNumber"].eq(1), "laps"].dropna()
+    winner_laps = winner.iloc[0] if not winner.empty else None
+
+    def time_or_status(row):
+        status = str(row["positionText"])
+        if status in {"DNS", "DNQ", "DNP", "DNPQ", "DSQ", "DNF", "NC"}:
+            return status
+        if pd.notna(row["reasonRetired"]):
+            return "DNF"
+
+        # show the winner's total time and everyone else's gap
+        if row["positionNumber"] == 1 and pd.notna(row["time"]):
+            return str(row["time"])
+        if pd.notna(row["gap"]):
+            return str(row["gap"])
+
+        # fall back to completed laps when no gap was recorded
+        if winner_laps is not None and pd.notna(row["laps"]):
+            laps_behind = int(winner_laps - row["laps"])
+            if laps_behind > 0:
+                return f"+{laps_behind} {'lap' if laps_behind == 1 else 'laps'}"
+        return str(row["time"]) if pd.notna(row["time"]) else "—"
+
+    return pd.DataFrame({
+        "Pos": results["positionText"].astype(str),
+        "Name": results["driverId"].map(tables["drivers"]).fillna(results["driverId"]),
+        "Logo": [
+            team_logo(team, year)
+            for team, year in zip(results["constructorId"], results["year"])
+        ],
+        "Team": results["constructorId"].map(tables["teams"]).fillna(results["constructorId"]),
+        "Laps": results["laps"].astype("Int64"),
+        "Time / Retired": results.apply(time_or_status, axis=1),
+        "Points": results["points"].fillna(0),
+    }).reset_index(drop=True)

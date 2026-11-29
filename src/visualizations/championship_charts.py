@@ -132,12 +132,13 @@ def render_points_evolution(tables, season, selected_round, kind="driver", title
                     showlegend=False,
                     line=dict(color=colors.get(participant_id, "#999999"), dash="dash"),
                     hovertemplate=(
-                        f"{name}<br>Round: %{{x}}<br>Projected points: %{{y:.1f}}<extra></extra>"
+                        f"{name}<br>%{{text}}<br>Points: %{{y:.1f}}<extra></extra>"
                     ),
+                    text=["Recorded total", "Projected season-end average"],
                 )
             st.caption(
-                "Dashed lines connect current points to predicted season-end totals. "
-                "Intermediate rounds are not individually forecast."
+                "Dashed segments connect the recorded total to the projected season-end average. "
+                "Only the final endpoint is a forecast; intermediate rounds are not predicted."
             )
 
     fig.update_xaxes(dtick=1, range=[0, season_end if show_forecast else selected_round])
@@ -195,7 +196,7 @@ def render_driver_title_probability(tables, season, selected_round):
         line_dash="name",
         line_dash_map=driver_dashes,
         markers=True,
-        labels={"round": "After round", "title_probability_pct": "Title probability", "name": "Driver"},
+        labels={"round": "After round", "title_probability_pct": "Simulated title chance", "name": "Driver"},
     )
     fig.update_yaxes(range=[0, 100], ticksuffix="%")
     fig.update_xaxes(dtick=1, range=[selected["round"].min(), max(selected_round, selected["round"].min() + 1)])
@@ -210,6 +211,7 @@ def render_driver_title_probability(tables, season, selected_round):
         "Historical forecasts reconstructed with our current model. "
         "Each dot represents a saved forecast after a race."
     )
+    st.caption("Percentages show the share of simulated seasons won. 0% and 100% are not guarantees.")
 
 
 def render_simulated_points(tables, season, selected_round):
@@ -310,6 +312,7 @@ def render_simulated_points(tables, season, selected_round):
         f"Based on {len(simulations):,} season simulations "
         f"starting after round {selected_round}. Remaining races: {remaining_count}."
     )
+    st.caption("The spread reflects the simulation assumptions; it is not a guaranteed prediction interval.")
     if show_bars:
         st.caption(
             "Bars show the share of simulations ending at each point total. "
@@ -370,7 +373,7 @@ def render_constructor_title_probability(tables, season, selected_round):
         color="name",
         color_discrete_map=constructor_colors,
         markers=True,
-        labels={"round": "After round", "title_probability_pct": "Title probability", "name": "Constructor"},
+        labels={"round": "After round", "title_probability_pct": "Simulated title chance", "name": "Constructor"},
     )
     fig_constructors.update_yaxes(range=[0, 100], ticksuffix="%")
     fig_constructors.update_xaxes(
@@ -382,6 +385,7 @@ def render_constructor_title_probability(tables, season, selected_round):
         "Historical forecasts reconstructed with our current model. "
         "Each dot represents a saved forecast after a race."
     )
+    st.caption("Percentages show the share of simulated seasons won. 0% and 100% are not guarantees.")
 
 
 def render_constructor_final_points(tables, season, selected_round):
@@ -410,4 +414,7 @@ def render_constructor_final_points(tables, season, selected_round):
     fig.update_layout(template="plotly_dark", xaxis_title="Average simulated final points",
                       height=max(300, 32 * len(current)), margin=dict(l=0, r=40, t=10, b=0))
     st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
-    st.caption(f"Average over all season simulations starting after round {selected_round}.")
+    st.caption(
+        f"Average over all season simulations starting after round {selected_round}. "
+        "Each bar is an average, not the full distribution of possible outcomes."
+    )

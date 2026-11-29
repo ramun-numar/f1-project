@@ -106,7 +106,14 @@ train_data = all_features.loc[dates.ge(window_start) & dates.lt(
 features = numeric_features + categorical_features
 
 # create the pipeline for this model
-race_model = create_model(numeric_features, categorical_features)
+with (PROJECT_DIR / "data" / "evaluation" / "ridge_alpha_best.json").open() as file:
+    alpha = float(json.load(file)[MODE])
+
+race_model = create_model(
+    numeric_features,
+    categorical_features,
+    alpha=alpha,
+)
 
 # fit the model with finish_fraction ~ features. finish_fraction as the dependent varaible and features as the covariates
 race_model.fit(train_data[features], train_data["finish_fraction"])

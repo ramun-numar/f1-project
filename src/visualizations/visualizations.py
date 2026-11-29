@@ -4,6 +4,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import tif1
 from data import dashboard_data as dd
+from visualizations.theme import TEAM_COLORS
 
 # Designed by AI
 # Coded by Human :)
@@ -219,85 +220,96 @@ def plot_prediction_breakdown(driver, race_model):
 
     return fig
 
-def plot_position_development(year, circuit, selected_driver=None):
-
+def plot_position_development(year, circuit, selected_driver=None, race_id=None):
     session = tif1.get_session(year, circuit, "Race")
-
     driver_names = session.drivers_df.set_index("Driver")["LastName"].to_dict()
 
-    # prepare lap positions
-    positions = session.laps[["Driver", "LapNumber", "Position"]].copy()
-    positions = positions.dropna()
+    # use constructor identities from this race so mid-season team changes remain correct
+    results = dd._read("races-race-results")
+    results = results.loc[results["year"].eq(year)]
+    if race_id is None:
+        calendar = dd._read("races")
+        names = dd._read("grands-prix").set_index("id")["fullName"]
+        matches = calendar.loc[
+            calendar["year"].eq(year)
+            & calendar["grandPrixId"].map(names).eq(circuit), "id"
+        ]
+        results = results.loc[results["raceId"].isin(matches)]
+    else:
+        results = results.loc[results["raceId"].eq(race_id)]
 
-    # add starting grid
-    grid = session.results[["Abbreviation", "GridPosition"]].copy()
-    grid = grid.rename(columns={"Abbreviation": "Driver", "GridPosition": "Position"})
+    reference = dd._read("drivers")[["id", "abbreviation", "lastName"]]
+    results = results.merge(reference, left_on="driverId", right_on="id", how="left")
+    results = results.sort_values("positionDisplayOrder", kind="stable")
+    teams = results.set_index("abbreviation")["constructorId"].to_dict()
+    driver_names.update(results.set_index("abbreviation")["lastName"].dropna().to_dict())
+    team_leaders = set(results.drop_duplicates("constructorId")["abbreviation"])
+    colors = TEAM_COLORS.get(int(year), {})
+
+    # prepare lap positions and include the starting grid at lap zero
+    positions = session.laps[["Driver", "LapNumber", "Position"]].dropna().copy()
+    grid = session.results[["Abbreviation", "GridPosition"]].rename(
+        columns={"Abbreviation": "Driver", "GridPosition": "Position"}
+    ).copy()
     grid["LapNumber"] = 0
+    field_size = session.results["Abbreviation"].dropna().nunique()
+    if field_size == 0:
+        raise ValueError("No race participants available")
 
-    positions = pd.concat([positions, grid], ignore_index=True)
-    positions = positions[positions["Position"] > 0]
+    positions = pd.concat([positions, grid], ignore_index=True).dropna()
+    positions = positions.loc[positions["Position"].between(1, field_size)]
     positions = positions.sort_values(["Driver", "LapNumber"])
+    if positions.empty:
+        raise ValueError("No race positions available")
 
-    drivers = sorted(positions["Driver"].unique())
-    laps = sorted(positions["LapNumber"].astype(int).unique())
-
-    # plot driver trajectories
     fig = go.Figure()
-
-    for driver in drivers:
-        d = positions[positions["Driver"] == driver]
-
+    for driver in sorted(positions["Driver"].unique()):
+        data = positions.loc[positions["Driver"].eq(driver)]
         highlighted = selected_driver is None or driver == selected_driver
-
         fig.add_trace(go.Scatter(
-            x=d["LapNumber"],
-            y=d["Position"],
+            x=data["LapNumber"],
+            y=data["Position"],
             mode="lines",
             name=driver_names.get(driver, driver),
             opacity=0.85 if selected_driver is None else (1 if highlighted else 0.4),
-            line=dict(width=4 if selected_driver == driver else 2),
-            hovertemplate=f"<b>{driver_names.get(driver, driver)}</b><br>Lap %{{x}}<br>Position P%{{y}}<extra></extra>"
+            line=dict(
+                color=colors.get(teams.get(driver), "#999999"),
+                width=4 if selected_driver == driver else 2,
+                dash="solid" if driver in team_leaders or driver not in teams else "dash",
+            ),
+            hovertemplate=(
+                f"<b>{driver_names.get(driver, driver)}</b>"
+                "<br>Lap %{x}<br>Position P%{y}<extra></extra>"
+            ),
         ))
 
-    # apply F1 styling
     fig = f1_style(
         fig,
-        title="RACE POSITION DEVELOPMENT",
+        title="RACE POSITION CHANGES",
         subtitle=f"{year} {circuit} | Lap-by-Lap Race Positions",
-        height=650
+        height=650,
     )
-
     fig.update_layout(
-        margin=dict(l=70, r=50, t=125, b=125),
-        hovermode="closest"
+        paper_bgcolor="#0B0B10", plot_bgcolor="#0B0B10",
+        margin=dict(l=65, r=35, t=115, b=100), hovermode="closest",
+        showlegend=True,
+        legend=dict(orientation="h", yanchor="top", y=-0.12, x=0, font=dict(size=11)),
     )
-
-    fig.update_xaxes(title="Lap", dtick=5)
+    fig.update_xaxes(
+        title="Lap · 0 = starting grid", dtick=5,
+        range=[0, max(1, positions["LapNumber"].max())],
+        rangeslider_visible=False,
+    )
+    # fix the ticks to real positions rather than letting plotly add zero or an extra row
     fig.update_yaxes(
-        title="Position",
-        autorange="reversed",
-        dtick=1,
-        showgrid=True,
-        gridcolor=GRID
+        title="Position", autorange=False, range=[field_size + 0.5, 0.5],
+        tickmode="array", tickvals=list(range(1, field_size + 1)),
+        showgrid=True, gridcolor="#2A2A35",
     )
-
-    # lap slider
-    fig.add_vline(x=laps[0], line_dash="dash", line_color=WHITE, opacity=0.6)
-
-    steps = []
-
-    for lap in laps:
-        steps.append(dict(
-            method="relayout",
-            args=[{"shapes[0].x0": int(lap), "shapes[0].x1": int(lap)}],
-            label=str(lap)
-        ))
-
-    fig.update_layout(sliders=[dict(
-        active=0,
-        steps=steps,
-        currentvalue={"prefix": "Lap: ", "font": {"color": WHITE}},
-        x=0.05, y=-0.12, len=0.9
-    )])
+    
+    fig.update_layout(
+        title_text="",
+        margin=dict(t=20),
+    )
 
     return fig

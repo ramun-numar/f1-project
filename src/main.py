@@ -17,6 +17,8 @@ import streamlit as st
 # browser width instead of a narrow centered column, which a dashboard needs.
 st.set_page_config(page_title="F1 Analytics", page_icon="🏎️", layout="wide", initial_sidebar_state="expanded")
 
+import ui
+
 # Each st.Page is one page of the site. Paths are relative to this file.
 # Icons use Google's Material Symbols: browse https://fonts.google.com/icons
 # and write the name as ":material/<name>:".
@@ -48,7 +50,33 @@ nav = st.navigation(
 )
 
 with st.sidebar:
-    st.markdown("## 🏎️ F1 :red[Analytics]")
+    st.html("""
+        <div style="padding: 0 0 24px;">
+            <div style="
+                font-size: 52px;
+                font-weight: 900;
+                font-style: italic;
+                letter-spacing: -3px;
+                line-height: 1;
+                color: #F5F5F7;
+            ">F1<span style="color: #E10600;"> /</span></div>
+
+            <div style="
+                margin-top: 8px;
+                font-size: 22px;
+                font-weight: 700;
+                letter-spacing: 3px;
+                color: #E10600;
+            ">ANALYTICS</div>
+
+            <div style="
+                margin-top: 14px;
+                width: 44px;
+                height: 4px;
+                background: #E10600;
+            "></div>
+        </div>
+    """)
     st.page_link(home)
     st.page_link(previous_race)
     st.page_link(next_race)
@@ -66,6 +94,7 @@ with st.sidebar:
         st.page_link(methodology)
     st.page_link(archive)
     st.divider()
+    ui.data_status(ui.tables())
     st.page_link(race_explorer)
 
 nav.run()

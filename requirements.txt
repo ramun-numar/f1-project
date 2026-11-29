@@ -1,5 +1,5 @@
 # App
-streamlit
+streamlit>=1.65
 plotly
 
 # Data

@@ -284,6 +284,36 @@ st.caption(
     "[scikit-learn's Ridge guide](https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification)"
 )
 
+st.subheader("How we chose alpha with Optuna")
+
+st.markdown("""
+Alpha controls how strongly Ridge penalizes large coefficients.
+To find a suitable balance between fitting the data and keeping the
+weights restrained, we used **Optuna to optimize alpha**.
+
+We ran **40 trials each for the pre- and post-qualifying models**,
+searching between **1 and 10,000 on a logarithmic scale**. This lets the
+search explore different orders of magnitude, rather than focusing
+mostly on large values.
+
+Optuna's **TPE sampler uses Bayesian optimization**: it begins with
+random trials, then uses the results to estimate which alpha values
+look promising. These estimates are updated as more trials finish,
+guiding the next choices.
+
+For each candidate, we evaluated Ridge on races from **2019–2024**,
+training only on earlier races within the preceding ten years.
+We selected the alpha with the **lowest average race MAE**:
+
+- **Pre-qualifying: α ≈ 7294.52**
+- **Post-qualifying: α ≈ 163.31**
+
+We then evaluated these settings separately on **2025**, which was
+not included in the alpha search. The selected values are saved for
+reuse: **Optuna chooses alpha, while Ridge learns the feature weights
+during training.**
+""")
+
 
 st.divider()
 st.header("3. What information goes into Ridge?", anchor="features")
@@ -423,10 +453,18 @@ st.markdown(
     using position MAE.** Those are two different steps. Alpha searches use
     walk-forward position MAE to assess the candidate fits.
 
-    Development comparisons used 2019–2024, with 2025 examined separately.
-    Years used to choose parameters are not an independent final test.
-    The 2020–2026 archive is a historical reconstruction, not a record of
-    predictions published before those races.
+    **How to interpret these results:** Alpha was selected using races from
+    2019–2024. Our historical evaluation over 2020–2026 therefore includes
+    races that also influenced this choice, so it is not a fully independent
+    test—even though each model was trained only on earlier races.
+
+    Across the 2020–2026 evaluation, the post-qualifying model achieved a
+    MAE of **3.281**, compared with **3.365** for the qualifying baseline.
+    This is approximately **2.5% less error**: a modest improvement, rather
+    than evidence of a large or consistently reliable advantage.
+
+    The archive shows historical reconstructions, not predictions published
+    before those races.
     """
 )
 

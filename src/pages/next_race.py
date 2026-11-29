@@ -12,8 +12,7 @@ import ui
 from data import site_data as sd
 
 tbl = ui.tables()
-race = sd.next_race(tbl)
-prev_race = sd.previous_race(tbl)
+race = sd.current_event(tbl)
 
 if race is None:
     st.title("Next Race")
@@ -32,6 +31,11 @@ with title_col:
     st.caption(f"ROUND {race['round']} · {race['circuit'].upper()}, {race['place'].upper()}")
     st.title(race["name"])
     ui.countdown(race["start"])
+    if race["phase"] != "upcoming":
+        st.info(
+            "This event stays here until its result is recorded. "
+            "Any predictions below are forecasts made before the race."
+        )
     sessions = [("Practice 1", race["fp1"]), ("Sprint", race["sprint"]),
                 ("Qualifying", race["qualifying"]), ("Race", race["start"])]
     st.caption("  ·  ".join(f"**{name}** {when:%a %H:%M}" for name, when in sessions if when is not None) + " (UTC)")
@@ -45,8 +49,8 @@ with quali_col, st.container(border=True):
     st.subheader("Qualifying :red[Results]")
     quali = sd.qualifying(tbl, race["id"])
     if quali.empty:
-        st.info(f"Qualifying hasn't happened yet. It starts {race['qualifying']:%A %d %b, %H:%M} UTC.")
-        st.caption("This table fills in automatically once the data is updated after qualifying.")
+        st.info(sd.qualifying_message(race))
+        st.caption("This table fills when qualifying results reach our downloaded dataset.")
     else:
         ui.show_table(quali, key="qualifying_results")
 
@@ -75,6 +79,10 @@ with pred_col, st.container(border=True):
     if outcome.empty:
         st.info(f"No prediction available for the {race['name']} yet.")
     else:
+        st.caption(
+            "Post-qualifying forecast · Evo compares it with the pre-qualifying order."
+            if after_quali else "Pre-qualifying forecast · current qualifying results are not used."
+        )
         ui.show_table(outcome, "Driver", key="prediction")
 
         if after_quali and not pre_available:
@@ -90,14 +98,12 @@ with side_col:
         except Exception:
             days = []
         if not days:
-            st.caption("Forecast not available yet (Open-Meteo covers ~16 days ahead).")
+            st.caption("Weather data are unavailable for these dates.")
         for day in days:
             a, b = st.columns([1, 1.3])
             a.markdown(f"**{day['date']:%a %d}**  \n{day['sky']}")
             b.markdown(f"{day['max']:.0f}° / {day['min']:.0f}°C  \n💧 {day['rain']}% · 💨 {day['wind']:.0f} km/h")
         st.caption(f"Open-Meteo · {race['place']}")
 
-    ui.standings_card(tbl, prev_race["year"], prev_race["round"], "driver", key="next_", top_n=10,
-                      link_page="pages/drivers.py")
 
 ui.draw_track_map(map_slot, tbl, race, height=300)

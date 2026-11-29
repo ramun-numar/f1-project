@@ -9,6 +9,8 @@ from urllib.request import Request, urlopen
 import pandas as pd
 import streamlit as st
 
+import ui
+
 
 def _name_key(value):
     # match names independently of accents and punctuation
@@ -73,12 +75,10 @@ def render_market_comparison(timeline, season, selected_round):
         latest["priority"] = latest[["Our model (%)", "Market (%)"]].max(axis=1)
         comparison = latest.sort_values("priority", ascending=False).head(5)
         comparison = comparison.rename(columns={"name": "Driver"})
-        st.dataframe(
+        ui.show_table(
             comparison[["Driver", "Our model (%)", "Market (%)", "Difference (pp)"]],
-            hide_index=True,
-            width="stretch",
-            column_config={
-                column: st.column_config.NumberColumn(format="%.1f")
+            number_formats={
+                column: ".1f"
                 for column in ["Our model (%)", "Market (%)", "Difference (pp)"]
             },
         )
@@ -226,12 +226,10 @@ def render_archive_market_comparison(tables, race):
         latest["priority"] = latest[["Our model (%)", "Market (%)"]].max(axis=1)
         comparison = latest.sort_values("priority", ascending=False).head(5)
         comparison = comparison.rename(columns={"name": "Driver"})
-        st.dataframe(
+        ui.show_table(
             comparison[["Driver", "Our model (%)", "Market (%)", "Difference (pp)"]],
-            hide_index=True,
-            width="stretch",
-            column_config={
-                column: st.column_config.NumberColumn(format="%.1f")
+            number_formats={
+                column: ".1f"
                 for column in ["Our model (%)", "Market (%)", "Difference (pp)"]
             },
         )

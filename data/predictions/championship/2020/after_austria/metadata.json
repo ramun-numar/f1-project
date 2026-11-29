@@ -6,11 +6,11 @@
   "mode": "historical",
   "n_simulations": 2000,
   "random_seed": 13,
-  "score_noise_std": 0.23713794399002341,
-  "team_season_noise_std": 0.1607968095882518,
-  "event_noise_std": 0.17429512473404118,
+  "score_noise_std": 0.23875851281582014,
+  "team_season_noise_std": 0.15996031550864867,
+  "event_noise_std": 0.17725215063404937,
   "model_type": "Ridge",
-  "alpha": 903.0,
+  "alpha": 7294.52122284695,
   "driver_start_points": {
     "alexander-albon": 0.0,
     "antonio-giovinazzi": 2.0,
@@ -46,7 +46,7 @@
     "williams": 0.0
   },
   "completed_sprint_ids": [],
-  "unresolved_driver_ties": 1,
+  "unresolved_driver_ties": 0,
   "unresolved_constructor_ties": 0,
   "assumptions": [
     "baseline scores remain fixed with a shared team offset per simulated season",

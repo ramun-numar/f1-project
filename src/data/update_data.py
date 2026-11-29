@@ -1,4 +1,6 @@
 from io import BytesIO
+from datetime import datetime, timezone
+import json
 from pathlib import Path
 from urllib.request import urlopen
 from zipfile import ZipFile
@@ -48,5 +50,15 @@ with ZipFile(BytesIO(zip_data)) as archive:
         destination = DATA_DIR / filename
         destination.write_bytes(contents)
         print(f"Saved: {filename}")
+
+# record a successful download separately from the dates contained in the data
+(DATA_DIR / "data_status.json").write_text(
+    json.dumps({
+        "last_successful_download": datetime.now(timezone.utc).isoformat(),
+        "source": "F1DB",
+        "source_url": URL,
+    }, indent=2) + "\n",
+    encoding="utf-8",
+)
 
 print("Update complete")

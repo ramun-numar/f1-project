@@ -15,7 +15,7 @@ import ui
 from data import site_data as sd
 
 tbl = ui.tables()
-next_race = sd.next_race(tbl)
+next_race = sd.current_event(tbl)
 prev_race = sd.previous_race(tbl)
 season, rnd = prev_race["year"], prev_race["round"]
 
@@ -30,16 +30,17 @@ with next_col, st.container(border=True, height="stretch"):
     else:
         text, map_col = st.columns([1.4, 1])
         with text:
-            st.caption(f"NEXT RACE · ROUND {next_race['round']}")
+            heading = "NEXT RACE" if next_race["phase"] == "upcoming" else "CURRENT EVENT"
+            st.caption(f"{heading} · ROUND {next_race['round']}")
             st.header(next_race["name"])
             st.caption(f"{next_race['start']:%a %d %b · %H:%M} UTC · {next_race['circuit']}")
             ui.countdown(next_race["start"])
-            st.page_link("pages/next_race.py", label="Race preview", icon=":material/arrow_forward:")
+            st.page_link("pages/next_race.py", label="Race weekend", icon=":material/arrow_forward:")
         with map_col:
             map_slot = st.empty()
 
 with prev_col, st.container(border=True, height="stretch"):
-    st.caption(f"PREVIOUS RACE · ROUND {prev_race['round']}")
+    st.caption(f"LAST RECORDED RESULT · ROUND {prev_race['round']}")
     st.subheader(prev_race["name"])
     for p in sd.podium(tbl, prev_race["id"]):
         st.markdown(f"**{p['pos']}.** {p['name']} :gray[· {p['team']}]")
@@ -50,6 +51,7 @@ st.space("small")
 
 # ── Row 2: standings ─────────────────────────────────────────────────────────
 # use one forecast switch for both championship tables
+st.caption(f"{season} championship · Top 5")
 forecast = st.toggle("Forecast", key="home_forecast")
 
 if forecast:
@@ -66,6 +68,7 @@ with drivers_col:
         link_page="pages/drivers.py",
         forecast=forecast,
         show_evo=forecast,
+        top_n=5,
     )
 
 with teams_col:
@@ -75,6 +78,7 @@ with teams_col:
         link_page="pages/teams.py",
         forecast=forecast,
         show_evo=forecast,
+        top_n=5,
     )
 
 # ── Slow part last (see ui.draw_track_map) ───────────────────────────────────
