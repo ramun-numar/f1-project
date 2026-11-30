@@ -30,6 +30,7 @@ teams = st.Page("pages/teams.py", title="Constructor", icon=":material/groups:")
 predictions = st.Page("pages/predictions.py",title="Championship Predictions",icon=":material/query_stats:")
 methodology = st.Page("pages/methodology.py",title="How Our Predictions Work",icon=":material/menu_book:")
 archive = st.Page("pages/archive.py", title="Archive", icon=":material/inventory_2:")
+corner_heatmap = st.Page("pages/corner_heatmap.py", title="Corner Heatmap", icon=":material/local_fire_department:")
 
 # position="hidden" registers the pages but doesn't draw Streamlit's own menu,
 # because we draw our own below (Streamlit's can't do the Standings sub-menu).
@@ -43,6 +44,7 @@ nav = st.navigation(
         predictions,
         methodology,
         archive,
+        corner_heatmap,
     ],
     position="hidden"
 )
@@ -91,6 +93,7 @@ with st.sidebar:
         st.page_link(predictions)
         st.page_link(methodology)
     st.page_link(archive)
+    st.page_link(corner_heatmap)
     st.divider()
     ui.data_status(ui.tables())
 
