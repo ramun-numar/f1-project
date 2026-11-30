@@ -1,8 +1,20 @@
+from pathlib import Path
+
 import streamlit as st
 
 from visualizations.ridge_demo import render_ridge_demo
+from visualizations.baseline_comparison import (
+    BLOCK_LENGTH,
+    N_BOOTSTRAPS,
+    compare_baselines,
+)
 
 st.set_page_config(layout="wide")
+
+
+@st.cache_data(show_spinner=False)
+def baseline_results(csv_bytes):
+    return compare_baselines(csv_bytes)
 
 
 st.markdown(
@@ -31,7 +43,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.title("How Our Predictions Work")
+st.title("How Our Predictions Were Made")
 st.markdown(
     """
     <div class="methodology-lead">
@@ -90,7 +102,7 @@ st.caption(
 
 
 st.divider()
-st.header("2. Ridge is our core model", anchor="ridge")
+st.header("2. Ridge as our core model", anchor="ridge")
 st.subheader("Start with ordinary linear regression")
 st.markdown(
     """
@@ -109,13 +121,12 @@ st.markdown(
     inputs are zero.
 
     Ordinary least squares chooses the weights that minimise the **sum of
-    squared prediction errors on the training data**. Squaring means a large
-    mistake counts more heavily than a small one.
+    squared prediction errors on the training data**.
 
-    That gives the best training fit among these linear models. But the best
-    fit to the races we already know is not necessarily the best forecast of
+    That gives the best training fit among these linear models. A good fit
+    to the training data does not automatically mean good predictions for
     the next race. A small or noisy sample can suggest a stronger relationship
-    than will hold in new data.
+    than will hold in new data. Ridge addresses this by penalising large weights.
     """
 )
 
@@ -138,23 +149,25 @@ st.markdown(
 
     **α controls how much that penalty matters.** At α = 0, we get ordinary
     least squares. Increasing α pulls the slopes towards zero, so predictions
-    respond less strongly to the inputs. The intercept is not penalised.
+    respond less strongly to the inputs.
     """
 )
 
 render_ridge_demo()
 
 st.markdown(
+    "The unseen-example error checks performance on examples the model did not fit. "
+    "We want this error to be small, but Ridge minimises training error plus "
+    "the penalty. For real future races, the error is unknown at prediction "
+    "time, so we use historical validation to choose alpha."
+)
+
+st.markdown(
     """
     **What should you notice?** Some shrinkage improves the fit to the unseen
     examples in this constructed dataset, even though the training fit gets
     worse. Pushing α too far makes the line almost flat and loses useful
-    information. The aim is to find a useful balance, not the flattest line.
-
-    Here the input is centred at zero, so β₀ stays at the mean score, **0.5**.
-    As the slope approaches zero, every input gets almost that same prediction.
-    With uncentred inputs, the fitted intercept can move as the slopes change,
-    even though it is not penalised.
+    information.
 
     This trade-off is often called **bias versus variance**: we accept a more
     restrained fit in the hope that it changes less when the training sample
@@ -174,20 +187,68 @@ with st.expander("Nerd corner: why the line approaches β₀"):
         Increasing α enlarges the denominator. The slope approaches zero and
         the prediction approaches the mean of the training targets. At finite
         α, Ridge generally shrinks a coefficient without making it exactly zero.
-
-        With several centred inputs, the coefficient solution is:
         """
     )
-    st.latex(r"\hat{\boldsymbol{\beta}}=(X^\top X+\alpha I)^{-1}X^\top y")
+
+st.markdown(
+    """
+    Strong overlap between input features is called (imperfect) **multicollinearity**.
+    With ordinary linear regression, this can make the estimated coefficients
+    unstable: several combinations of weights produce almost the same fit,
+    and small changes in the training data can lead to large changes in those weights.
+
+    For example, the model might assign a large positive weight to three-race
+    form and a large negative weight to five-race form. Their effects mostly
+    cancel while the two features remain similar, but predictions become
+    sensitive to small differences between them.
+
+    **For centred inputs and targets, Ridge stabilizes this calculation by
+    adding α to the diagonal of the matrix used to estimate the coefficients:**
+    """
+)
+
+st.latex(
+    r"\hat{\boldsymbol{\beta}}_{\mathrm{Ridge}}"
+    r"=(X^\top X+\alpha I)^{-1}X^\top y"
+)
+
+st.markdown(
+    """
+    Here, **X** contains the input features, **y** contains the target values,
+    and **I** is the identity matrix.
+
+    Adding α makes the coefficient calculation more stable when features
+    overlap. The weights are adjusted together: one individual weight can
+    sometimes increase even while the overall size of the weights decreases.
+
+    **Ridge does not remove multicollinearity. It reduces its effect on the
+    estimated weights.** It also discourages the model from adjusting its
+    coefficients too strongly to explain noisy historical results.
+
+    The trade-off is deliberate: a slightly worse fit to the training data
+    can produce more stable predictions on unseen races. That makes Ridge
+    a sensible candidate for our data, while chronological validation tells
+    us whether it actually improves predictions.
+    """
+)
+
+with st.expander("A small example: two features telling almost the same story"):
     st.markdown(
         """
-        Adding α to the diagonal helps when input columns are strongly
-        correlated or linearly dependent. For positive α, the coefficient
-        solution is unique. With correlated inputs, individual coefficients
-        need not all shrink monotonically; the one-input demo shows the simplest case.
+        Suppose two recent-form features are nearly equal. These illustrative
+        weights make the issue visible:
 
-        The numerical size of α depends on feature scaling and the amount of
-        training data. The slider values are not a recommendation for the F1 model.
+        | Weight | A fragile fit | A restrained fit |
+        |---|---:|---:|
+        | Three-race form | +4.0 | +0.1 |
+        | Five-race form | −3.8 | +0.1 |
+
+        When both inputs are 0.5, each fit adds **0.1** to the intercept.
+        But when the first input rises to 0.6 and the second stays at 0.5,
+        the first fit's contribution jumps to **0.5**; the second reaches **0.11**.
+
+        The large opposing weights mostly cancel until the inputs differ.
+        Ridge penalises those large weights much more strongly.
         """
     )
 
@@ -208,70 +269,8 @@ st.markdown(
       conditions can make an individual result unrepresentative of underlying performance
     - **Driver rows share race conditions.** Thousands of driver-race rows do not
       represent thousands of independent race weekends
-
-    Strong overlap between input features is called (imperfect) **multicollinearity**.
-    With ordinary linear regression, this can make the estimated coefficients
-    unstable: several combinations of weights produce almost the same fit,
-    and small changes in the training data can lead to large changes in those weights.
-
-    For example, the model might assign a large positive weight to three-race
-    form and a large negative weight to five-race form. Their effects mostly
-    cancel while the two features remain similar, but predictions become
-    sensitive to small differences between them.
-
-    **Ridge stabilizes this calculation by adding α to the diagonal of the
-    matrix used to estimate the coefficients:**
     """
 )
-
-st.latex(
-    r"\hat{\boldsymbol{\beta}}_{\mathrm{Ridge}}"
-    r"=(X^\top X+\alpha I)^{-1}X^\top y"
-)
-
-st.markdown(
-    """
-    Here, **X** contains the input features, **y** contains the target values,
-    and **I** is the identity matrix. This expression assumes centered inputs
-    and targets; the intercept is fitted separately and is not penalized.
-
-    Adding α makes the calculation more stable when features are strongly
-    correlated or linearly dependent. This corresponds to penalizing large
-    coefficients, encouraging the model to use a more restrained combination
-    of the available information.
-
-    **Ridge does not remove multicollinearity. It reduces its effect on the
-    estimated weights.** It also discourages the model from adjusting its
-    coefficients too strongly to explain noisy historical results.
-
-    The trade-off is deliberate: a slightly worse fit to the training data
-    can produce more stable predictions on unseen races. That makes Ridge
-    a sensible candidate for our data, while chronological validation tells
-    us whether it actually improves predictions. It is also fast enough to
-    refit before each race during evaluation.
-    """
-)
-
-with st.expander("A small example: two features telling almost the same story"):
-    st.markdown(
-        """
-        Suppose two recent-form features are nearly equal. These illustrative
-        weights make the issue visible:
-
-        | Weight | A fragile fit | A restrained fit |
-        |---|---:|---:|
-        | Three-race form | +4.0 | +0.1 |
-        | Five-race form | −3.8 | +0.1 |
-
-        When both inputs are 0.5, each fit adds **0.1** to the intercept.
-        But when the first input rises to 0.6 and the second stays at 0.5,
-        the first fit's contribution jumps to **0.5**; the second reaches **0.11**.
-
-        The large opposing weights mostly cancel until the inputs differ.
-        Ridge penalises those large weights much more strongly. This is an
-        illustration of the mechanism, not a report of our fitted coefficients.
-        """
-    )
 
 st.info(
     "Ridge is a plausible modelling choice, not a guarantee of accuracy. "
@@ -334,9 +333,6 @@ st.markdown(
     | Driver, team and circuit identity | Encoded categories that let the model learn differences between groups |
     | Current qualifying · post only | Qualifying position and selected time-gap features |
 
-    Team form is calculated on a team-per-race table. A two-car team therefore
-    contributes one team result per race to each rolling window.
-
     **Only earlier results can enter a historical feature.** Before race 6,
     a five-race average may use races 1–5, never the result of race 6 itself.
     """
@@ -393,11 +389,6 @@ with pre, st.container(border=True):
         1. Take each driver's normalised finish scores from their preceding five race entries
         2. Average the valid scores in that window
         3. Rank the drivers from the lowest average to the highest
-
-        If driver history is missing, use the team's five-race form. If that
-        is also missing, use the median target from the training data.
-
-        Current qualifying results never enter this baseline.
         """
     )
 with post, st.container(border=True):
@@ -449,24 +440,130 @@ st.markdown(
     errors are **1, 2, 1**. The MAE is **1.33 places**. We calculate this within
     each race, then give each race equal weight in the average.
 
-    **Ridge learns scores using squared error; we evaluate the resulting order
-    using position MAE.** Those are two different steps. Alpha searches use
-    walk-forward position MAE to assess the candidate fits.
+    **Training and evaluation measure different things.** During training,
+    Ridge fits the normalised finishing scores using squared errors plus
+    the coefficient penalty. To evaluate it, we turn the scores into a
+    finishing order and measure how many places the predictions are wrong
+    using MAE. Optuna tries different alpha values and compares their
+    walk-forward position MAE to choose the setting.
 
     **How to interpret these results:** Alpha was selected using races from
     2019–2024. Our historical evaluation over 2020–2026 therefore includes
     races that also influenced this choice, so it is not a fully independent
     test—even though each model was trained only on earlier races.
 
-    Across the 2020–2026 evaluation, the post-qualifying model achieved a
-    MAE of **3.281**, compared with **3.365** for the qualifying baseline.
-    This is approximately **2.5% less error**: a modest improvement, rather
-    than evidence of a large or consistently reliable advantage.
-
     The archive shows historical reconstructions, not predictions published
     before those races.
     """
 )
+
+
+st.subheader("Does Ridge reliably beat the baseline?")
+evaluation_path = (
+    Path(__file__).resolve().parents[2] / "data" / "evaluation" / "race_mae.csv"
+)
+results = []
+
+if evaluation_path.exists():
+    try:
+        results, counts, _ = baseline_results(evaluation_path.read_bytes())
+    except (ValueError, KeyError) as error:
+        st.warning(f"The saved evaluation needs checking: {error}")
+    else:
+        if not results:
+            st.info("No evaluation races from 2025–2026 have been saved yet.")
+else:
+    st.info("Run the historical race evaluation to show this comparison.")
+
+if results:
+    n = sum(counts.values())
+    seasons = ", ".join(f"{year}: {count} races" for year, count in counts.items())
+    st.markdown(
+        f"We compare Ridge with its matching baseline on the **same {n} races "
+        f"from 2025–2026** ({seasons}). These races were outside the "
+        "2019–2024 alpha search. Each race receives equal weight."
+    )
+
+    labels = {"pre": "Pre-qualifying", "post": "Post-qualifying"}
+    rows = [
+        "| Model | Ridge MAE | Baseline MAE | Gain in places | Adjusted 97.5% interval |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for result in results:
+        rows.append(
+            f"| {labels[result['mode']]} | {result['model_mae']:.3f} | "
+            f"{result['baseline_mae']:.3f} | {result['gain']:+.3f} | "
+            f"[{result['adjusted_low']:+.3f}, {result['adjusted_high']:+.3f}] |"
+        )
+    st.markdown("\n".join(rows))
+    st.caption(
+        "Gain = baseline MAE − Ridge MAE: positive means fewer errors with Ridge. "
+        "Pre is compared with recent form; post is compared with qualifying order."
+    )
+    st.caption(
+        "We check two comparisons: pre and post. To target a 5% overall risk of "
+        "at least one false positive, we allocate 2.5% to each comparison: "
+        "1 − 0.05 / 2 = 0.975, giving 97.5% intervals."
+    )
+
+    for result in results:
+        label = labels[result["mode"]]
+        if result["adjusted_low"] > 0:
+            reduction = 100 * result["gain"] / result["baseline_mae"]
+            st.markdown(
+                f"**{label}:** average error was **{reduction:.1f}% lower** than "
+                "its baseline. The displayed interval is entirely above zero, "
+                "supporting a statistically significant advantage under this "
+                "bootstrap comparison."
+            )
+        elif result["adjusted_high"] < 0:
+            st.markdown(f"**{label}:** evidence of a higher average error than its baseline.")
+        else:
+            st.markdown(
+                f"**{label}:** no clear difference from its baseline. The interval "
+                "includes zero, so the observed gap is compatible with random "
+                "variation. This does not establish that the models are equivalent."
+            )
+
+    st.markdown(
+        f"""
+        **How we use bootstrapping**
+
+        For each race, we compare the model's error with the baseline's error.
+        For example, if the baseline is **4 places wrong** and Ridge is
+        **3.5 places wrong**, Ridge's gain is **+0.5 places**.
+
+        We then:
+
+        1. Randomly draw from these saved race-error differences, allowing
+           repeats. We draw **{BLOCK_LENGTH} neighbouring races together**,
+           because their errors may be related. Each season is handled
+           separately and keeps its original number of races.
+
+        2. Calculate the **average gain** for this new combination of races.
+
+        3. Repeat this **{N_BOOTSTRAPS:,} times**.
+
+        This gives us many average gains. We sort them and take the middle
+        **97.5%**, between the **1.25th and 98.75th percentiles**, to form
+        the adjusted confidence interval shown in the table.
+
+        An interval entirely above zero supports an advantage for Ridge.
+        An interval containing zero leaves the difference uncertain.
+
+        **The predictions stay the same throughout.**
+
+        Explore the basic idea interactively:
+        **[Seeing Theory — The Bootstrap](https://seeing-theory.brown.edu/frequentist-inference/index.html#section3)**.
+        """
+    )
+    st.caption(
+        "This is an exploratory historical comparison, not an untouched final test: "
+        "2025 results had already been examined during development. There are only "
+        "two seasons, and the intervals do not capture all season-wide changes or "
+        "uncertainty from model selection. This comparison does not validate "
+        "the championship title probabilities."
+    )
 
 
 st.divider()
@@ -488,9 +585,6 @@ with st.expander("The other models were brief exploratory trials"):
         exploratory tests, not equally extensive tuning. We set them aside when
         they showed little apparent gain in those experiments or added more
         complexity and abstraction than we wanted for this project.
-
-        We also started a TabPFN experiment, but stopped that attempt. It was
-        not a completed model comparison.
         """
     )
 
@@ -546,7 +640,7 @@ with st.expander("Results from the different development stages"):
         | XGBoost | 3.332 |
         | Ridge | 3.277 |
 
-        **Later pre-qualifying setup** · Average race MAE over 128 races in 2019–2024:
+        **Later pre-qualifying setup** · Average race MAE over 2019–2024:
 
         | Model | MAE |
         |---|---:|
@@ -554,8 +648,7 @@ with st.expander("Results from the different development stages"):
         | XGBoost | 3.693 |
         | Recent-form baseline | 3.985 |
 
-        These are saved development snapshots from before the latest alpha
-        search. Compare models within each table, not across tables: the
+        Compare models within each table, not across tables: the
         information available to the models changed.
 
         The pre-qualifying advantage over the tested XGBoost configuration is
@@ -635,9 +728,13 @@ with st.expander("Nerd corner: estimating uncertainty and counting champions"):
         draws. This is an approximate uncertainty model, not a guarantee of
         calibrated championship probabilities.
 
-        Zero-mean noise does not make the simulation pointless: rankings and
-        points are nonlinear. Average points across noisy outcomes need not equal
-        the points from one noiseless ranking.
+        The random score deviations average to zero, but they can still change
+        the finishing order and therefore the points. For example, a driver
+        who wins half the simulated races and finishes second in the other
+        half averages (25 + 18) / 2 = **21.5 points**. That differs from
+        always receiving 25 points from a fixed first-place prediction.
+        Averaging the random score deviations first would miss these
+        changes in finishing order.
 
         Sprints use the Grand Prix performance scores with fresh deviations and
         their own points table. Completed sprint points are added when needed
@@ -690,9 +787,6 @@ st.markdown(
     engineering already summarises form, reliability and experience. Ridge
     combines those signals with a penalty suited to their overlap. Our tests
     support its use here, without proving it is always the best model.
-
-    **More simulations do not fix a wrong model.** They reduce sampling noise,
-    but cannot remove systematic prediction errors or incorrect assumptions.
     """
 )
 
@@ -707,8 +801,7 @@ with st.expander("Why qualifying is informative — and why we removed the start
 
         - [Weissbock and Mills (2025, preprint)](https://arxiv.org/abs/2507.10966)
           find qualifying to be the strongest indicator among the race-weekend
-          session variables they examine. This does not prove it is the most
-          important feature in every possible forecasting model
+          session variables they examine
         - [Wesselbaum and Owen (2021), The Value of Pole Position in Formula 1
           History](https://doi.org/10.1111/1467-8462.12401) report an advantage
           associated with pole position after accounting for driver, constructor
@@ -722,22 +815,5 @@ with st.expander("Why qualifying is informative — and why we removed the start
 
         That is a timing and workflow decision, not evidence that the actual
         starting grid has no additional predictive value.
-        """
-    )
-
-with st.expander("A possible future experiment: a hedged Random Forest"):
-    st.markdown(
-        """
-        Random Forest remains an interesting alternative to examine under the
-        same final feature sets and walk-forward evaluation. A hedged Random
-        Forest could be a later experiment: it learns how to combine the trees'
-        predictions, including the possibility of negative combination weights.
-
-        Those are weights on **tree forecasts**, not Ridge-style coefficients
-        on our features. It is not simply a Random Forest with the same L2
-        penalty. It would need its own careful validation before replacing Ridge.
-
-        Further reading: [Beck, Kozbur and Wolf — Hedging Forecast Combinations
-        With an Application to the Random Forest](https://arxiv.org/abs/2308.15384).
         """
     )

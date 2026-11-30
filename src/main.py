@@ -5,7 +5,7 @@ This file is only a router. It registers every page and draws the sidebar
 menu from the sketch:
 
     Home · Previous Race · Next Race · ▾ Standings (Driver, Constructor)
-    · Predictions · Archive
+    · Championship Predictions · Archive · How Our Predictions Were Made
 
 How Streamlit works: every time the user clicks or changes a widget, Streamlit
 re-runs the script top to bottom. With st.navigation, it runs this file first,
@@ -28,7 +28,7 @@ next_race = st.Page("pages/next_race.py", title="Next Race", icon=":material/tim
 drivers = st.Page("pages/drivers.py", title="Driver", icon=":material/person:")
 teams = st.Page("pages/teams.py", title="Constructor", icon=":material/groups:")
 predictions = st.Page("pages/predictions.py",title="Championship Predictions",icon=":material/query_stats:")
-methodology = st.Page("pages/methodology.py",title="How Our Predictions Work",icon=":material/menu_book:")
+methodology = st.Page("pages/methodology.py",title="How Our Predictions Were Made",icon=":material/menu_book:")
 archive = st.Page("pages/archive.py", title="Archive", icon=":material/inventory_2:")
 
 # position="hidden" registers the pages but doesn't draw Streamlit's own menu,
@@ -82,16 +82,10 @@ with st.sidebar:
     with st.expander("Standings", icon=":material/leaderboard:", expanded=nav in (drivers, teams)):
         st.page_link(drivers)
         st.page_link(teams)
-        # expand the predictions menu when either prediction page is open
-    with st.expander(
-        "Predictions",
-        icon=":material/query_stats:",
-        expanded=nav in (predictions, methodology),
-    ):
-        st.page_link(predictions)
-        st.page_link(methodology)
+    st.page_link(predictions)
     st.page_link(archive)
     st.divider()
+    st.page_link(methodology)
     ui.data_status(ui.tables())
 
 nav.run()
