@@ -188,7 +188,7 @@ def render_ridge_demo():
                 "enough penalty."
             )
             ui.show_table({
-                "": ["Training squared error", "Penalty · αβ₁²", "Total objective"],
+                "": ["Training squared error", "Penalty · αβ₁²", "Squared error + penalty"],
                 "Ordinary regression line": [
                     f"{data['ordinary_fit_cost']:.4f}",
                     f"{data['ordinary_penalty']:.4f}", f"{ordinary_total:.4f}",
