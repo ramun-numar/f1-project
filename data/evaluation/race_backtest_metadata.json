@@ -1,7 +1,7 @@
 {
   "start_year": 2020,
   "end_year": 2026,
-  "races_evaluated": 152,
+  "races_evaluated": 153,
   "alphas": {
     "pre": 7294.52122284695,
     "post": 163.30591504591493
@@ -12,5 +12,6 @@
   "aggregation": "mean driver error within each race; equal race weights",
   "historical_reconstruction": true,
   "alpha_selection_years": "2019-2024",
-  "evaluation_note": "2020-2024 overlaps the alpha selection period"
+  "evaluation_note": "2020-2024 overlaps the alpha selection period",
+  "uncertainty_calibration_years": "2019-2024"
 }
