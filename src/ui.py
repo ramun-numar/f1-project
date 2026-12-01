@@ -58,7 +58,11 @@ def data_status(tbl):
             value = status[field]
             st.caption(f"{label}: {value[0]} · Round {value[1]}" if value else f"{label}: unavailable")
         st.caption("A successful download can still contain older results if F1DB has not published new data.")
-
+        
+        st.divider()
+        st.markdown("**Source:** [tif1](https://github.com/TracingInsights/tif1)")
+        st.caption("Telemetry and session timing data.")
+        st.caption("Retrieved on demand and cached.")
 
 @st.cache_data(show_spinner=False)
 def track_map(year, event_name, height=260, show_corners=True):
