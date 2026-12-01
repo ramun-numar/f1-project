@@ -1,4 +1,3 @@
-# Made by AI
 from pathlib import Path
 import argparse
 import json

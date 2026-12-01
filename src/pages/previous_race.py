@@ -13,7 +13,7 @@ race_details = tbl["races"].loc[
     tbl["races"]["id"].eq(race["id"])
 ].iloc[0]
 
-title_col, map_col = st.columns([1.5, 1], gap="large")
+title_col, map_col = st.columns([1.25, 1], gap="large")
 with title_col:
     st.caption(
         f"LAST RECORDED RACE · ROUND {race['round']} · "
@@ -44,6 +44,6 @@ render_race_report(tbl, race["year"], race["round"], key="prev_")
 
 # fill the header map after the report is visible
 ui.draw_track_map(
-    map_slot, tbl, race, height=300,
+    map_slot, tbl, race, height=380,
     before_race_id=race["id"], show_corners=True,
 )

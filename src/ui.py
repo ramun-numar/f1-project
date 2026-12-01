@@ -62,13 +62,13 @@ def data_status(tbl):
 
 @st.cache_data(show_spinner=False)
 def track_map(year, event_name, height=260, show_corners=True):
-    """Cached: the first load of a circuit downloads it with tif1 (can take ~30 s)."""
-    from visualizations.track_map import track_map_fig
-    return track_map_fig(year, event_name, height=height, show_corners=show_corners)
+    """Cache the compact qualifying heatmap for the page headers."""
+    from visualizations.header_heatmap import header_heatmap_fig
+    return header_heatmap_fig(year, event_name, height=height, show_corners=show_corners)
 
 
 def draw_track_map(slot, tbl, race, height=260, before_race_id=None, show_corners=True):
-    """Fill `slot` (an st.empty()) with the circuit outline.
+    """Fill `slot` (an st.empty()) with the qualifying heatmap.
 
     Pages create the slot where the map belongs, but call this at the *end*
     of the script. Streamlit draws elements as the script runs, so everything
@@ -77,18 +77,20 @@ def draw_track_map(slot, tbl, race, height=260, before_race_id=None, show_corner
     from visualizations.track_map import latest_session_at
     with slot.container():
         try:
-            with st.spinner("Loading track map…"):
+            with st.spinner("Loading qualifying heatmap…"):
                 source = latest_session_at(tbl, race["circuitId"], before_race_id)
                 if source is None:
-                    st.caption("No track data available for this circuit.")
+                    st.caption("No qualifying heatmap available for this circuit.")
                     return
                 st.plotly_chart(track_map(*source, height=height, show_corners=show_corners),
                                 width="stretch", config={"displayModeBar": False},
                                 key=f"map_{race['id']}_{height}")
-            if source[0] != race["year"]:
-                st.caption(f"Layout from the {source[0]} {source[1]}")
+            st.caption(
+                f"Qualifying {source[0]} · Top-10 median vs. fastest lap. "
+                "Blue = gained · red/yellow = lost."
+            )
         except Exception as error:  # network/tif1 problems shouldn't break the page
-            st.caption(f"Track map unavailable ({error.__class__.__name__}).")
+            st.caption(f"Qualifying heatmap unavailable ({error.__class__.__name__}).")
 
 
 # ─────────────────────────────────────────────────────────────────────────────

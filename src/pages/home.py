@@ -28,7 +28,7 @@ with next_col, st.container(border=True, height="stretch"):
         st.caption("No upcoming races in the calendar.")
         map_slot = None
     else:
-        text, map_col = st.columns([1.4, 1])
+        text, map_col = st.columns([1.1, 1])
         with text:
             heading = "NEXT RACE" if next_race["phase"] == "upcoming" else "CURRENT EVENT"
             st.caption(f"{heading} · ROUND {next_race['round']}")
@@ -83,4 +83,4 @@ with teams_col:
 
 # ── Slow part last (see ui.draw_track_map) ───────────────────────────────────
 if map_slot is not None:
-    ui.draw_track_map(map_slot, tbl, next_race, height=230, show_corners=False)
+    ui.draw_track_map(map_slot, tbl, next_race, height=300, show_corners=False)

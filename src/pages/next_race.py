@@ -27,7 +27,7 @@ def weather(lat, lon, first, last):
 
 
 # Header: name + countdown | track map
-title_col, map_col = st.columns([1.5, 1])
+title_col, map_col = st.columns([1.25, 1])
 with title_col:
     st.caption(f"ROUND {race['round']} · {race['circuit'].upper()}, {race['place'].upper()}")
     st.title(race["name"])
@@ -110,4 +110,4 @@ if not outcome.empty:
         except Exception as error:
             st.caption(f'Prediction breakdown unavailable: {error}')
 
-ui.draw_track_map(map_slot, tbl, race, height=300)
+ui.draw_track_map(map_slot, tbl, race, height=380)
