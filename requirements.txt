@@ -1,13 +1,16 @@
+# Python 3.13+ (see README.md)
+
 # App
 streamlit>=1.65
 plotly
 
-# Data
-fastf1
+# Data and telemetry
 pandas
 numpy
-pyyaml
+PyYAML
 tif1
 
-# Modeling
+# Modeling and simulation charts
 scikit-learn
+scipy
+joblib
