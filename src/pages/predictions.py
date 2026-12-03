@@ -13,7 +13,6 @@ pages/race_explorer.py.
 """
 import pandas as pd
 import streamlit as st
-from visualizations.market_comparison import render_market_comparison
 
 import ui
 from data import dashboard_data as dd
@@ -57,8 +56,6 @@ st.caption(
 probs_col, _ = st.columns([1, 1])
 with probs_col:
     ui.title_probability_card(tables, season, selected_round)
-
-render_market_comparison(timeline, season, selected_round)
 
 with st.container(border=True):
     st.subheader("Evolution of Drivers' :red[Title Probability]")

@@ -1,3 +1,5 @@
+# The whole updating process was done by AI
+
 from pathlib import Path
 import os
 import subprocess
