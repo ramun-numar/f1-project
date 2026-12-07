@@ -544,7 +544,7 @@
 23,1952,8,13,13,"13","36","eric-brandon","cooper","bristol","dunlop",false,73,,,,,"+7 laps",,7,,,,,false,20,"20",20,"20",7,,false,,false
 23,1952,8,14,14,"14","2","robert-manzon","gordini","gordini","englebert",false,71,,,,,"+9 laps",,9,,,,,false,7,"7",7,"7",-7,,false,,false
 23,1952,8,15,15,"15","38","alan-brown","cooper","bristol","dunlop",false,68,,,,,"+12 laps",,12,,,,,false,21,"21",21,"21",6,,false,,false
-23,1952,8,16,,"DNF","32","stirling-moss","connaught","lea-francis","dunlop",false,60,,,,,,,,,,"Suspension",,false,9,"9",9,"9",,,false,,false
+23,1952,8,16,,"DNF","32","stirling-moss","connaught","lea-francis","dunlop",false,60,,,,,,,,,,"Engine",,false,9,"9",9,"9",,,false,,false
 23,1952,8,17,,"DNF","46","gino-bianco","maserati","maserati","pirelli",false,46,,,,,,,,,,"Engine",,false,24,"24",24,"24",,,false,,false
 23,1952,8,18,,"DNF","6","jean-behra","gordini","gordini","englebert",false,42,,,,,,,,,,"Engine",,false,11,"11",11,"11",,,false,,false
 23,1952,8,19,,"NC","42","mike-hawthorn","cooper","bristol","dunlop",false,38,,,,,"+42 laps",,42,,,,,false,12,"12",12,"12",,,false,,false
@@ -7724,8 +7724,8 @@
 320,1979,7,11,,"DNF","27","alan-jones","williams","ford","goodyear",false,43,,,,,,,,,,"Steering",,false,9,"9",9,"9",,,false,,false
 320,1979,7,12,,"DNF","4","jean-pierre-jarier","tyrrell","ford","goodyear",false,34,,,,,,,,,,"Suspension",,false,6,"6",6,"6",,,false,,false
 320,1979,7,13,,"DNF","9","hans-joachim-stuck","ats-wheels","ford","goodyear",false,30,,,,,,,,,,"Wheel",,false,12,"12",12,"12",,,false,,false
-320,1979,7,14,,"DNF","5","niki-lauda","brabham","alfa-romeo","goodyear",false,21,,,,,,,,,,"Accident",,false,4,"4",4,"4",,,false,,false
-320,1979,7,15,,"DNF","3","didier-pironi","tyrrell","ford","goodyear",false,21,,,,,,,,,,"Accident",,false,7,"7",7,"7",,,false,,false
+320,1979,7,14,,"DNF","5","niki-lauda","brabham","alfa-romeo","goodyear",false,21,,,,,,,,,,"Collision",,false,4,"4",4,"4",,,false,,false
+320,1979,7,15,,"DNF","3","didier-pironi","tyrrell","ford","goodyear",false,21,,,,,,,,,,"Collision",,false,7,"7",7,"7",,,false,,false
 320,1979,7,16,,"DNF","1","mario-andretti","lotus","ford","goodyear",false,21,,,,,,,,,,"Suspension",,false,13,"13",13,"13",,,false,,false
 320,1979,7,17,,"DNF","14","emerson-fittipaldi","fittipaldi","ford","goodyear",false,17,,,,,,,,,,"Engine",,false,17,"17",17,"17",,,false,,false
 320,1979,7,18,,"DNF","16","rene-arnoux","renault","renault","michelin",false,8,,,,,,,,,,"Accident",,false,19,"19",19,"19",,,false,,false
@@ -8035,7 +8035,7 @@
 331,1980,3,23,,"DNF","31","eddie-cheever","osella","ford","goodyear",false,8,,,,,,,,,,"Spun off",,false,23,"23",22,"22",,,false,,false
 331,1980,3,24,,"DNF","12","elio-de-angelis","lotus","ford","goodyear",false,1,,,,,,,,,,"Spun off",,false,14,"14",14,"14",,,false,,false
 331,1980,3,25,,"DNS","8","alain-prost","mclaren","ford","goodyear",false,,,,,,,,,,,"Accident",,false,22,"22",,,,,false,,false
-331,1980,3,26,,"DNS","9","marc-surer","ats-wheels","ford","goodyear",false,,,,,,,,,,,"Accident",,false,26,"26",,,,,false,,false
+331,1980,3,26,,"DNQ","9","marc-surer","ats-wheels","ford","goodyear",false,,,,,,,,,,,"Accident",,false,26,"26",,,,,false,,false
 331,1980,3,27,,"DNQ","18","david-kennedy","shadow","ford","goodyear",false,,,,,,,,,,,,,false,27,"27",,,,,false,,false
 331,1980,3,28,,"DNQ","9","jan-lammers","ats-wheels","ford","goodyear",false,,,,,,,,,,,,,false,28,"28",,,,,false,,false
 332,1980,4,1,1,"1","5","nelson-piquet","brabham","ford","goodyear",false,80,"1:50:18.550",6618550,,,,,,,,,9,true,1,"1",1,"1",0,,true,,true
@@ -8857,20 +8857,20 @@
 360,1982,3,9,9,"9","18","raul-boesel","march","ford","pirelli",false,70,,,,,"+5 laps",,5,,,,,false,23,"23",23,"23",14,,false,,false
 360,1982,3,10,10,"10","4","slim-borgudd","tyrrell","ford","goodyear",false,68,,,,,"+7 laps",,7,,,,,false,24,"24",24,"24",14,,false,,false
 360,1982,3,11,,"DNF","25","eddie-cheever","ligier","matra","michelin",false,59,,,,,,,,,,"Gearbox",,false,13,"13",13,"13",,,false,,false
-360,1982,3,12,,"DNF","22","andrea-de-cesaris","alfa-romeo","alfa-romeo","michelin",false,33,,,,,,,,,,"Accident",,true,1,"1",1,"1",,,false,,false
+360,1982,3,12,,"DNF","22","andrea-de-cesaris","alfa-romeo","alfa-romeo","michelin",false,33,,,,,,,,,,"Spun Off",,true,1,"1",1,"1",,,false,,false
 360,1982,3,13,,"DNF","29","brian-henton","arrows","ford","pirelli",false,32,,,,,,,,,,"Spun off",,false,20,"20",20,"20",,,false,,false
-360,1982,3,14,,"DNF","14","roberto-guerrero","ensign","ford","avon",false,27,,,,,,,,,,"Accident",,false,19,"19",19,"19",,,false,,false
+360,1982,3,14,,"DNF","14","roberto-guerrero","ensign","ford","avon",false,27,,,,,,,,,,"Spun Off",,false,19,"19",19,"19",,,false,,false
 360,1982,3,15,,"DNF","26","jacques-laffite","ligier","matra","michelin",false,26,,,,,,,,,,"Spun off",,false,15,"15",15,"15",,,false,,false
 360,1982,3,16,,"DNF","31","jean-pierre-jarier","osella","ford","pirelli",false,26,,,,,,,,,,"Transmission",,false,10,"10",10,"10",,,false,,false
-360,1982,3,17,,"DNF","1","nelson-piquet","brabham","ford","goodyear",false,25,,,,,,,,,,"Accident",,false,6,"6",6,"6",,,false,,false
+360,1982,3,17,,"DNF","1","nelson-piquet","brabham","ford","goodyear",false,25,,,,,,,,,,"Spun Off",,false,6,"6",6,"6",,,false,,false
 360,1982,3,18,,"DNF","33","derek-daly","theodore","ford","avon",false,23,,,,,,,,,,"Spun off",,false,22,"22",22,"22",,,false,,false
 360,1982,3,19,,"DNF","5","mario-andretti","williams","ford","goodyear",false,19,,,,,,,,,,"Suspension",,false,14,"14",14,"14",,,false,,false
-360,1982,3,20,,"DNF","15","alain-prost","renault","renault","michelin",false,10,,,,,,,,,,"Suspension",,false,4,"4",4,"4",,,false,,false
-360,1982,3,21,,"DNF","28","didier-pironi","ferrari","ferrari","goodyear",false,6,,,,,,,,,,"Accident",,false,9,"9",9,"9",,,false,,false
+360,1982,3,20,,"DNF","15","alain-prost","renault","renault","michelin",false,10,,,,,,,,,,"Spun Off",,false,4,"4",4,"4",,,false,,false
+360,1982,3,21,,"DNF","28","didier-pironi","ferrari","ferrari","goodyear",false,6,,,,,,,,,,"Spun Off",,false,9,"9",9,"9",,,false,,false
 360,1982,3,22,,"DNF","16","rene-arnoux","renault","renault","michelin",false,5,,,,,,,,,,"Collision",,false,3,"3",3,"3",,,false,,false
 360,1982,3,23,,"DNF","23","bruno-giacomelli","alfa-romeo","alfa-romeo","michelin",false,5,,,,,,,,,,"Collision",,false,5,"5",5,"5",,,false,,false
-360,1982,3,24,,"DNF","10","eliseo-salazar","ats-wheels","ford","avon",false,3,,,,,,,,,,"Accident",,false,26,"26",26,"26",,,false,,false
-360,1982,3,25,,"DNF","9","manfred-winkelhock","ats-wheels","ford","avon",false,1,,,,,,,,,,"Accident",,false,25,"25",25,"25",,,false,,false
+360,1982,3,24,,"DNF","10","eliseo-salazar","ats-wheels","ford","avon",false,3,,,,,,,,,,"Collision",,false,26,"26",26,"26",,,false,,false
+360,1982,3,25,,"DNF","9","manfred-winkelhock","ats-wheels","ford","avon",false,1,,,,,,,,,,"Collision",,false,25,"25",25,"25",,,false,,false
 360,1982,3,26,,"DSQ","27","gilles-villeneuve","ferrari","ferrari","goodyear",false,75,,,,,,,,,,"Illegal rear wing",,false,7,"7",7,"7",,,false,,false
 360,1982,3,27,,"DNQ","36","teo-fabi","toleman","hart","pirelli",false,,,,,,,,,,,,,false,27,"27",,,,,false,,false
 360,1982,3,28,,"DNQ","32","riccardo-paletti","osella","ford","pirelli",false,,,,,,,,,,,,,false,28,"28",,,,,false,,false
@@ -10794,7 +10794,7 @@
 431,1986,11,17,,"DNF","24","alessandro-nannini","minardi","motori-moderni","pirelli",false,30,,,,,,,,,,"Engine",,false,17,"17",17,"17",,,false,,false
 431,1986,11,18,,"DNF","27","michele-alboreto","ferrari","ferrari","goodyear",false,29,,,,,,,,,,"Accident",,false,15,"15",15,"15",,,false,,false
 431,1986,11,19,,"DNF","8","derek-warwick","brabham","bmw","pirelli",false,28,,,,,,,,,,"Accident",,false,19,"19",19,"19",,,false,,false
-431,1986,11,20,,"DNF","1","alain-prost","mclaren","tag","goodyear",false,23,,,,,,,,,,"Electrical",,false,3,"3",3,"3",,,false,,false
+431,1986,11,20,,"DNF","1","alain-prost","mclaren","tag","goodyear",false,23,,,,,,,,,,"Suspension",,false,3,"3",3,"3",,,false,,false
 431,1986,11,21,,"DNF","21","piercarlo-ghinzani","osella","alfa-romeo","pirelli",false,15,,,,,,,,,,"Suspension",,false,23,"23",23,"23",,,false,,false
 431,1986,11,22,,"DNF","17","christian-danner","arrows","bmw","goodyear",false,7,,,,,,,,,,"Suspension",,false,21,"21",21,"21",,,false,,false
 431,1986,11,23,,"DNF","7","riccardo-patrese","brabham","bmw","pirelli",false,5,,,,,,,,,,"Gearbox",,false,14,"14",14,"14",,,false,,false
@@ -11056,7 +11056,7 @@
 441,1987,5,19,,"DNF","9","martin-brundle","zakspeed","zakspeed","goodyear",false,16,,,,,,,,,,"Turbo",,false,15,"15",15,"15",,,false,,false
 441,1987,5,20,,"DNF","17","derek-warwick","arrows","megatron","goodyear",false,12,,,,,,,,,,"Accident",,false,10,"10",10,"10",,,false,,false
 441,1987,5,21,,"DNF","16","ivan-capelli","march","ford","goodyear",false,9,,,,,,,,,,"Electrical",,false,22,"22",22,"22",,,false,,false
-441,1987,5,22,,"DNF","19","teo-fabi","benetton","ford","goodyear",false,6,,,,,,,,,,"Accident",,false,8,"8",8,"8",,,false,,false
+441,1987,5,22,,"DNF","19","teo-fabi","benetton","ford","goodyear",false,6,,,,,,,,,,"Collision",,false,8,"8",8,"8",,,false,,false
 441,1987,5,23,,"DNF","21","alex-caffi","osella","alfa-romeo","goodyear",false,3,,,,,,,,,,"Transmission",,false,19,"19",19,"19",,,false,,false
 441,1987,5,24,,"DNF","8","andrea-de-cesaris","brabham","bmw","goodyear",false,2,,,,,,,,,,"Gearbox",,false,17,"17",17,"17",,,false,,false
 441,1987,5,25,,"DNF","23","adrian-campos","minardi","motori-moderni","goodyear",false,1,,,,,,,,,,"Accident",,false,25,"25",25,"25",,,false,,false
@@ -11379,7 +11379,7 @@
 453,1988,1,22,,"DNF","16","ivan-capelli","march","judd","goodyear",false,6,,,,,,,,,,"Engine",,false,9,"9",9,"9",,,false,,false
 453,1988,1,23,,"DNF","23","adrian-campos","minardi","ford","goodyear",false,5,,,,,,,,,,"Chassis",,false,23,"23",23,"23",,,false,,false
 453,1988,1,24,,"DNF","15","mauricio-gugelmin","march","judd","goodyear",false,0,,,,,,,,,,"Gearbox",,false,13,"13",13,"13",,,false,,false
-453,1988,1,25,,"DNF","32","oscar-larrauri","eurobrun","ford","goodyear",false,0,,,,,,,,,,"Electrical",,false,26,"26",26,"26",,,false,,false
+453,1988,1,25,,"DNS","32","oscar-larrauri","eurobrun","ford","goodyear",false,,,,,,,,,,,"Electrical",,false,26,"26",26,"26",,,false,,false
 453,1988,1,26,,"DSQ","12","ayrton-senna","mclaren","honda","goodyear",false,31,,,,,,,,,,"Illegal car change",,true,1,"1",1,"1",,,false,,false
 453,1988,1,27,,"DNQ","4","julian-bailey","tyrrell","ford","goodyear",false,,,,,,,,,,,,,false,27,"27",,,,,false,,false
 453,1988,1,28,,"DNQ","9","piercarlo-ghinzani","zakspeed","zakspeed","goodyear",false,,,,,,,,,,,,,false,28,"28",,,,,false,,false
@@ -11442,7 +11442,7 @@
 455,1988,3,23,,"DNF","31","gabriele-tarquini","coloni","ford","goodyear",false,5,,,,,,,,,,"Suspension",,false,24,"24",24,"24",,,false,,false
 455,1988,3,24,,"DNF","1","nelson-piquet","lotus","honda","goodyear",false,1,,,,,,,,,,"Collision",,false,11,"11",11,"11",,,false,,false
 455,1988,3,25,,"DNF","36","alex-caffi","dallara","ford","goodyear",false,0,,,,,,,,,,"Spun off",,false,17,"17",17,"17",,,false,,false
-455,1988,3,26,,"DNF","14","philippe-streiff","ags","ford","goodyear",false,0,,,,,,,,,,"Throttle",,false,12,"12",12,"12",,,false,,false
+455,1988,3,26,,"DNS","14","philippe-streiff","ags","ford","goodyear",false,,,,,,,,,,,"Throttle",,false,12,"12",12,"12",,,false,,false
 455,1988,3,27,,"DNQ","2","satoru-nakajima","lotus","honda","goodyear",false,,,,,,,,,,,,,false,27,"27",,,,,false,,false
 455,1988,3,28,,"DNQ","10","bernd-schneider","zakspeed","zakspeed","goodyear",false,,,,,,,,,,,,,false,28,"28",,,,,false,,false
 455,1988,3,29,,"DNQ","23","adrian-campos","minardi","ford","goodyear",false,,,,,,,,,,,,,false,29,"29",,,,,false,,false
@@ -11913,7 +11913,7 @@
 470,1989,2,22,,"DNF","28","gerhard-berger","ferrari","ferrari","goodyear",false,3,,,,,,,,,,"Accident",,false,5,"5",5,"5",,,false,,false
 470,1989,2,23,,"DNF","16","ivan-capelli","march","judd","goodyear",false,1,,,,,,,,,,"Spun off",,false,13,"13",13,"13",,,false,,false
 470,1989,2,24,,"DNF","30","philippe-alliot","lola","lamborghini","goodyear",false,0,,,,,,,,,,"Electrical",,false,20,"20",20,"20",,,false,,false
-470,1989,2,25,,"DNF","29","yannick-dalmas","lola","lamborghini","goodyear",false,0,,,,,,,,,,"Electrical",,false,26,"26",26,"26",,,false,,false
+470,1989,2,25,,"DNS","29","yannick-dalmas","lola","lamborghini","goodyear",false,,,,,,,,,,,"Electrical",,false,26,"26",26,"26",,,false,,false
 470,1989,2,26,,"DSQ","26","olivier-grouillard","ligier","ford","goodyear",false,4,,,,,,,,,,"Illegal car repairs",,false,10,"10",10,"10",,,false,,false
 470,1989,2,27,,"DNQ","4","michele-alboreto","tyrrell","ford","goodyear",false,,,,,,,,,,,,,false,27,"27",,,,,false,,false
 470,1989,2,28,,"DNQ","25","rene-arnoux","ligier","ford","goodyear",false,,,,,,,,,,,,,false,28,"28",,,,,false,,false
@@ -13073,7 +13073,7 @@
 502,1991,2,23,,"DNF","3","satoru-nakajima","tyrrell","honda","pirelli",false,12,,,,,,,,,,"Spun off",,false,16,"16",16,"16",,,false,,false
 502,1991,2,24,,"DNF","15","mauricio-gugelmin","leyton-house","ilmor","goodyear",false,9,,,,,,,,,,"Physical",,false,8,"8",8,"8",,,false,,false
 502,1991,2,25,,"DNF","17","gabriele-tarquini","ags","ford","goodyear",false,0,,,,,,,,,,"Suspension",,false,24,"24",24,"24",,,false,,false
-502,1991,2,26,,"DNF","30","aguri-suzuki","lola","ford","goodyear",false,0,,,,,,,,,,"Fuel pump",,false,17,"17",17,"17",,,false,,false
+502,1991,2,26,,"DNS","30","aguri-suzuki","lola","ford","goodyear",false,,,,,,,,,,,"Fuel pump",,false,17,"17",17,"17",,,false,,false
 502,1991,2,27,,"DNQ","10","alex-caffi","footwork","porsche","goodyear",false,,,,,,,,,,,,,false,27,"27",,,,,false,,false
 502,1991,2,28,,"DNQ","18","stefan-johansson","ags","ford","goodyear",false,,,,,,,,,,,,,false,28,"28",,,,,false,,false
 502,1991,2,29,,"DNQ","9","michele-alboreto","footwork","porsche","goodyear",false,,,,,,,,,,,,,false,29,"29",,,,,false,,false
@@ -14773,7 +14773,7 @@
 560,1994,12,21,,"DNF","19","yannick-dalmas","larrousse","ford","goodyear",false,18,,,,,,,,,,"Spun off",,false,23,"23",23,"23",,0,false,,false
 560,1994,12,22,,"DNF","27","jean-alesi","ferrari","ferrari","goodyear",false,14,,,,,,,,,,"Gearbox",,true,1,"1",1,"1",,0,false,,false
 560,1994,12,23,,"DNF","12","johnny-herbert","lotus","mugen-honda","goodyear",false,13,,,,,,,,,,"Alternator",,false,4,"4",4,"4",,0,false,,false
-560,1994,12,24,,"DNF","6","jos-verstappen","benetton","ford","goodyear",false,0,,,,,,,,,,"Collision",,false,10,"10",10,"10",,0,false,,false
+560,1994,12,24,,"DNF","6","jos-verstappen","benetton","ford","goodyear",false,0,,,,,,,,,,"Puncture",,false,10,"10",10,"10",,0,false,,false
 560,1994,12,25,,"DNF","10","gianni-morbidelli","footwork","ford","goodyear",false,0,,,,,,,,,,"Collision",,false,17,"17",17,"17",,0,false,,false
 560,1994,12,26,,"DNF","11","alex-zanardi","lotus","mugen-honda","goodyear",false,0,,,,,,,,,,"Collision",,false,13,"13",13,"13",,0,false,,false
 560,1994,12,27,,"DNQ","34","bertrand-gachot","pacific","ilmor","goodyear",false,,,,,,,,,,,,,false,27,"27",,,,0,false,,false
@@ -14858,7 +14858,7 @@
 563,1994,15,22,,"DNF","6","johnny-herbert","benetton","ford","goodyear",false,3,,,,,,,,,,"Spun off",,false,5,"5",5,"5",,0,false,,false
 563,1994,15,23,,"DNF","3","ukyo-katayama","tyrrell","yamaha","goodyear",false,3,,,,,,,,,,"Spun off",,false,14,"14",14,"14",,0,false,,false
 563,1994,15,24,,"DNF","32","taki-inoue","simtek","ford","goodyear",false,3,,,,,,,,,,"Spun off",,false,26,"26",26,"26",,0,false,,false
-563,1994,15,25,,"DNF","19","hideki-noda","larrousse","ford","goodyear",false,0,,,,,,,,,,"Spun off",,false,23,"23",,"PL",,0,false,,false
+563,1994,15,25,,"DNF","19","hideki-noda","larrousse","ford","goodyear",false,0,,,,,,,,,,"Electrical",,false,23,"23",,"PL",,0,false,,false
 563,1994,15,26,,"DNF","29","jj-lehto","sauber","mercedes","goodyear",false,0,,,,,,,,,,"Engine",,false,15,"15",15,"15",,0,false,,false
 563,1994,15,27,,"DNQ","34","bertrand-gachot","pacific","ilmor","goodyear",false,,,,,,,,,,,,,false,27,"27",,,,0,false,,false
 563,1994,15,28,,"DNQ","33","paul-belmondo","pacific","ilmor","goodyear",false,,,,,,,,,,,,,false,28,"28",,,,0,false,,false
@@ -16348,7 +16348,7 @@
 629,1998,15,14,14,"14","17","mika-salo","arrows","arrows","bridgestone",false,65,,,,,"+2 laps",,2,,,,,false,16,"16",16,"16",2,2,false,,false
 629,1998,15,15,15,"15","22","shinji-nakano","minardi","ford","bridgestone",false,65,,,,,"+2 laps",,2,,,,,false,20,"20",20,"20",5,1,false,,false
 629,1998,15,16,16,"16","21","toranosuke-takagi","tyrrell","ford","goodyear",false,65,,,,,"+2 laps",,2,,,,,false,19,"19",19,"19",3,2,false,,false
-629,1998,15,17,,"NC","23","esteban-tuero","minardi","ford","bridgestone",false,56,,,,,"+11 laps",,11,,,,,false,21,"21",21,"21",,2,false,,false
+629,1998,15,17,,"NC","23","esteban-tuero","minardi","ford","bridgestone",false,56,,,,,"+11 laps",,11,,,"Engine",,false,21,"21",21,"21",,2,false,,false
 629,1998,15,18,,"DNF","10","ralf-schumacher","jordan","mugen-honda","goodyear",false,53,,,,,,,,,,"Brakes",,false,6,"6",6,"6",,2,false,,false
 629,1998,15,19,,"DNF","15","johnny-herbert","sauber","petronas","goodyear",false,37,,,,,,,,,,"Engine",,false,13,"13",13,"13",,1,false,,false
 629,1998,15,20,,"DNF","20","ricardo-rosset","tyrrell","ford","goodyear",false,36,,,,,,,,,,"Engine",,false,22,"22",22,"22",,1,false,,false
@@ -17093,7 +17093,7 @@
 663,2000,17,11,11,"11","14","jean-alesi","prost","peugeot","bridgestone",false,55,,,,,"+1 lap",,1,,,,,false,18,"18",18,"18",7,2,false,,false
 663,2000,17,12,12,"12","6","jarno-trulli","jordan","mugen-honda","bridgestone",false,55,,,,,"+1 lap",,1,,,,,false,9,"9",9,"9",-3,3,false,,false
 663,2000,17,13,13,"13","21","gaston-mazzacane","minardi","fondmetal","bridgestone",false,50,,,,,,,,,,"Engine",,false,22,"22",22,"22",9,2,false,,false
-663,2000,17,14,,"DNF","8","johnny-herbert","jaguar","cosworth","bridgestone",false,48,,,,,,,,,,"Accident",,false,12,"12",12,"12",,1,false,,false
+663,2000,17,14,,"DNF","8","johnny-herbert","jaguar","cosworth","bridgestone",false,48,,,,,,,,,,"Suspension",,false,12,"12",12,"12",,1,false,,false
 663,2000,17,15,,"DNF","23","ricardo-zonta","bar","honda","bridgestone",false,46,,,,,,,,,,"Engine",,false,11,"11",11,"11",,2,false,,false
 663,2000,17,16,,"DNF","9","ralf-schumacher","williams","bmw","bridgestone",false,43,,,,,,,,,,"Hydraulics",,false,8,"8",8,"8",,1,false,,false
 663,2000,17,17,,"DNF","20","marc-gene","minardi","fondmetal","bridgestone",false,36,,,,,,,,,,"Wheel",,false,21,"21",21,"21",,1,false,,false
@@ -18731,7 +18731,7 @@
 742,2005,11,13,13,"13","14","david-coulthard","red-bull","cosworth","michelin",false,59,,,,,"+1 lap",,1,,,,,false,13,"13",13,"13",0,2,false,,false
 742,2005,11,14,14,"14","11","jacques-villeneuve","sauber","petronas","michelin",false,59,,,,,"+1 lap",,1,,,,,false,11,"11",10,"10",-4,2,false,,false
 742,2005,11,15,15,"15","15","christian-klien","red-bull","cosworth","michelin",false,59,,,,,"+1 lap",,1,,,,,false,15,"15",15,"15",0,2,false,,false
-742,2005,11,16,16,"16","4","takuma-sato","bar","honda","michelin",false,58,,,,,"+2 laps",,2,,,,,false,8,"8",7,"7",-9,1,false,,false
+742,2005,11,16,16,"16","4","takuma-sato","bar","honda","michelin",false,58,,,,,"+2 laps",,2,,,,,false,8,"8",,"PL",-9,1,false,,false
 742,2005,11,17,17,"17","18","tiago-monteiro","jordan","toyota","bridgestone",false,58,,,,,"+2 laps",,2,,,,,false,20,"20",20,"20",3,2,false,,false
 742,2005,11,18,18,"18","21","christijan-albers","minardi","cosworth","bridgestone",false,57,,,,,"+3 laps",,3,,,,,false,18,"18",18,"18",0,2,false,,false
 742,2005,11,19,19,"19","20","patrick-friesacher","minardi","cosworth","bridgestone",false,56,,,,,"+4 laps",,4,,,,,false,19,"19",19,"19",0,2,false,,false
@@ -19313,7 +19313,7 @@
 769,2007,1,19,,"DNF","14","david-coulthard","red-bull","renault","bridgestone",false,48,,,,,,,,,,"Collision",,false,19,"19",18,"18",,2,false,,false
 769,2007,1,20,,"DNF","10","robert-kubica","bmw-sauber","bmw","bridgestone",false,36,,,,,,,,,,"Gearbox",,false,5,"5",5,"5",,1,false,,false
 769,2007,1,21,,"DNF","19","scott-speed","toro-rosso","ferrari","bridgestone",false,28,,,,,,,,,,"Puncture",,false,18,"18",17,"17",,1,false,,false
-769,2007,1,22,,"DNF","21","christijan-albers","spyker","ferrari","bridgestone",false,10,,,,,,,,,,"Accident",,false,22,"22",21,"21",,0,false,,false
+769,2007,1,22,,"DNF","21","christijan-albers","spyker","ferrari","bridgestone",false,10,,,,,,,,,,"Accident",,false,22,"22",,"PL",,0,false,,false
 770,2007,2,1,1,"1","1","fernando-alonso","mclaren","mercedes","bridgestone",false,56,"1:32:14.930",5534930,,,,,,,,,10,false,2,"2",2,"2",1,2,false,,false
 770,2007,2,2,2,"2","2","lewis-hamilton","mclaren","mercedes","bridgestone",false,56,"1:32:32.487",5552487,,,"+17.557",17557,,"+17.557",17557,,8,false,4,"4",4,"4",2,2,true,,false
 770,2007,2,3,3,"3","6","kimi-raikkonen","ferrari","ferrari","bridgestone",false,56,"1:32:33.269",5553269,,,"+18.339",18339,,"+0.782",782,,6,false,3,"3",3,"3",0,2,false,,false
@@ -19324,7 +19324,7 @@
 770,2007,2,8,8,"8","4","heikki-kovalainen","renault","renault","bridgestone",false,56,"1:33:26.945",5606945,,,"+1:12.015",72015,,"+1.883",1883,,1,false,11,"11",11,"11",3,2,false,,false
 770,2007,2,9,9,"9","17","alexander-wurz","williams","toyota","bridgestone",false,56,"1:33:44.854",5624854,,,"+1:29.924",89924,,"+17.909",17909,,,false,20,"20",19,"19",10,2,false,,false
 770,2007,2,10,10,"10","15","mark-webber","red-bull","renault","bridgestone",false,56,"1:33:48.486",5628486,,,"+1:33.556",93556,,"+3.632",3632,,,false,10,"10",10,"10",0,2,false,,false
-770,2007,2,11,11,"11","8","rubens-barrichello","honda","honda","bridgestone",false,55,,,,,"+1 lap",,1,,,,,false,19,"19",22,"22",11,2,false,,false
+770,2007,2,11,11,"11","8","rubens-barrichello","honda","honda","bridgestone",false,55,,,,,"+1 lap",,1,,,,,false,19,"19",,"PL",11,2,false,,false
 770,2007,2,12,12,"12","7","jenson-button","honda","honda","bridgestone",false,55,,,,,"+1 lap",,1,,,,,false,15,"15",15,"15",3,2,false,,false
 770,2007,2,13,13,"13","22","takuma-sato","super-aguri","honda","bridgestone",false,55,,,,,"+1 lap",,1,,,,,false,14,"14",14,"14",1,2,false,,false
 770,2007,2,14,14,"14","19","scott-speed","toro-rosso","ferrari","bridgestone",false,55,,,,,"+1 lap",,1,,,,,false,17,"17",17,"17",3,2,false,,false
@@ -19462,7 +19462,7 @@
 776,2007,8,14,14,"14","17","alexander-wurz","williams","toyota","bridgestone",false,69,,,,,"+1 lap",,1,,,,,false,18,"18",18,"18",4,2,false,,false
 776,2007,8,15,15,"15","4","heikki-kovalainen","renault","renault","bridgestone",false,69,,,,,"+1 lap",,1,,,,,false,6,"6",6,"6",-9,3,false,,false
 776,2007,8,16,16,"16","22","takuma-sato","super-aguri","honda","bridgestone",false,68,,,,,"+2 laps",,2,,,,,false,19,"19",22,"22",6,2,false,,false
-776,2007,8,17,17,"17","20","adrian-sutil","spyker","ferrari","bridgestone",false,68,,,,,"+2 laps",,2,,,,,false,22,"22",21,"21",4,3,false,,false
+776,2007,8,17,17,"17","20","adrian-sutil","spyker","ferrari","bridgestone",false,68,,,,,"+2 laps",,2,,,,,false,22,"22",,"PL",4,3,false,,false
 776,2007,8,18,,"DNF","19","scott-speed","toro-rosso","ferrari","bridgestone",false,55,,,,,,,,,,"Gearbox",,false,15,"15",15,"15",,2,false,,false
 776,2007,8,19,,"DNF","21","christijan-albers","spyker","ferrari","bridgestone",false,28,,,,,,,,,,"Fuel rig",,false,21,"21",20,"20",,1,false,,false
 776,2007,8,20,,"DNF","23","anthony-davidson","super-aguri","honda","bridgestone",false,1,,,,,,,,,,"Collision",,false,20,"20",19,"19",,0,false,,false
@@ -19506,7 +19506,7 @@
 778,2007,10,14,,"DNF","6","kimi-raikkonen","ferrari","ferrari","bridgestone",false,34,,,,,,,,,,"Hydraulics",,true,1,"1",1,"1",,2,false,,false
 778,2007,10,15,,"DNF","22","takuma-sato","super-aguri","honda","bridgestone",false,19,,,,,,,,,,"Hydraulics",,false,16,"16",16,"16",,3,false,,false
 778,2007,10,16,,"DNF","11","ralf-schumacher","toyota","toyota","bridgestone",false,18,,,,,,,,,,"Collision",,false,9,"9",9,"9",,3,false,,false
-778,2007,10,17,,"DNF","21","markus-winkelhock","spyker","ferrari","bridgestone",false,13,,,,,,,,,,"Hydraulics",,false,22,"22",22,"22",,2,false,,false
+778,2007,10,17,,"DNF","21","markus-winkelhock","spyker","ferrari","bridgestone",false,13,,,,,,,,,,"Hydraulics",,false,22,"22",,"PL",,2,false,,false
 778,2007,10,18,,"DNF","7","jenson-button","honda","honda","bridgestone",false,2,,,,,,,,,,"Spun off",,false,17,"17",17,"17",,1,false,,false
 778,2007,10,19,,"DNF","20","adrian-sutil","spyker","ferrari","bridgestone",false,2,,,,,,,,,,"Spun off",,false,21,"21",21,"21",,1,false,,false
 778,2007,10,20,,"DNF","16","nico-rosberg","williams","toyota","bridgestone",false,2,,,,,,,,,,"Spun off",,false,11,"11",11,"11",,1,false,,false
@@ -19593,13 +19593,13 @@
 782,2007,14,13,13,"13","8","rubens-barrichello","honda","honda","bridgestone",false,43,,,,,"+1 lap",,1,,,,,false,18,"18",17,"17",4,1,false,,false
 782,2007,14,14,14,"14","20","adrian-sutil","spyker","ferrari","bridgestone",false,43,,,,,"+1 lap",,1,,,,,false,20,"20",19,"19",5,2,false,,false
 782,2007,14,15,15,"15","22","takuma-sato","super-aguri","honda","bridgestone",false,43,,,,,"+1 lap",,1,,,,,false,19,"19",18,"18",3,2,false,,false
-782,2007,14,16,16,"16","23","anthony-davidson","super-aguri","honda","bridgestone",false,43,,,,,"+1 lap",,1,,,,,false,21,"21",20,"20",4,1,false,,false
+782,2007,14,16,16,"16","23","anthony-davidson","super-aguri","honda","bridgestone",false,43,,,,,"+1 lap",,1,,,,,false,21,"21",,"PL",4,1,false,,false
 782,2007,14,17,17,"17","21","sakon-yamamoto","spyker","ferrari","bridgestone",false,43,,,,,"+1 lap",,1,,,,,false,22,"22",21,"21",4,2,false,,false
 782,2007,14,18,,"DNF","7","jenson-button","honda","honda","bridgestone",false,36,,,,,,,,,,"Hydraulics",,false,14,"14",12,"12",,1,false,,false
 782,2007,14,19,,"DNF","17","alexander-wurz","williams","toyota","bridgestone",false,34,,,,,,,,,,"Fuel pressure",,false,16,"16",15,"15",,2,false,,false
 782,2007,14,20,,"DNF","14","david-coulthard","red-bull","renault","bridgestone",false,29,,,,,,,,,,"Hydraulics",,false,13,"13",11,"11",,1,false,,false
 782,2007,14,21,,"DNF","19","sebastian-vettel","toro-rosso","ferrari","bridgestone",false,8,,,,,,,,,,"Steering",,false,17,"17",16,"16",,1,false,,false
-782,2007,14,22,,"DNF","3","giancarlo-fisichella","renault","renault","bridgestone",false,1,,,,,,,,,,"Suspension",,false,11,"11",22,"22",,0,false,,false
+782,2007,14,22,,"DNF","3","giancarlo-fisichella","renault","renault","bridgestone",false,1,,,,,,,,,,"Suspension",,false,11,"11",,"PL",,0,false,,false
 783,2007,15,1,1,"1","2","lewis-hamilton","mclaren","mercedes","bridgestone",false,67,"2:00:34.579",7234579,,,,,,,,,10,true,1,"1",1,"1",0,1,true,,false
 783,2007,15,2,2,"2","4","heikki-kovalainen","renault","renault","bridgestone",false,67,"2:00:42.956",7242956,,,"+8.377",8377,,"+8.377",8377,,8,false,12,"12",11,"11",9,1,false,,false
 783,2007,15,3,3,"3","6","kimi-raikkonen","ferrari","ferrari","bridgestone",false,67,"2:00:44.057",7244057,,,"+9.478",9478,,"+1.101",1101,,6,false,3,"3",3,"3",0,3,false,,false
@@ -19658,7 +19658,7 @@
 785,2007,17,12,12,"12","22","takuma-sato","super-aguri","honda","bridgestone",false,69,,,,,"+2 laps",,2,,,,,false,18,"18",18,"18",6,2,false,,false
 785,2007,17,13,13,"13","18","vitantonio-liuzzi","toro-rosso","ferrari","bridgestone",false,69,,,,,"+2 laps",,2,,,,,false,14,"14",14,"14",1,3,false,,false
 785,2007,17,14,14,"14","23","anthony-davidson","super-aguri","honda","bridgestone",false,68,,,,,"+3 laps",,3,,,,,false,20,"20",20,"20",6,3,false,,false
-785,2007,17,15,,"DNF","20","adrian-sutil","spyker","ferrari","bridgestone",false,43,,,,,,,,,,"Brakes",,false,21,"21",21,"21",,5,false,,false
+785,2007,17,15,,"DNF","20","adrian-sutil","spyker","ferrari","bridgestone",false,43,,,,,,,,,,"Brakes",,false,21,"21",,"PL",,5,false,,false
 785,2007,17,16,,"DNF","8","rubens-barrichello","honda","honda","bridgestone",false,40,,,,,,,,,,"Engine",,false,11,"11",11,"11",,2,false,,false
 785,2007,17,17,,"DNF","4","heikki-kovalainen","renault","renault","bridgestone",false,35,,,,,,,,,,"Accident",,false,17,"17",17,"17",,1,false,,false
 785,2007,17,18,,"DNF","19","sebastian-vettel","toro-rosso","ferrari","bridgestone",false,34,,,,,,,,,,"Hydraulics",,false,13,"13",13,"13",,1,false,,false
@@ -19781,7 +19781,7 @@
 791,2008,6,5,5,"5","15","sebastian-vettel","toro-rosso","ferrari","bridgestone",false,76,"2:01:07.399",7267399,,,"+24.657",24657,,"+5.362",5362,,4,false,18,"18",19,"19",14,1,false,,false
 791,2008,6,6,6,"6","17","rubens-barrichello","honda","honda","bridgestone",false,76,"2:01:11.150",7271150,,,"+28.408",28408,,"+3.751",3751,,3,false,15,"15",14,"14",8,1,false,,false
 791,2008,6,7,7,"7","8","kazuki-nakajima","williams","toyota","bridgestone",false,76,"2:01:12.922",7272922,,,"+30.180",30180,,"+1.772",1772,,2,false,14,"14",13,"13",6,1,false,,false
-791,2008,6,8,8,"8","23","heikki-kovalainen","mclaren","mercedes","bridgestone",false,76,"2:01:15.933",7275933,,,"+33.191",33191,,"+3.011",3011,,1,false,4,"4",4,"4",-4,2,false,,false
+791,2008,6,8,8,"8","23","heikki-kovalainen","mclaren","mercedes","bridgestone",false,76,"2:01:15.933",7275933,,,"+33.191",33191,,"+3.011",3011,,1,false,4,"4",,"PL",-4,2,false,,false
 791,2008,6,9,9,"9","1","kimi-raikkonen","ferrari","ferrari","bridgestone",false,76,"2:01:16.534",7276534,,,"+33.792",33792,,"+0.601",601,,,false,2,"2",2,"2",-7,4,true,,false
 791,2008,6,10,10,"10","5","fernando-alonso","renault","renault","bridgestone",false,75,,,,,"+1 lap",,1,,,,,false,7,"7",7,"7",-3,3,false,,false
 791,2008,6,11,11,"11","16","jenson-button","honda","honda","bridgestone",false,75,,,,,"+1 lap",,1,,,,,false,12,"12",11,"11",0,3,false,,false
@@ -21328,7 +21328,7 @@
 860,2012,2,18,18,"18","20","heikki-kovalainen","caterham","renault","pirelli",false,55,,,,,"+1 lap",,1,,,,,false,19,"19",24,"24",6,4,false,,false
 860,2012,2,19,19,"19","18","pastor-maldonado","williams","renault","pirelli",false,54,,,,,,,,,,"Engine",,false,11,"11",11,"11",-8,4,false,,false
 860,2012,2,20,20,"20","25","charles-pic","marussia","cosworth","pirelli",false,54,,,,,"+2 laps",,2,,,,,false,22,"22",21,"21",1,3,false,,false
-860,2012,2,21,21,"21","22","pedro-de-la-rosa","hrt","cosworth","pirelli",false,54,,,,,"+2 laps",,2,,,,,false,23,"23",22,"22",1,3,false,,false
+860,2012,2,21,21,"21","22","pedro-de-la-rosa","hrt","cosworth","pirelli",false,54,,,,,"+2 laps",,2,,,,,false,23,"23",,"PL",1,3,false,,false
 860,2012,2,22,22,"22","23","narain-karthikeyan","hrt","cosworth","pirelli",false,54,,,"20.000",20000,"+2 laps",,2,,,,,false,24,"24",23,"23",1,2,false,,false
 860,2012,2,23,,"DNF","14","kamui-kobayashi","sauber","ferrari","pirelli",false,46,,,,,,,,,,"Brakes",,false,17,"17",17,"17",,3,false,,false
 860,2012,2,24,,"DNF","10","romain-grosjean","lotus-f1","renault","pirelli",false,3,,,,,,,,,,"Spun off",,false,7,"7",6,"6",,0,false,,false
@@ -21547,7 +21547,7 @@
 869,2012,11,21,21,"21","24","timo-glock","marussia","cosworth","pirelli",false,66,,,,,"+3 laps",,3,,,,,false,22,"22",22,"22",1,2,false,,false
 869,2012,11,22,22,"22","22","pedro-de-la-rosa","hrt","cosworth","pirelli",false,66,,,,,"+3 laps",,3,,,,,false,23,"23",23,"23",1,2,false,,false
 869,2012,11,23,,"DNF","23","narain-karthikeyan","hrt","cosworth","pirelli",false,60,,,,,,,,,,"Steering",,false,24,"24",24,"24",,2,false,,false
-869,2012,11,24,,"DNF","7","michael-schumacher","mercedes","mercedes","pirelli",false,58,,,,,,,,,,"Technical defect",,false,17,"17",17,"17",,3,false,,false
+869,2012,11,24,,"DNF","7","michael-schumacher","mercedes","mercedes","pirelli",false,58,,,,,,,,,,"Technical defect",,false,17,"17",,"PL",,3,false,,false
 870,2012,12,1,1,"1","3","jenson-button","mclaren","mercedes","pirelli",false,44,"1:29:08.530",5348530,,,,,,,,,25,true,1,"1",1,"1",0,1,false,,false
 870,2012,12,2,2,"2","1","sebastian-vettel","red-bull","renault","pirelli",false,44,"1:29:22.154",5362154,,,"+13.624",13624,,"+13.624",13624,,18,false,11,"11",10,"10",8,1,false,,false
 870,2012,12,3,3,"3","9","kimi-raikkonen","lotus-f1","renault","pirelli",false,44,"1:29:33.864",5373864,,,"+25.334",25334,,"+11.710",11710,,15,false,4,"4",3,"3",0,2,false,,false
@@ -22196,14 +22196,14 @@
 898,2014,1,12,12,"12","21","esteban-gutierrez","sauber","ferrari","pirelli",false,56,,,,,"+1 lap",,1,,,,,false,19,"19",20,"20",8,2,false,,false
 898,2014,1,13,13,"13","4","max-chilton","marussia","ferrari","pirelli",false,55,,,,,"+2 laps",,2,,,,,false,17,"17",,"PL",4,2,false,,false
 898,2014,1,14,,"NC","17","jules-bianchi","marussia","ferrari","pirelli",false,49,,,,,"+8 laps",,8,,,,,false,18,"18",,"PL",,2,false,,false
-898,2014,1,15,,"DNF","8","romain-grosjean","lotus-f1","renault","pirelli",false,43,,,,,,,,,,"Power unit",,false,21,"21",,"PL",,2,false,,false
-898,2014,1,16,,"DNF","13","pastor-maldonado","lotus-f1","renault","pirelli",false,29,,,,,,,,,,"Power unit",,false,,"NC",21,"21",,1,false,,false
+898,2014,1,15,,"DNF","8","romain-grosjean","lotus-f1","renault","pirelli",false,43,,,,,,,,,,"Electrical",,false,21,"21",,"PL",,2,false,,false
+898,2014,1,16,,"DNF","13","pastor-maldonado","lotus-f1","renault","pirelli",false,29,,,,,,,,,,"Electrical",,false,,"NC",21,"21",,1,false,,false
 898,2014,1,17,,"DNF","9","marcus-ericsson","caterham","renault","pirelli",false,27,,,,,,,,,,"Oil pressure",,false,20,"20",19,"19",,1,false,,false
-898,2014,1,18,,"DNF","1","sebastian-vettel","red-bull","renault","pirelli",false,3,,,,,,,,,,"Power unit",,false,13,"13",12,"12",,0,false,,false
-898,2014,1,19,,"DNF","44","lewis-hamilton","mercedes","mercedes","pirelli",false,2,,,,,,,,,,"Power unit",,true,1,"1",1,"1",,0,false,,false
+898,2014,1,18,,"DNF","1","sebastian-vettel","red-bull","renault","pirelli",false,3,,,,,,,,,,"Engine",,false,13,"13",12,"12",,0,false,,false
+898,2014,1,19,,"DNF","44","lewis-hamilton","mercedes","mercedes","pirelli",false,2,,,,,,,,,,"Engine",,true,1,"1",1,"1",,0,false,,false
 898,2014,1,20,,"DNF","19","felipe-massa","williams","mercedes","pirelli",false,0,,,,,,,,,,"Collision",,false,9,"9",9,"9",,0,false,,false
 898,2014,1,21,,"DNF","10","kamui-kobayashi","caterham","renault","pirelli",false,0,,,,,,,,,,"Collision",,false,15,"15",14,"14",,0,false,,false
-898,2014,1,22,,"DSQ","3","daniel-ricciardo","red-bull","renault","pirelli",false,57,"1:33:23.235",5603235,,,"+24.525",24525,,,,"Fuel",,false,2,"2",2,"2",,2,false,,false
+898,2014,1,22,,"DSQ","3","daniel-ricciardo","red-bull","renault","pirelli",false,57,"1:33:23.235",5603235,,,"+24.525",24525,,,,"Illegal fuel meter",,false,2,"2",2,"2",,2,false,,false
 899,2014,2,1,1,"1","44","lewis-hamilton","mercedes","mercedes","pirelli",false,56,"1:40:25.974",6025974,,,,,,,,,25,true,1,"1",1,"1",0,3,true,,true
 899,2014,2,2,2,"2","6","nico-rosberg","mercedes","mercedes","pirelli",false,56,"1:40:43.287",6043287,,,"+17.313",17313,,"+17.313",17313,,18,false,3,"3",3,"3",1,3,false,,false
 899,2014,2,3,3,"3","1","sebastian-vettel","red-bull","renault","pirelli",false,56,"1:40:50.508",6050508,,,"+24.534",24534,,"+7.221",7221,,15,false,2,"2",2,"2",-1,3,false,,false
@@ -22247,7 +22247,7 @@
 900,2014,3,19,,"DNF","21","esteban-gutierrez","sauber","ferrari","pirelli",false,39,,,,,,,,,,"Collision",,false,15,"15",15,"15",,2,false,,false
 900,2014,3,20,,"DNF","9","marcus-ericsson","caterham","renault","pirelli",false,33,,,,,,,,,,"Oil leak",,false,21,"21",20,"20",,2,false,,false
 900,2014,3,21,,"DNF","25","jean-eric-vergne","toro-rosso","renault","pirelli",false,18,,,,,,,,,,"Collision damage",,false,14,"14",14,"14",,2,false,,false
-900,2014,3,22,,"DNF","99","adrian-sutil","sauber","ferrari","pirelli",false,17,,,,,,,,,,"Collision",,false,18,"18",22,"22",,2,false,,false
+900,2014,3,22,,"DNF","99","adrian-sutil","sauber","ferrari","pirelli",false,17,,,,,,,,,,"Collision damage",,false,18,"18",22,"22",,2,false,,false
 901,2014,4,1,1,"1","44","lewis-hamilton","mercedes","mercedes","pirelli",false,54,"1:33:28.338",5608338,,,,,,,,,25,true,1,"1",1,"1",0,2,false,,false
 901,2014,4,2,2,"2","6","nico-rosberg","mercedes","mercedes","pirelli",false,54,"1:33:46.400",5626400,,,"+18.062",18062,,"+18.062",18062,,18,false,4,"4",4,"4",2,2,true,,false
 901,2014,4,3,3,"3","14","fernando-alonso","ferrari","ferrari","pirelli",false,54,"1:33:51.942",5631942,,,"+23.604",23604,,"+5.542",5542,,15,false,5,"5",5,"5",2,2,false,,false
@@ -22311,7 +22311,7 @@
 903,2014,6,17,,"DNF","25","jean-eric-vergne","toro-rosso","renault","pirelli",false,50,,,,,,,,,,"Exhaust",,false,7,"7",7,"7",,2,false,,false
 903,2014,6,18,,"DNF","99","adrian-sutil","sauber","ferrari","pirelli",false,23,,,,,,,,,,"Accident",,false,18,"18",18,"18",,1,false,,false
 903,2014,6,19,,"DNF","26","daniil-kvyat","toro-rosso","renault","pirelli",false,10,,,,,,,,,,"Exhaust",,false,9,"9",9,"9",,0,false,,false
-903,2014,6,20,,"DNF","1","sebastian-vettel","red-bull","renault","pirelli",false,5,,,,,,,,,,"Turbo",,false,4,"4",4,"4",,1,false,,false
+903,2014,6,20,,"DNF","1","sebastian-vettel","red-bull","renault","pirelli",false,5,,,,,,,,,,"Turbocharger",,false,4,"4",4,"4",,1,false,,false
 903,2014,6,21,,"DNF","11","sergio-perez","force-india","mercedes","pirelli",false,0,,,,,,,,,,"Collision",,false,10,"10",10,"10",,0,false,,false
 903,2014,6,22,,"DNS","13","pastor-maldonado","lotus-f1","renault","pirelli",false,,,,,,,,,,,"Fuel pump",,false,15,"15",15,"15",,0,false,,false
 904,2014,7,1,1,"1","3","daniel-ricciardo","red-bull","renault","pirelli",false,70,"1:39:12.830",5952830,,,,,,,,,25,false,6,"6",6,"6",5,2,false,,false
@@ -22327,15 +22327,15 @@
 904,2014,7,11,11,"11","11","sergio-perez","force-india","mercedes","pirelli",false,69,,,,,,,,,,"Collision",,false,13,"13",13,"13",2,1,false,,false
 904,2014,7,12,12,"12","19","felipe-massa","williams","mercedes","pirelli",false,69,,,,,,,,,,"Collision",,false,5,"5",5,"5",-7,2,true,,false
 904,2014,7,13,13,"13","99","adrian-sutil","sauber","ferrari","pirelli",false,69,,,,,"+1 lap",,1,,,,,false,16,"16",16,"16",3,2,false,,false
-904,2014,7,14,14,"14","21","esteban-gutierrez","sauber","ferrari","pirelli",false,64,,,,,,,,,,"Energy storage system failure",,false,,"NC",,"PL",8,3,false,,false
+904,2014,7,14,14,"14","21","esteban-gutierrez","sauber","ferrari","pirelli",false,64,,,,,,,,,,"Electrical",,false,,"NC",,"PL",8,3,false,,false
 904,2014,7,15,,"DNF","8","romain-grosjean","lotus-f1","renault","pirelli",false,59,,,,,,,,,,"Rear wing",,false,14,"14",14,"14",,2,false,,false
-904,2014,7,16,,"DNF","26","daniil-kvyat","toro-rosso","renault","pirelli",false,47,,,,,,,,,,"Drivetrain",,false,15,"15",15,"15",,2,false,,false
+904,2014,7,16,,"DNF","26","daniil-kvyat","toro-rosso","renault","pirelli",false,47,,,,,,,,,,"Engine",,false,15,"15",15,"15",,2,false,,false
 904,2014,7,17,,"DNF","44","lewis-hamilton","mercedes","mercedes","pirelli",false,46,,,,,,,,,,"Brakes",,false,2,"2",2,"2",,2,false,,false
 904,2014,7,18,,"DNF","10","kamui-kobayashi","caterham","renault","pirelli",false,23,,,,,,,,,,"Suspension",,false,20,"20",21,"21",,0,false,,false
-904,2014,7,19,,"DNF","13","pastor-maldonado","lotus-f1","renault","pirelli",false,21,,,,,,,,,,"Power unit",,false,17,"17",17,"17",,0,false,,false
-904,2014,7,20,,"DNF","9","marcus-ericsson","caterham","renault","pirelli",false,7,,,,,,,,,,"Turbo",,false,21,"21",20,"20",,0,false,,false
-904,2014,7,21,,"DNF","4","max-chilton","marussia","ferrari","pirelli",false,0,,,,,,,,,,"Accident",,false,18,"18",18,"18",,0,false,,false
-904,2014,7,22,,"DNF","17","jules-bianchi","marussia","ferrari","pirelli",false,0,,,,,,,,,,"Accident",,false,19,"19",19,"19",,0,false,,false
+904,2014,7,19,,"DNF","13","pastor-maldonado","lotus-f1","renault","pirelli",false,21,,,,,,,,,,"Engine",,false,17,"17",17,"17",,0,false,,false
+904,2014,7,20,,"DNF","9","marcus-ericsson","caterham","renault","pirelli",false,7,,,,,,,,,,"Turbocharger",,false,21,"21",20,"20",,0,false,,false
+904,2014,7,21,,"DNF","4","max-chilton","marussia","ferrari","pirelli",false,0,,,,,,,,,,"Collision",,false,18,"18",18,"18",,0,false,,false
+904,2014,7,22,,"DNF","17","jules-bianchi","marussia","ferrari","pirelli",false,0,,,,,,,,,,"Collision",,false,19,"19",19,"19",,0,false,,false
 905,2014,8,1,1,"1","6","nico-rosberg","mercedes","mercedes","pirelli",false,71,"1:27:54.976",5274976,,,,,,,,,25,false,3,"3",3,"3",2,2,false,,false
 905,2014,8,2,2,"2","44","lewis-hamilton","mercedes","mercedes","pirelli",false,71,"1:27:56.908",5276908,,,"+1.932",1932,,"+1.932",1932,,18,false,9,"9",9,"9",7,2,false,,false
 905,2014,8,3,3,"3","77","valtteri-bottas","williams","mercedes","pirelli",false,71,"1:28:03.148",5283148,,,"+8.172",8172,,"+6.240",6240,,15,false,2,"2",2,"2",-1,2,false,,false
@@ -22415,7 +22415,7 @@
 908,2014,11,11,11,"11","99","adrian-sutil","sauber","ferrari","pirelli",false,70,"1:54:13.227",6853227,,,"+1:08.169",68169,,"+0.889",889,,,false,12,"12",11,"11",0,2,false,,false
 908,2014,11,12,12,"12","20","kevin-magnussen","mclaren","mercedes","pirelli",false,70,"1:54:23.523",6863523,,,"+1:18.465",78465,,"+10.296",10296,,,false,10,"10",,"PL",9,2,false,,false
 908,2014,11,13,13,"13","13","pastor-maldonado","lotus-f1","renault","pirelli",false,70,"1:54:29.082",6869082,,,"+1:24.024",84024,,"+5.559",5559,,,false,,"NC",20,"20",7,3,false,,false
-908,2014,11,14,14,"14","26","daniil-kvyat","toro-rosso","renault","pirelli",false,69,,,,,"+1 lap",,1,,,,,false,11,"11",10,"10",-4,2,false,,false
+908,2014,11,14,14,"14","26","daniil-kvyat","toro-rosso","renault","pirelli",false,69,,,,,"+1 lap",,1,,,,,false,11,"11",,"PL",-4,2,false,,false
 908,2014,11,15,15,"15","17","jules-bianchi","marussia","ferrari","pirelli",false,69,,,,,"+1 lap",,1,,,,,false,16,"16",15,"15",0,3,false,,false
 908,2014,11,16,16,"16","4","max-chilton","marussia","ferrari","pirelli",false,69,,,,,"+1 lap",,1,,,,,false,19,"19",18,"18",2,2,false,,false
 908,2014,11,17,,"DNF","21","esteban-gutierrez","sauber","ferrari","pirelli",false,32,,,,,,,,,,"Electrical",,false,14,"14",13,"13",,1,false,,false
@@ -23530,7 +23530,7 @@
 961,2017,5,17,,"DNF","77","valtteri-bottas","mercedes","mercedes","pirelli",false,38,,,,,,,,,,"Engine",,false,3,"3",3,"3",,1,false,false,false
 961,2017,5,18,,"DNF","2","stoffel-vandoorne","mclaren","honda","pirelli",false,32,,,,,,,,,,"Accident",,false,19,"19",20,"20",,1,false,false,false
 961,2017,5,19,,"DNF","33","max-verstappen","red-bull","tag-heuer","pirelli",false,1,,,,,,,,,,"Collision damage",,false,5,"5",5,"5",,0,false,false,false
-961,2017,5,20,,"DNF","7","kimi-raikkonen","ferrari","ferrari","pirelli",false,0,,,,,,,,,,"Collision",,false,4,"4",4,"4",,0,false,false,false
+961,2017,5,20,,"DNF","7","kimi-raikkonen","ferrari","ferrari","pirelli",false,0,,,,,,,,,,"Collision damage",,false,4,"4",4,"4",,0,false,false,false
 962,2017,6,1,1,"1","5","sebastian-vettel","ferrari","ferrari","pirelli",false,78,"1:44:44.340",6284340,,,,,,,,,25,false,2,"2",2,"2",1,1,false,true,false
 962,2017,6,2,2,"2","7","kimi-raikkonen","ferrari","ferrari","pirelli",false,78,"1:44:47.485",6287485,,,"+3.145",3145,,"+3.145",3145,,18,true,1,"1",1,"1",-1,1,false,false,false
 962,2017,6,3,3,"3","3","daniel-ricciardo","red-bull","tag-heuer","pirelli",false,78,"1:44:48.085",6288085,,,"+3.745",3745,,"+0.600",600,,15,false,5,"5",5,"5",2,1,false,false,false
@@ -23588,7 +23588,7 @@
 964,2017,8,15,,"DNF","11","sergio-perez","force-india","mercedes","pirelli",false,39,,,,,,,,,,"Collision damage",,false,6,"6",6,"6",,4,false,false,false
 964,2017,8,16,,"DNF","19","felipe-massa","williams","mercedes","pirelli",false,25,,,,,,,,,,"Suspension",,false,9,"9",9,"9",,3,false,false,false
 964,2017,8,17,,"DNF","27","nico-hulkenberg","renault","renault","pirelli",false,24,,,,,,,,,,"Accident",,false,14,"14",13,"13",,3,false,false,false
-964,2017,8,18,,"DNF","33","max-verstappen","red-bull","tag-heuer","pirelli",false,12,,,,,,,,,,"Oil pressure",,false,5,"5",5,"5",,0,false,false,false
+964,2017,8,18,,"DNF","33","max-verstappen","red-bull","tag-heuer","pirelli",false,12,,,,,,,,,,"Engine",,false,5,"5",5,"5",,0,false,false,false
 964,2017,8,19,,"DNF","26","daniil-kvyat","toro-rosso","toro-rosso","pirelli",false,9,,,,,,,,,,"Electrical",,false,11,"11",11,"11",,0,false,false,false
 964,2017,8,20,,"DNF","30","jolyon-palmer","renault","renault","pirelli",false,7,,,,,,,,,,"Engine",,false,,"NC",20,"20",,0,false,false,false
 965,2017,9,1,1,"1","77","valtteri-bottas","mercedes","mercedes","pirelli",false,71,"1:21:48.523",4908523,,,,,,,,,25,true,1,"1",1,"1",0,1,false,true,false
@@ -23829,7 +23829,7 @@
 976,2017,20,16,16,"16","10","pierre-gasly","toro-rosso","toro-rosso","pirelli",false,54,,,,,"+1 lap",,1,,,,,false,17,"17",17,"17",1,1,false,false,false
 976,2017,20,17,17,"17","9","marcus-ericsson","sauber","ferrari","pirelli",false,54,,,,,"+1 lap",,1,,,,,false,19,"19",19,"19",2,1,false,false,false
 976,2017,20,18,18,"18","18","lance-stroll","williams","mercedes","pirelli",false,54,,,,,"+1 lap",,1,,,,,false,15,"15",15,"15",-3,3,false,false,false
-976,2017,20,19,,"DNF","55","carlos-sainz-jr","renault","renault","pirelli",false,31,,,,,,,,,,"Wheel",,false,12,"12",12,"12",,1,false,false,false
+976,2017,20,19,,"DNF","55","carlos-sainz-jr","renault","renault","pirelli",false,31,,,,,,,,,,"Loose wheel",,false,12,"12",12,"12",,1,false,false,false
 976,2017,20,20,,"DNF","3","daniel-ricciardo","red-bull","tag-heuer","pirelli",false,20,,,,,,,,,,"Hydraulics",,false,4,"4",4,"4",,1,false,false,false
 977,2018,1,1,1,"1","5","sebastian-vettel","ferrari","ferrari","pirelli",false,58,"1:29:33.283",5373283,,,,,,,,,25,false,3,"3",3,"3",2,1,false,false,false
 977,2018,1,2,2,"2","44","lewis-hamilton","mercedes","mercedes","pirelli",false,58,"1:29:38.319",5378319,,,"+5.036",5036,,"+5.036",5036,,18,true,1,"1",1,"1",-1,1,false,false,false
@@ -23846,8 +23846,8 @@
 977,2018,1,13,13,"13","16","charles-leclerc","sauber","ferrari","pirelli",false,58,"1:30:49.042",5449042,,,"+1:15.759",75759,,"+15.481",15481,,,false,18,"18",18,"18",5,2,false,false,false
 977,2018,1,14,14,"14","18","lance-stroll","williams","mercedes","pirelli",false,58,"1:30:51.571",5451571,,,"+1:18.288",78288,,"+2.529",2529,,,false,14,"14",13,"13",-1,2,false,false,false
 977,2018,1,15,15,"15","28","brendon-hartley","toro-rosso","honda","pirelli",false,57,,,,,"+1 lap",,1,,,,,false,16,"16",16,"16",1,2,false,false,false
-977,2018,1,16,,"DNF","8","romain-grosjean","haas","ferrari","pirelli",false,24,,,,,,,,,,"Wheel",,false,7,"7",6,"6",,1,false,false,false
-977,2018,1,17,,"DNF","20","kevin-magnussen","haas","ferrari","pirelli",false,22,,,,,,,,,,"Wheel",,false,6,"6",5,"5",,1,false,false,false
+977,2018,1,16,,"DNF","8","romain-grosjean","haas","ferrari","pirelli",false,24,,,,,,,,,,"Loose wheel",,false,7,"7",6,"6",,1,false,false,false
+977,2018,1,17,,"DNF","20","kevin-magnussen","haas","ferrari","pirelli",false,22,,,,,,,,,,"Loose wheel",,false,6,"6",5,"5",,1,false,false,false
 977,2018,1,18,,"DNF","10","pierre-gasly","toro-rosso","honda","pirelli",false,13,,,,,,,,,,"Engine",,false,20,"20",20,"20",,0,false,false,false
 977,2018,1,19,,"DNF","9","marcus-ericsson","sauber","ferrari","pirelli",false,5,,,,,,,,,,"Hydraulics",,false,17,"17",17,"17",,0,false,false,false
 977,2018,1,20,,"DNF","35","sergey-sirotkin","williams","mercedes","pirelli",false,4,,,,,,,,,,"Brakes",,false,19,"19",19,"19",,0,false,false,false
@@ -23927,7 +23927,7 @@
 981,2018,5,14,14,"14","35","sergey-sirotkin","williams","mercedes","pirelli",false,63,,,,,"+3 laps",,3,,,,,false,18,"18",19,"19",5,3,false,false,false
 981,2018,5,15,,"DNF","2","stoffel-vandoorne","mclaren","renault","pirelli",false,45,,,,,,,,,,"Gearbox",,false,11,"11",11,"11",,1,false,false,false
 981,2018,5,16,,"DNF","31","esteban-ocon","force-india","mercedes","pirelli",false,38,,,,,,,,,,"Oil leak",,false,13,"13",13,"13",,1,false,false,false
-981,2018,5,17,,"DNF","7","kimi-raikkonen","ferrari","ferrari","pirelli",false,25,,,,,,,,,,"Turbo",,false,4,"4",4,"4",,0,false,false,false
+981,2018,5,17,,"DNF","7","kimi-raikkonen","ferrari","ferrari","pirelli",false,25,,,,,,,,,,"Turbocharger",,false,4,"4",4,"4",,0,false,false,false
 981,2018,5,18,,"DNF","8","romain-grosjean","haas","ferrari","pirelli",false,0,,,,,,,,,,"Collision",,false,10,"10",10,"10",,0,false,false,false
 981,2018,5,19,,"DNF","10","pierre-gasly","toro-rosso","honda","pirelli",false,0,,,,,,,,,,"Collision",,false,12,"12",12,"12",,0,false,false,false
 981,2018,5,20,,"DNF","27","nico-hulkenberg","renault","renault","pirelli",false,0,,,,,,,,,,"Collision",,false,16,"16",16,"16",,0,false,false,false
@@ -25547,7 +25547,7 @@
 1062,2022,5,14,14,"14","6","nicholas-latifi","williams","mercedes","pirelli",false,57,"1:35:14.194",5714194,,,"+49.936",49936,,"+9.034",9034,,,false,19,"19",19,"19",5,1,false,false,false
 1062,2022,5,15,15,"15","47","mick-schumacher","haas","ferrari","pirelli",false,57,"1:35:37.563",5737563,,,"+1:13.305",73305,,"+23.369",23369,,,false,15,"15",15,"15",0,2,false,false,false
 1062,2022,5,16,16,"16","20","kevin-magnussen","haas","ferrari","pirelli",false,56,,,"5.000",5000,,,,,,"Front wing",,false,16,"16",16,"16",0,2,false,false,false
-1062,2022,5,17,17,"17","5","sebastian-vettel","aston-martin","mercedes","pirelli",false,54,,,,,,,,,,"Collision",,false,13,"13",,"PL",-4,1,false,false,false
+1062,2022,5,17,17,"17","5","sebastian-vettel","aston-martin","mercedes","pirelli",false,54,,,,,,,,,,"Collision damage",,false,13,"13",,"PL",-4,1,false,false,false
 1062,2022,5,18,,"DNF","10","pierre-gasly","alphatauri","rbpt","pirelli",false,45,,,,,,,,,,"Suspension",,false,7,"7",7,"7",,2,false,false,false
 1062,2022,5,19,,"DNF","4","lando-norris","mclaren","mercedes","pirelli",false,39,,,,,,,,,,"Collision",,false,8,"8",8,"8",,1,false,false,false
 1062,2022,5,20,,"DNF","24","guanyu-zhou","alfa-romeo","ferrari","pirelli",false,6,,,,,,,,,,"Water leak",,false,17,"17",17,"17",,0,false,false,false
@@ -26108,7 +26108,7 @@
 1090,2023,11,15,15,"15","22","yuki-tsunoda","alphatauri","honda-rbpt","pirelli",false,69,,,,,"+1 lap",,1,,,,,false,17,"17",17,"17",2,2,false,false,false
 1090,2023,11,16,16,"16","24","guanyu-zhou","alfa-romeo","ferrari","pirelli",false,69,,,,,"+1 lap",,1,,,,,false,5,"5",5,"5",-11,2,false,false,false
 1090,2023,11,17,17,"17","20","kevin-magnussen","haas","ferrari","pirelli",false,69,,,,,"+1 lap",,1,,,,,false,19,"19",19,"19",2,2,false,false,false
-1090,2023,11,18,18,"18","2","logan-sargeant","williams","mercedes","pirelli",false,67,,,,,,,,,,"Withdrew",,false,20,"20",20,"20",2,2,false,false,false
+1090,2023,11,18,18,"18","2","logan-sargeant","williams","mercedes","pirelli",false,67,,,,,,,,,,"Puncture damage",,false,20,"20",20,"20",2,2,false,false,false
 1090,2023,11,19,,"DNF","31","esteban-ocon","alpine","renault","pirelli",false,2,,,,,,,,,,"Collision",,false,12,"12",12,"12",,0,false,false,false
 1090,2023,11,20,,"DNF","10","pierre-gasly","alpine","renault","pirelli",false,1,,,,,,,,,,"Collision",,false,15,"15",15,"15",,0,false,false,false
 1091,2023,12,1,1,"1","1","max-verstappen","red-bull","honda-rbpt","pirelli",false,44,"1:22:30.450",4950450,,,,,,,,,25,false,1,"1",6,"6",5,2,false,true,false
@@ -27266,7 +27266,7 @@
 1148,2025,23,14,14,"14","43","franco-colapinto","alpine","renault","pirelli",false,56,,,,,"+1 lap",,1,,,,,false,20,"20",,"PL",6,2,false,false,false
 1148,2025,23,15,15,"15","31","esteban-ocon","haas","ferrari","pirelli",false,56,,,,,"+1 lap",,1,,,,,false,17,"17",16,"16",1,3,false,false,false
 1148,2025,23,16,16,"16","10","pierre-gasly","alpine","renault","pirelli",false,56,,,,,"+1 lap",,1,,,,,false,9,"9",9,"9",-7,2,false,false,false
-1148,2025,23,17,17,"17","18","lance-stroll","aston-martin","mercedes","pirelli",false,55,,,,,,,,,,"Collision damage",,false,19,"19",18,"18",1,3,false,false,false
+1148,2025,23,17,17,"17","18","lance-stroll","aston-martin","mercedes","pirelli",false,55,,,,,,,,,,"Puncture",,false,19,"19",18,"18",1,3,false,false,false
 1148,2025,23,18,18,"18","6","isack-hadjar","racing-bulls","honda-rbpt","pirelli",false,55,,,,,,,,,,"Puncture",,false,6,"6",6,"6",-12,2,false,false,false
 1148,2025,23,19,,"DNF","87","oliver-bearman","haas","ferrari","pirelli",false,41,,,,,,,,,,"Pit stop issue",,false,13,"13",13,"13",,3,false,false,false
 1148,2025,23,20,,"DNF","27","nico-hulkenberg","kick-sauber","ferrari","pirelli",false,6,,,,,,,,,,"Collision",,false,11,"11",11,"11",,0,false,false,false
@@ -27598,7 +27598,7 @@
 1163,2026,14,20,,"DNF","11","sergio-perez","cadillac","ferrari","pirelli",false,31,,,,,,,,,,"Water pressure",,false,19,"19",18,"18",,1,false,false,false
 1163,2026,14,21,,"DNF","18","lance-stroll","aston-martin","honda","pirelli",false,12,,,,,,,,,,"Brakes",,false,,,21,"21",,0,false,false,false
 1163,2026,14,22,,"DNF","44","lewis-hamilton","ferrari","ferrari","pirelli",false,6,,,,,,,,,,"Brakes",,false,4,"4",4,"4",,0,false,false,false
-1164,2026,15,1,1,"1","63","george-russell","mercedes","mercedes","pirelli",false,51,"1:38:02.143",5882143,,,,,,,,,25,true,1,"1",1,"1",0,1,true,false,false
+1164,2026,15,1,1,"1","63","george-russell","mercedes","mercedes","pirelli",false,51,"1:38:02.143",5882143,,,,,,,,,25,true,1,"1",1,"1",0,1,true,false,true
 1164,2026,15,2,2,"2","3","max-verstappen","red-bull","red-bull-ford","pirelli",false,51,"1:38:02.339",5882339,,,"+0.196",196,,"+0.196",196,,18,false,8,"8",8,"8",6,1,false,true,false
 1164,2026,15,3,3,"3","6","isack-hadjar","red-bull","red-bull-ford","pirelli",false,51,"1:38:12.847",5892847,,,"+10.704",10704,,"+10.508",10508,,15,false,4,"4",4,"4",1,1,false,false,false
 1164,2026,15,4,4,"4","16","charles-leclerc","ferrari","ferrari","pirelli",false,51,"1:38:16.279",5896279,,,"+14.136",14136,,"+3.432",3432,,12,false,2,"2",2,"2",-2,1,false,false,false
@@ -27774,3 +27774,25 @@
 1171,2026,22,20,,"DNF","14","fernando-alonso","aston-martin","honda","pirelli",false,34,,,,,,,,,,"Battery",,false,19,"19",19,"19",,1,false,false,false
 1171,2026,22,21,,"DNF","18","lance-stroll","aston-martin","honda","pirelli",false,25,,,,,,,,,,"Injury",,false,20,"20",20,"20",,2,false,false,false
 1171,2026,22,22,,"DNF","41","arvid-lindblad","racing-bulls","red-bull-ford","pirelli",false,12,,,,,,,,,,"Collision damage",,false,8,"8",8,"8",,0,false,false,false
+1172,2026,23,1,1,"1","3","max-verstappen","red-bull","red-bull-ford","pirelli",false,58,"1:27:36.635",5256635,,,,,,,,,25,false,4,"4",4,"4",3,2,true,true,false
+1172,2026,23,2,2,"2","81","oscar-piastri","mclaren","mercedes","pirelli",false,58,"1:27:38.307",5258307,,,"+1.672",1672,,"+1.672",1672,,18,false,5,"5",5,"5",3,1,false,false,false
+1172,2026,23,3,3,"3","12","kimi-antonelli","mercedes","mercedes","pirelli",false,58,"1:27:38.950",5258950,,,"+2.315",2315,,"+0.643",643,,15,false,2,"2",2,"2",-1,2,false,false,false
+1172,2026,23,4,4,"4","63","george-russell","mercedes","mercedes","pirelli",false,58,"1:27:46.168",5266168,,,"+9.533",9533,,"+7.218",7218,,12,false,3,"3",3,"3",-1,2,false,false,false
+1172,2026,23,5,5,"5","1","lando-norris","mclaren","mercedes","pirelli",false,58,"1:27:50.425",5270425,"5.000",5000,"+13.790",13790,,"+4.257",4257,,10,false,7,"7",7,"7",2,1,false,false,false
+1172,2026,23,6,6,"6","44","lewis-hamilton","ferrari","ferrari","pirelli",false,58,"1:27:52.437",5272437,,,"+15.802",15802,,"+2.012",2012,,8,false,6,"6",6,"6",0,2,false,false,false
+1172,2026,23,7,7,"7","16","charles-leclerc","ferrari","ferrari","pirelli",false,58,"1:27:53.685",5273685,,,"+17.050",17050,,"+1.248",1248,,6,false,8,"8",8,"8",1,2,false,false,false
+1172,2026,23,8,8,"8","6","isack-hadjar","red-bull","red-bull-ford","pirelli",false,58,"1:28:00.407",5280407,,,"+23.772",23772,,"+6.722",6722,,4,true,1,"1",1,"1",-7,2,false,false,false
+1172,2026,23,9,9,"9","10","pierre-gasly","alpine","mercedes","pirelli",false,58,"1:28:51.078",5331078,,,"+1:14.443",74443,,"+50.671",50671,,2,false,11,"11",11,"11",2,1,false,false,false
+1172,2026,23,10,10,"10","87","oliver-bearman","haas","ferrari","pirelli",false,58,"1:28:59.809",5339809,,,"+1:23.174",83174,,"+8.731",8731,,1,false,14,"14",14,"14",4,2,false,false,false
+1172,2026,23,11,11,"11","43","franco-colapinto","alpine","mercedes","pirelli",false,58,"1:29:02.001",5342001,,,"+1:25.366",85366,,"+2.192",2192,,,false,13,"13",13,"13",2,2,false,false,false
+1172,2026,23,12,12,"12","27","nico-hulkenberg","audi","audi","pirelli",false,58,"1:29:02.945",5342945,,,"+1:26.310",86310,,"+0.944",944,,,false,12,"12",12,"12",0,2,false,false,false
+1172,2026,23,13,13,"13","30","liam-lawson","racing-bulls","red-bull-ford","pirelli",false,58,"1:29:03.487",5343487,"5.000",5000,"+1:26.852",86852,,"+0.542",542,,,false,10,"10",10,"10",-3,1,false,false,false
+1172,2026,23,14,14,"14","55","carlos-sainz-jr","williams","mercedes","pirelli",false,57,,,,,"+1 lap",,1,,,,,false,15,"15",15,"15",1,2,false,false,false
+1172,2026,23,15,15,"15","51","rafael-camara","haas","ferrari","pirelli",false,57,,,,,"+1 lap",,1,,,,,false,18,"18",18,"18",3,2,false,false,false
+1172,2026,23,16,16,"16","14","fernando-alonso","aston-martin","honda","pirelli",false,57,,,,,"+1 lap",,1,,,,,false,19,"19",19,"19",3,2,false,false,false
+1172,2026,23,17,17,"17","23","alexander-albon","williams","mercedes","pirelli",false,57,,,,,"+1 lap",,1,,,,,false,17,"17",17,"17",0,2,false,false,false
+1172,2026,23,18,18,"18","18","lance-stroll","aston-martin","honda","pirelli",false,57,,,,,"+1 lap",,1,,,,,false,20,"20",20,"20",2,2,false,false,false
+1172,2026,23,19,19,"19","11","sergio-perez","cadillac","ferrari","pirelli",false,56,,,,,"+2 laps",,2,,,,,false,22,"22",22,"22",3,2,false,false,false
+1172,2026,23,20,,"DNF","5","gabriel-bortoleto","audi","audi","pirelli",false,36,,,,,,,,,,"Hydraulics",,false,16,"16",16,"16",,2,false,false,false
+1172,2026,23,21,,"DNF","77","valtteri-bottas","cadillac","ferrari","pirelli",false,23,,,,,,,,,,"Hydraulics",,false,21,"21",21,"21",,0,false,false,false
+1172,2026,23,22,,"DNF","41","arvid-lindblad","racing-bulls","red-bull-ford","pirelli",false,0,,,,,,,,,,"Collision",,false,9,"9",9,"9",,0,false,false,false
